@@ -1,8 +1,14 @@
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 
 import { Footer } from '@/components/layout/footer';
 import { site } from '@/config/site';
+import { pageMetadata } from '@/lib/metadata';
 import { ThemeToggle } from '@/theme/theme-toggle';
+
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/', 'home', { absoluteTitle: true });
+}
 
 export default function HomePage() {
   const t = useTranslations('home');

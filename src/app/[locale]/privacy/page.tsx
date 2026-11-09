@@ -1,10 +1,16 @@
+import type { Metadata } from 'next';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { InternalShell } from '@/components/layout/internal-shell';
 import { PageHeading } from '@/components/ui/page-heading';
 import { emails } from '@/config/social';
+import { pageMetadata } from '@/lib/metadata';
 
 const sections = ['data', 'storage', 'analytics', 'rights', 'contact'] as const;
+
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/privacy', 'privacy');
+}
 
 export default function PrivacyPage() {
   const t = useTranslations('privacy');

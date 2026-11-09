@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { InternalShell } from '@/components/layout/internal-shell';
@@ -5,6 +6,11 @@ import { StatusPage } from '@/components/layout/status-page';
 import { EmailCopy } from '@/components/ui/email-copy';
 import { ExternalTextLink } from '@/components/ui/text-link';
 import { emails, profiles } from '@/config/social';
+import { pageMetadata } from '@/lib/metadata';
+
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/maintenance', 'maintenance', { noindex: true });
+}
 
 export default function MaintenancePage() {
   const t = useTranslations('status.maintenance');
