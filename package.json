@@ -23,7 +23,7 @@
     "test": "vitest run",
     "format": "biome check --write",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
-    "verify": "pnpm check && pnpm build && node scripts/assert-static.mjs"
+    "verify": "pnpm check && pnpm build && node scripts/assert-static.mjs && node scripts/assert-css.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "2.1.10",

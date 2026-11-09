@@ -10,6 +10,7 @@ marciosobral.com, built with Next.js 16 (App Router, Cache Components), next-int
 messages/                  UI text: en-US.json and pt-BR.json (pt-BR is typed against en-US)
 public/og/                 Open Graph and Twitter images, declared in src/lib/metadata.ts
 scripts/assert-static.mjs  fails `pnpm verify` when a localized page is not fully static
+scripts/assert-css.mjs     fails `pnpm verify` when the built CSS loses the theme reveal timing or Geist Mono gets a generated fallback
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
@@ -36,7 +37,7 @@ src/tests/                 Vitest specs
 | Typecheck (route types + tsc)   | `pnpm typecheck` |
 | Test                            | `pnpm test`      |
 | Build                           | `pnpm build`     |
-| Everything above + static check | `pnpm verify`    |
+| Everything above + build checks | `pnpm verify`    |
 
 Before calling work done, run `pnpm verify`. It must pass.
 
