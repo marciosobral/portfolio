@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Márcio Sobral · Software Engineer",
+      "description": "I build fast, secure websites and apps connected to payments, customer service, operations and logistics, ready to be found on Google."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Which data this site uses, what for, and what your rights are."
+    },
+    "maintenance": {
+      "title": "Under maintenance",
+      "description": "This page is being updated right now."
+    },
+    "person": {
+      "jobTitle": "Software Engineer"
+    }
+  },
+  "shell": {
+    "home": "Home",
+    "contact": "Get in touch",
+    "rights": "All rights reserved",
+    "privacy": "Privacy Policy",
+    "toggleTheme": "Switch between light and dark mode",
+    "language": "Language"
+  },
+  "home": {
+    "role": "Software Engineer"
+  },
+  "status": {
+    "notFound": {
+      "label": "§ 404",
+      "title": "Page not found.",
+      "description": "The page you're looking for doesn't exist or has been moved.",
+      "action": "Go to home"
+    },
+    "error": {
+      "label": "§ Error",
+      "title": "Something went wrong.",
+      "description": "An unexpected error occurred. Please try again.",
+      "action": "Try again"
+    },
+    "maintenance": {
+      "label": "§ Maintenance",
+      "title": "Page under maintenance.",
+      "description": "This page is being updated right now. Check back soon.",
+      "contact": "Need to reach me?"
+    }
+  },
+  "email": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLabel": "Copy e-mail address {email}"
+  },
+  "privacy": {
+    "lastUpdated": "Last updated: November 9, 2026",
+    "title": "Privacy Policy",
+    "intro": "This page explains which data this site uses, what for, and what your rights are.",
+    "sections": {
+      "data": {
+        "heading": "Data we collect",
+        "body": "This site has no sign-up and no forms. If you email me, I use your address and your message only to reply."
+      },
+      "storage": {
+        "heading": "Cookies",
+        "body": "This site doesn't use cookies. If you switch between light and dark mode, that choice is saved in your browser for your next visit. It doesn't identify you and never leaves your device."
+      },
+      "analytics": {
+        "heading": "Analytics",
+        "body": "This site uses Vercel Analytics and Speed Insights to understand general usage patterns and measure performance. These services don't use tracking cookies, don't collect personal data and don't follow you across other sites."
+      },
+      "rights": {
+        "heading": "Your rights",
+        "body": "Under Brazil's LGPD, you can ask to confirm, access, correct or delete your data. The saved mode can be cleared in your browser settings; after that, the site follows your system theme again."
+      },
+      "contact": {
+        "heading": "Contact",
+        "body": "For any question or request about your data, write to {email}."
+      }
+    }
+  }
+}

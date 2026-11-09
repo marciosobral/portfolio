@@ -1,0 +1,103 @@
+# AGENTS.md
+
+Guidance for AI agents working in this repository. See `README.md` for setup.
+
+## Project
+
+marciosobral.com, built with Next.js 16 (App Router, Cache Components), next-intl and Tailwind CSS v4. It is also the base for other projects, so conventions here are meant to be copied.
+
+```
+messages/                  UI text: en-US.json and pt-BR.json (pt-BR is typed against en-US)
+public/og/                 Open Graph and Twitter images, declared in src/lib/metadata.ts
+scripts/assert-static.mjs  fails `pnpm verify` when a localized page is not fully static
+src/proxy.ts               next-intl routing and the maintenance redirect
+src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
+src/app/                   manifest, robots, sitemap, icons, globals.css
+src/components/layout/     TopNav, Footer, LocaleSwitcher, InternalShell, StatusPage, Loader
+src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
+src/components/seo/        JSON-LD
+src/config/                site (author, url, isProduction) and social (emails, profiles)
+src/i18n/                  routing, paths, messages, request config, navigation, locale info
+src/theme/                 config, inline script, DOM helpers, ThemeSync, ThemeToggle, transitions
+src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
+src/lib/                   cx, fonts, metadata, maintenance
+src/hooks/                 useMountEffect, useMountLayoutEffect
+src/tests/                 Vitest specs
+```
+
+## Commands
+
+| Task                            | Command          |
+| ------------------------------- | ---------------- |
+| Install                         | `pnpm install`   |
+| Dev                             | `pnpm dev`       |
+| Lint (Biome, zero warnings)     | `pnpm lint`      |
+| Format and safe fixes           | `pnpm format`    |
+| Typecheck (route types + tsc)   | `pnpm typecheck` |
+| Test                            | `pnpm test`      |
+| Build                           | `pnpm build`     |
+| Everything above + static check | `pnpm verify`    |
+
+Before calling work done, run `pnpm verify`. It must pass.
+
+### Running tests
+
+- Always single-run (`pnpm test` / `vitest run`), never watch mode.
+- Timeouts live in `vitest.config.ts`; keep them. Also bound the command itself so a hung process cannot block the session.
+
+## Language
+
+- **UI text**: English and Brazilian Portuguese, always through `messages/*.json`. Never hardcode user-facing strings in components; the only exception is the author name from `src/config/site.ts`.
+- **Everything else: English** (identifiers, comments, docs, commit messages).
+
+## Code style
+
+- No `any` and no type assertions (`as`). `as const` and `satisfies` are fine; otherwise use `unknown` + narrowing or generics.
+- Imports use `@/` for `src` and `#messages/*` for the catalogs (`package.json` `imports`). Never climb directories with `../`; same-folder imports stay relative (`./x`).
+- Biome formats and lints; do not hand-format against it.
+- Tailwind: use the scale value when one exists (`gap-4.5`, not `gap-[18px]`); arbitrary values only when the scale has no match. Colors, layout sizes and text styles come from `src/styles/` (`bg-accent`, `max-w-column`, `type-display-72`, `page-container`).
+- Conditional JSX uses `&&`. Short value ternaries are fine; a multi-line choice between blocks goes into a small function with `if`.
+- Do not call `useEffect` directly. Derive values during render; use `useMountEffect` / `useMountLayoutEffect` (`src/hooks`) for mount-only work.
+- Reuse the shared pieces instead of rebuilding them: `TextLink` / `ExternalTextLink` for text links, `buttonClassName` for buttons, `PageHeading` for page titles, `StatusPage` for status screens, `pageMetadata` for page metadata.
+- Minimal, surgical changes. No speculative abstractions or features.
+
+### Comments
+
+Only comment when the code cannot speak for itself:
+
+- **High complexity**: explain what a complex function does and why.
+- **Intentional non-obvious logic**: something deliberately done differently from the usual way, with the reason.
+
+Never comment what the code already says. Comments are always in English.
+
+## Rendering and caching
+
+- `cacheComponents` is on and every localized page must be fully static. `pnpm verify` fails when a page is missing from the prerender or still renders a part on each request (for example, request data inside `Suspense`).
+- Never read `cookies()`, `headers()` or the clock (`new Date()`, `Date.now()`) while rendering layouts, pages, metadata, sitemap, robots or manifest. It turns the page dynamic or breaks the build.
+- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). There is no locale cookie; browser language only decides an outside arrival at `/` (`src/proxy.ts`).
+- Server Components by default. A Client Component only receives the messages listed in `getClientMessages` (`src/i18n/messages.ts`); add new client-side keys there.
+- The theme preference lives in `localStorage` and is applied by the inline script in `src/theme/script.ts` before paint. That script must stay plain ES5 with no imports. The server never reads the theme.
+
+## Adding a page
+
+1. Add the localized pathname to `src/i18n/routing.ts`.
+2. Create the page under `src/app/[locale]/`.
+3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
+4. Export `generateMetadata` with `pageMetadata(href, key)`.
+5. If it should be indexed, add it to `indexed` in `src/app/sitemap.ts`. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.
+
+## SEO
+
+- Open Graph and Twitter images stay in `public/og/` and are declared in `src/lib/metadata.ts`. The file convention does not work here: a child page's `openGraph` replaces the layout's, image included.
+- `NEXT_PUBLIC_SITE_URL` drives canonical, hreflang, Open Graph URLs and the sitemap.
+
+## Design
+
+- The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference; tokens and `type-*` styles mirror its variables and text styles.
+- Check UI changes rendered in the browser, in both themes and both locales, before calling them done.
+
+## Git
+
+- Conventional commits, one line: `feat: add projects page`.
+- Work on a `MM-DD/description` branch and merge through a pull request using the template; the CI `checks` job must pass.
+- Never push, open pull requests or create tags unless explicitly asked.
