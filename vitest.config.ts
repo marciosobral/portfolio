@@ -13,5 +13,7 @@ export default defineConfig({
     testTimeout: 10_000,
     hookTimeout: 10_000,
     teardownTimeout: 10_000,
+    // next-intl imports 'next/server' without an extension, which Node ESM cannot resolve unless Vite bundles it.
+    server: { deps: { inline: ['next-intl'] } },
   },
 });

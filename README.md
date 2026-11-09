@@ -25,8 +25,8 @@ pnpm lint       # Biome: lint, format and import order check
 pnpm format     # Biome: apply formatting, import order and safe fixes
 pnpm typecheck  # route types + TypeScript
 pnpm test       # Vitest, single run
-pnpm check      # lint + typecheck
-pnpm verify     # check + build
+pnpm check      # lint + typecheck + test
+pnpm verify     # check + build + static rendering assertion
 ```
 
 ## Environment variables

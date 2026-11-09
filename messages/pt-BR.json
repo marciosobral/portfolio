@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Márcio Sobral · Desenvolvedor de Software",
+      "description": "Desenvolvo sites e aplicativos rápidos e seguros, ligados a pagamento, atendimento, gestão e logística, e preparados para aparecer nas buscas do Google."
+    },
+    "privacy": {
+      "title": "Política de Privacidade",
+      "description": "Quais dados este site usa, para quê, e quais são os seus direitos."
+    },
+    "maintenance": {
+      "title": "Em manutenção",
+      "description": "Esta página está sendo atualizada no momento."
+    },
+    "person": {
+      "jobTitle": "Desenvolvedor de Software"
+    }
+  },
+  "shell": {
+    "home": "Início",
+    "contact": "Fale comigo",
+    "rights": "Todos os direitos reservados",
+    "privacy": "Política de Privacidade",
+    "toggleTheme": "Alternar entre modo claro e escuro",
+    "language": "Idioma"
+  },
+  "home": {
+    "role": "Desenvolvedor de Software"
+  },
+  "status": {
+    "notFound": {
+      "label": "§ 404",
+      "title": "Página não encontrada.",
+      "description": "A página que você procura não existe ou foi movida.",
+      "action": "Ir para o início"
+    },
+    "error": {
+      "label": "§ Erro",
+      "title": "Algo deu errado.",
+      "description": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+      "action": "Tentar novamente"
+    },
+    "maintenance": {
+      "label": "§ Manutenção",
+      "title": "Página em manutenção.",
+      "description": "Esta página está sendo atualizada no momento. Volte em breve.",
+      "contact": "Precisa falar comigo?"
+    }
+  },
+  "email": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyLabel": "Copiar endereço de e-mail {email}"
+  },
+  "privacy": {
+    "lastUpdated": "Última atualização: 9 de novembro de 2026",
+    "title": "Política de Privacidade",
+    "intro": "Esta página explica quais dados este site usa, para quê, e quais são os seus direitos.",
+    "sections": {
+      "data": {
+        "heading": "Dados que coletamos",
+        "body": "Este site não tem cadastro nem formulário. Se você me escrever por e-mail, uso seu endereço e sua mensagem apenas para responder."
+      },
+      "storage": {
+        "heading": "Cookies",
+        "body": "Este site não usa cookies. Se você trocar entre o modo claro e o escuro, essa escolha fica salva no seu navegador para a próxima visita. Ela não identifica você e não sai do seu aparelho."
+      },
+      "analytics": {
+        "heading": "Analytics",
+        "body": "Este site usa Vercel Analytics e Speed Insights para entender padrões gerais de uso e medir desempenho. Esses serviços não usam cookies de rastreamento, não coletam dados pessoais e não acompanham você em outros sites."
+      },
+      "rights": {
+        "heading": "Seus direitos",
+        "body": "Pela LGPD, você pode pedir a confirmação, o acesso, a correção ou a exclusão dos seus dados. A escolha de modo pode ser apagada nas configurações do navegador; depois disso, o site volta a seguir o tema do sistema."
+      },
+      "contact": {
+        "heading": "Contato",
+        "body": "Para qualquer dúvida ou pedido sobre seus dados, escreva para {email}."
+      }
+    }
+  }
+}

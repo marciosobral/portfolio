@@ -1,0 +1,34 @@
+import { defineRouting, type Pathnames } from 'next-intl/routing';
+
+export const locales = ['en-US', 'pt-BR'] as const;
+export type AppLocale = (typeof locales)[number];
+
+export const defaultLocale: AppLocale = 'en-US';
+
+export const localePrefixes = {
+  'en-US': '/en',
+  'pt-BR': '/br',
+} satisfies Record<AppLocale, string>;
+
+export const pathnames = {
+  '/': '/',
+  '/privacy': {
+    'en-US': '/privacy',
+    'pt-BR': '/privacidade',
+  },
+  '/maintenance': {
+    'en-US': '/maintenance',
+    'pt-BR': '/manutencao',
+  },
+} satisfies Pathnames<typeof locales>;
+
+export type AppPathname = keyof typeof pathnames;
+
+export const routing = defineRouting({
+  locales,
+  defaultLocale,
+  localePrefix: { mode: 'as-needed', prefixes: localePrefixes },
+  localeDetection: true,
+  localeCookie: false,
+  pathnames,
+});

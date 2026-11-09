@@ -11,6 +11,9 @@
     "node": ">=22.12.0",
     "pnpm": ">=10.15.0"
   },
+  "imports": {
+    "#messages/*": "./messages/*"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -19,8 +22,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "format": "biome check --write",
-    "check": "pnpm lint && pnpm typecheck",
-    "verify": "pnpm check && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "verify": "pnpm check && pnpm build && node scripts/assert-static.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "2.1.10",
