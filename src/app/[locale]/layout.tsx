@@ -2,6 +2,7 @@ import type { Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 
+import { Loader } from '@/components/layout/loader';
 import { localeInfo } from '@/i18n/locales';
 import { getClientMessages } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <ThemeSync />
+        <Loader />
         <NextIntlClientProvider messages={getClientMessages(locale)}>
           {children}
         </NextIntlClientProvider>

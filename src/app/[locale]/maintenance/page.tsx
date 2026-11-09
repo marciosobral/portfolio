@@ -1,6 +1,32 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+
+import { InternalShell } from '@/components/layout/internal-shell';
+import { StatusPage } from '@/components/layout/status-page';
+import { EmailCopy } from '@/components/ui/email-copy';
+import { ExternalTextLink } from '@/components/ui/text-link';
+import { emails, profiles } from '@/config/social';
 
 export default function MaintenancePage() {
   const t = useTranslations('status.maintenance');
-  return <h1>{t('title')}</h1>;
+  const locale = useLocale();
+
+  return (
+    <InternalShell showHome={false}>
+      <StatusPage
+        label={t('label')}
+        title={t('title')}
+        description={t('description')}
+      >
+        <p className='type-caps-12-wide text-faint'>{t('contact')}</p>
+        <div className='flex flex-wrap items-start gap-6'>
+          <EmailCopy email={emails[locale]} />
+          {[profiles.linkedin, profiles.discord].map((profile) => (
+            <ExternalTextLink key={profile.url} href={profile.url}>
+              {profile.label}
+            </ExternalTextLink>
+          ))}
+        </div>
+      </StatusPage>
+    </InternalShell>
+  );
 }
