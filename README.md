@@ -26,7 +26,7 @@ pnpm format     # Biome: apply formatting, import order and safe fixes
 pnpm typecheck  # route types + TypeScript
 pnpm test       # Vitest, single run
 pnpm check      # lint + typecheck + test
-pnpm verify     # check + build + static rendering assertion
+pnpm verify     # check + build + static rendering and CSS assertions
 ```
 
 ## Environment variables
