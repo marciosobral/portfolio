@@ -6,7 +6,7 @@ export function Loader() {
       aria-hidden
       className='loader pointer-events-none fixed inset-0 z-50 items-center justify-center bg-background'
     >
-      <span className='type-wordmark-24 text-foreground'>{site.author}</span>
+      <span className='type-label-base text-foreground'>{site.author}</span>
     </div>
   );
 }

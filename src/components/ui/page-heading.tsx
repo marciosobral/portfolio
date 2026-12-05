@@ -26,11 +26,11 @@ export function PageHeading({
 }: PageHeadingProps) {
   return (
     <Element className={cx('flex flex-col gap-4.5', className)}>
-      <p className={cx('type-caps-12-wide', tones[tone])}>{label}</p>
-      <h1 className='type-display-72 text-foreground max-md:text-[44px] max-md:leading-11.5'>
+      <p className={cx('type-body-sm', tones[tone])}>{label}</p>
+      <h1 className='type-display-name-mobile text-foreground md:type-display-name'>
         {title}
       </h1>
-      <p className='type-base-relaxed text-soft'>{description}</p>
+      <p className='type-body-base text-soft'>{description}</p>
     </Element>
   );
 }

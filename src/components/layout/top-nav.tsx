@@ -19,7 +19,7 @@ export function TopNav({ showHome = true }: TopNavProps) {
     <header className='page-container flex h-23 items-center justify-between gap-4'>
       <Link
         href='/'
-        className='type-wordmark-24 whitespace-nowrap text-foreground'
+        className='type-label-base whitespace-nowrap text-foreground'
       >
         {site.author}
       </Link>

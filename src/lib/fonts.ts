@@ -1,16 +1,10 @@
-import { Montserrat, Playfair_Display } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import localFont from 'next/font/local';
 
-const montserrat = Montserrat({
+const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-montserrat',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-playfair',
+  variable: '--font-geist',
 });
 
 // Self-hosted because Turbopack ignores `adjustFontFallback: false` in next/font/google.
@@ -33,8 +27,4 @@ const geistMono = localFont({
   ],
 });
 
-export const fontVariables = [
-  montserrat.variable,
-  playfair.variable,
-  geistMono.variable,
-].join(' ');
+export const fontVariables = [geist.variable, geistMono.variable].join(' ');

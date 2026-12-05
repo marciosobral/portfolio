@@ -22,7 +22,7 @@ export function LocaleSwitcher() {
             key={locale}
             lang={locale}
             aria-current='true'
-            className='type-xs-wide text-foreground'
+            className='type-caption-chip text-foreground'
           >
             {localeInfo[locale].label}
           </span>
