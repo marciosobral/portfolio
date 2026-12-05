@@ -38,7 +38,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
     >
       <span className='flex flex-col'>
         <span
-          className='grid type-base-medium text-foreground'
+          className='grid type-label-base text-foreground'
           aria-live='polite'
         >
           <span
@@ -57,7 +57,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
       </span>
       <span className='inline-flex items-center gap-1.5 pt-0.5 text-soft transition-colors group-hover:text-foreground'>
         <CopyIcon aria-hidden size={18} />
-        <span className='type-sm'>{t('copy')}</span>
+        <span className='type-body-sm'>{t('copy')}</span>
       </span>
     </button>
   );

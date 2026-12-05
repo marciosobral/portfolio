@@ -19,8 +19,12 @@ export default function HomePage() {
         <ThemeToggle />
       </header>
       <main className='page-container flex flex-1 flex-col justify-center gap-4.75 pb-23'>
-        <h1 className='type-hero-52 text-foreground'>{site.author}</h1>
-        <p className='type-caps-16-wide text-foreground'>{t('role')}</p>
+        <h1 className='type-display-name-mobile text-foreground md:type-display-name'>
+          {site.author}
+        </h1>
+        <p className='type-body-lead-mobile text-foreground md:type-body-lead'>
+          {t('role')}
+        </p>
       </main>
       <Footer />
     </div>

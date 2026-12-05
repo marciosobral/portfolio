@@ -9,7 +9,7 @@ type TextLinkSize = 'base' | 'footer';
 
 const sizes = {
   base: {
-    root: 'type-base-medium text-foreground',
+    root: 'type-label-base text-foreground',
     row: 'gap-1',
     underline: 'mt-1.5',
     icon: 14,
@@ -17,7 +17,7 @@ const sizes = {
   // Footer links sit next to plain text (copyright, current locale), so the underline
   // overlays below the label instead of adding height.
   footer: {
-    root: 'relative type-xs-wide text-soft hover:text-foreground',
+    root: 'relative type-caption-base text-soft hover:text-foreground',
     row: 'gap-0.75',
     underline: 'absolute inset-x-0 -bottom-0.5',
     icon: 11,

@@ -14,7 +14,7 @@ export function buttonClassName(
   className?: string,
 ): string {
   return cx(
-    'inline-flex h-11 min-w-42 items-center justify-center px-6 type-sm-medium transition-opacity',
+    'inline-flex h-11 min-w-42 items-center justify-center px-6 type-label-base transition-opacity',
     variants[variant],
     className,
   );

@@ -23,7 +23,7 @@ export default function MaintenancePage() {
         title={t('title')}
         description={t('description')}
       >
-        <p className='type-caps-12-wide text-faint'>{t('contact')}</p>
+        <p className='type-body-sm text-faint'>{t('contact')}</p>
         <div className='flex flex-wrap items-start gap-6'>
           <EmailCopy email={emails[locale]} />
           {[profiles.linkedin, profiles.discord].map((profile) => (

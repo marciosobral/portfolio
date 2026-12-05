@@ -32,10 +32,10 @@ export default function PrivacyPage() {
             key={section}
             className='grid gap-3 border-t border-line-soft py-8 md:grid-cols-[240px_1fr] md:items-baseline md:gap-x-6'
           >
-            <h2 className='type-2xl-semibold-tight text-foreground'>
+            <h2 className='type-heading-item text-foreground'>
               {t(`sections.${section}.heading`)}
             </h2>
-            <p className='type-base-relaxed text-soft'>
+            <p className='type-body-base text-soft'>
               {t(`sections.${section}.body`, { email: emails[locale] })}
             </p>
           </section>

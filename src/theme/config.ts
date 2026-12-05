@@ -5,7 +5,7 @@ export const themeFamily = 'flexoki';
 export const themeTransition: 'linear' | 'radial' = 'linear';
 
 export const themeColors = {
-  light: '#fffcf0',
+  light: '#ffffff',
   dark: '#100f0f',
 } satisfies Record<Mode, string>;
 
