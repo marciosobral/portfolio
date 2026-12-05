@@ -11,5 +11,9 @@ export const profiles = {
     url: 'https://www.linkedin.com/in/marciosobral',
   },
   github: { label: 'GitHub', url: 'https://github.com/marciosobral' },
+  repository: {
+    label: 'Portfolio',
+    url: 'https://github.com/marciosobral/portfolio',
+  },
   discord: { label: 'Discord', url: 'https://discord.com/users/marciosobral' },
 } as const;

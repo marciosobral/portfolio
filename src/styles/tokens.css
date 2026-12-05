@@ -48,6 +48,18 @@
   }
 }
 
+:root {
+  --band-full: 160px;
+  --band-min: 56px;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --band-full: 280px;
+    --band-min: 64px;
+  }
+}
+
 [data-theme='flexoki'][data-mode='light'] {
   --background: #ffffff;
   --foreground: #100f0f;
@@ -122,7 +134,8 @@
 @theme {
   --container-shell: 1376px;
   --container-content: 1248px;
-  --container-column: 768px;
+  --container-column: 674px;
+  --container-band: 672px;
   --container-rail: 352px;
   --container-measure: 504px;
 

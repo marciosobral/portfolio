@@ -37,12 +37,12 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       onClick={toggle}
       aria-label={t('toggleTheme')}
       className={cx(
-        '-m-2 inline-flex items-center justify-center p-2 text-foreground transition-colors hover:text-accent-text',
+        '-m-2 inline-flex items-center justify-center p-2 text-on-band transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-on-band',
         className,
       )}
     >
-      <SunIcon aria-hidden size={18} className='hidden dark:block' />
-      <MoonIcon aria-hidden size={18} className='block dark:hidden' />
+      <SunIcon aria-hidden size={14} className='hidden dark:block' />
+      <MoonIcon aria-hidden size={14} className='block dark:hidden' />
     </button>
   );
 }

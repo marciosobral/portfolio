@@ -17,10 +17,9 @@
     }
   },
   "shell": {
-    "home": "Home",
-    "contact": "Get in touch",
     "rights": "All rights reserved",
     "privacy": "Privacy Policy",
+    "star": "Leave a star on GitHub",
     "toggleTheme": "Switch between light and dark mode",
     "language": "Language"
   },

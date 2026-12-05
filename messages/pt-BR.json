@@ -17,10 +17,9 @@
     }
   },
   "shell": {
-    "home": "Início",
-    "contact": "Fale comigo",
     "rights": "Todos os direitos reservados",
     "privacy": "Política de Privacidade",
+    "star": "Deixe uma estrela no GitHub",
     "toggleTheme": "Alternar entre modo claro e escuro",
     "language": "Idioma"
   },

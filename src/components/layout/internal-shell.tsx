@@ -1,24 +1,20 @@
 import type { ReactNode } from 'react';
 
+import { Band } from '@/components/band/band';
+
+import { Column } from './column';
 import { Footer } from './footer';
-import { TopNav } from './top-nav';
 
 type InternalShellProps = {
   children: ReactNode;
-  showHome?: boolean;
 };
 
-export function InternalShell({
-  children,
-  showHome = true,
-}: InternalShellProps) {
+export function InternalShell({ children }: InternalShellProps) {
   return (
-    <div className='flex min-h-svh flex-col'>
-      <TopNav showHome={showHome} />
-      <main className='flex flex-1 justify-center px-margin-mobile py-16 md:items-center md:px-margin-tablet'>
-        {children}
-      </main>
+    <Column>
+      <Band mode='compact' />
+      <main className='flex flex-1 flex-col'>{children}</main>
       <Footer />
-    </div>
+    </Column>
   );
 }

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { PageHeading } from '@/components/ui/page-heading';
 
+import { Section } from './section';
+
 type StatusPageProps = {
   label: string;
   title: string;
@@ -16,11 +18,11 @@ export function StatusPage({
   children,
 }: StatusPageProps) {
   return (
-    <div className='flex w-full max-w-column flex-col gap-4.5'>
+    <Section className='flex flex-1 flex-col justify-center gap-12 px-6 py-16 md:px-8 md:py-24'>
       <PageHeading label={label} title={title} description={description} />
       {children && (
-        <div className='mt-8 flex flex-col items-start gap-4.5'>{children}</div>
+        <div className='flex flex-col items-start gap-4.5'>{children}</div>
       )}
-    </div>
+    </Section>
   );
 }

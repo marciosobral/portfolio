@@ -17,7 +17,7 @@ export default function MaintenancePage() {
   const locale = useLocale();
 
   return (
-    <InternalShell showHome={false}>
+    <InternalShell>
       <StatusPage
         label={t('label')}
         title={t('title')}
