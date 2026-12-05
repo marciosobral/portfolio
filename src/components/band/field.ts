@@ -77,7 +77,7 @@ type View = {
 type Layer = { wicks: number[]; bodies: Map<string, number[]> };
 type Run = { level: number; color: string; layer: Layer; start: number };
 
-export type FieldHandle = { destroy(): void };
+type FieldHandle = { destroy(): void };
 
 const hash = (i: number, j: number): number => {
   const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453;

@@ -14,8 +14,7 @@ const sizes = {
     underline: 'mt-1.5',
     icon: 14,
   },
-  // Footer links sit next to plain text (copyright, current locale), so the underline
-  // overlays below the label instead of adding height.
+  // The underline overlays below the label so footer links stay as tall as the plain text beside them.
   footer: {
     root: 'relative type-caption-base text-soft hover:text-foreground',
     row: 'gap-0.75',

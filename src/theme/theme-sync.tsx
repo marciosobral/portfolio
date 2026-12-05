@@ -5,8 +5,7 @@ import { useMountLayoutEffect } from '@/hooks/use-mount-effect';
 import { SYSTEM_DARK_QUERY, themeFamily } from './config';
 import { applyMode, isMode, readStoredMode, systemMode } from './dom';
 
-// The <head> script does not run when React renders the document on the client
-// (the 404 arrives as an error shell), so the same attributes are ensured here.
+// The <head> script does not run in the client-rendered 404 shell, so its attributes are set here.
 export function ThemeSync() {
   useMountLayoutEffect(() => {
     const root = document.documentElement;

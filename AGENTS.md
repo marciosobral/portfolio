@@ -11,10 +11,12 @@ messages/                  UI text: en-US.json and pt-BR.json (pt-BR is typed ag
 public/og/                 Open Graph and Twitter images, declared in src/lib/metadata.ts
 scripts/assert-static.mjs  fails `pnpm verify` when a localized page is not fully static
 scripts/assert-css.mjs     fails `pnpm verify` when the built CSS loses the theme reveal timing or Geist Mono gets a generated fallback
+scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical form in `pnpm format`; fails `pnpm lint` when one is not canonical
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
-src/components/layout/     TopNav, Footer, LocaleSwitcher, InternalShell, StatusPage, Loader
+src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage, Loader
+src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (emails, profiles)
@@ -32,8 +34,8 @@ src/tests/                 Vitest specs
 | ------------------------------- | ---------------- |
 | Install                         | `pnpm install`   |
 | Dev                             | `pnpm dev`       |
-| Lint (Biome, zero warnings)     | `pnpm lint`      |
-| Format and safe fixes           | `pnpm format`    |
+| Lint (Biome, Tailwind classes)  | `pnpm lint`      |
+| Format, fixes, Tailwind classes | `pnpm format`    |
 | Typecheck (route types + tsc)   | `pnpm typecheck` |
 | Test                            | `pnpm test`      |
 | Build                           | `pnpm build`     |
@@ -56,7 +58,7 @@ Before calling work done, run `pnpm verify`. It must pass.
 - No `any` and no type assertions (`as`). `as const` and `satisfies` are fine; otherwise use `unknown` + narrowing or generics.
 - Imports use `@/` for `src` and `#messages/*` for the catalogs (`package.json` `imports`). Never climb directories with `../`; same-folder imports stay relative (`./x`).
 - Biome formats and lints; do not hand-format against it.
-- Tailwind: use the scale value when one exists (`gap-4.5`, not `gap-[18px]`); arbitrary values only when the scale has no match. Colors, layout sizes and text styles come from `src/styles/` (`bg-accent`, `max-w-column`, `type-display-name`, `page-container`).
+- Tailwind: use the scale value when one exists (`gap-4.5`, not `gap-[18px]`); arbitrary values only when the scale has no match. Colors, layout sizes and text styles come from `src/styles/` (`bg-accent`, `max-w-column`, `type-display-name`).
 - Conditional JSX uses `&&`. Short value ternaries are fine; a multi-line choice between blocks goes into a small function with `if`.
 - Do not call `useEffect` directly. Derive values during render; use `useMountEffect` / `useMountLayoutEffect` (`src/hooks`) for mount-only work.
 - Reuse the shared pieces instead of rebuilding them: `TextLink` / `ExternalTextLink` for text links, `buttonClassName` for buttons, `PageHeading` for page titles, `StatusPage` for status screens, `pageMetadata` for page metadata.

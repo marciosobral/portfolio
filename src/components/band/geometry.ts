@@ -1,7 +1,7 @@
 const TOOLS_HEIGHT = 28;
 const TOOLS_TOP = 24;
 
-export type BandGeometry = {
+type BandGeometry = {
   height: number;
   fieldOffset: number;
   progress: number;

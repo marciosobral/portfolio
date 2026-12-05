@@ -7,12 +7,10 @@ function readJson(path) {
 const pages = readJson('../.next/app-path-routes-manifest.json');
 const prerendered = readJson('../.next/prerender-manifest.json').routes;
 
-// Every locale has a catalog, so the message files are the list of locales.
 const locales = readdirSync(new URL('../messages/', import.meta.url))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.replace(/\.json$/, ''));
 
-// Dynamic pages like [...rest] have no fixed paths to prerender.
 const localizedPages = Object.values(pages).filter(
   (route) =>
     route.startsWith('/[locale]') &&
@@ -35,8 +33,7 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-// `compute` is an undocumented Next.js manifest field: "static" means the whole page
-// is prerendered, "resuming" means part of it still renders on every request.
+// `compute` is undocumented: "static" is fully prerendered, "resuming" renders per request.
 const unknown = required.filter((route) => !('compute' in prerendered[route]));
 
 if (unknown.length > 0) {

@@ -62,10 +62,4 @@ describe.each(['light', 'dark'] as const)('Flexoki %s', (mode) => {
       contrast(token(source, 'on-band'), token(source, 'band')),
     ).toBeGreaterThanOrEqual(4.5);
   });
-
-  it('border-soft on background meets WCAG AA for UI', () => {
-    expect(
-      contrast(token(source, 'border-soft'), background),
-    ).toBeGreaterThanOrEqual(3);
-  });
 });

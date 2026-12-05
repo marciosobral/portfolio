@@ -1,12 +1,9 @@
 import { cx } from '@/lib/cx';
 
-type ButtonVariant = 'primary' | 'secondary' | 'neutral';
+type ButtonVariant = 'neutral';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-on-accent hover:opacity-85 active:opacity-70',
   neutral: 'bg-foreground text-background hover:opacity-85 active:opacity-70',
-  secondary:
-    'border border-border-soft text-foreground hover:border-foreground hover:bg-surface-soft',
 };
 
 export function buttonClassName(

@@ -21,8 +21,8 @@ pnpm dev
 pnpm dev        # development server
 pnpm build      # production build
 pnpm start      # serve the production build
-pnpm lint       # Biome: lint, format and import order check
-pnpm format     # Biome: apply formatting, import order and safe fixes
+pnpm lint       # Biome: lint, format and import order check, plus canonical Tailwind classes
+pnpm format     # Biome: apply formatting, import order and safe fixes, plus canonical Tailwind classes
 pnpm typecheck  # route types + TypeScript
 pnpm test       # Vitest, single run
 pnpm check      # lint + typecheck + test

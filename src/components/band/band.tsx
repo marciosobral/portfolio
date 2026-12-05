@@ -47,18 +47,18 @@ export function Band({ mode, titleId }: BandProps) {
         <BandField
           panelRef={panelRef}
           canvasRef={canvasRef}
-          className='group-data-[mode=compact]:translate-y-[calc((var(--band-min)_-_var(--band-full))/2)]'
-          canvasClassName='group-data-[mode=compact]:[mask-image:linear-gradient(to_right,transparent_0_160px,#000_320px)]'
+          className='group-data-[mode=compact]:translate-y-[calc((var(--band-min)-var(--band-full))/2)]'
+          canvasClassName='group-data-[mode=compact]:mask-[linear-gradient(to_right,transparent_0_160px,#000_320px)]'
         />
         <Link
           href='/'
-          className='invisible absolute top-[calc((var(--band-min)_-_32px)/2)] left-5 translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 transition-[opacity,translate,visibility] duration-200 focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100 md:left-7'
+          className='invisible absolute top-[calc((var(--band-min)-32px)/2)] left-5 translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 transition-[opacity,translate,visibility] duration-200 focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100 md:left-7'
         >
           {site.author}
         </Link>
         <div
           ref={toolsRef}
-          className='absolute top-6 right-6 group-data-[mode=compact]:top-[calc((var(--band-min)_-_28px)/2)]'
+          className='absolute top-6 right-6 group-data-[mode=compact]:top-[calc((var(--band-min)-28px)/2)]'
         >
           <LanguageTheme />
         </div>

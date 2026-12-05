@@ -6,8 +6,7 @@ import { localizedPathname } from '@/i18n/paths';
 import { routing } from '@/i18n/routing';
 import { isMaintenanceEnabled } from '@/lib/maintenance';
 
-// Browser language only decides an outside arrival at the root (there is no locale cookie);
-// everywhere else the URL decides, so English stays reachable from a Portuguese browser.
+// Browser language only decides an arrival at the root; elsewhere the URL decides.
 const detectLocale = createMiddleware(routing);
 const routeByUrl = createMiddleware({ ...routing, localeDetection: false });
 
