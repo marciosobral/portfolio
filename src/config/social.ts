@@ -2,7 +2,7 @@ import type { AppLocale } from '@/i18n/routing';
 
 export const emails = {
   'en-US': 'me@marciosobral.com',
-  'pt-BR': 'contato@marciosobral.com',
+  'pt-BR': 'me@marciosobral.com',
 } satisfies Record<AppLocale, string>;
 
 export const profiles = {
@@ -15,5 +15,4 @@ export const profiles = {
     label: 'Portfolio',
     url: 'https://github.com/marciosobral/portfolio',
   },
-  discord: { label: 'Discord', url: 'https://discord.com/users/marciosobral' },
 } as const;

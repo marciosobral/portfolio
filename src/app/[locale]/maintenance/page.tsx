@@ -18,19 +18,15 @@ export default function MaintenancePage() {
 
   return (
     <InternalShell>
-      <StatusPage
-        label={t('label')}
-        title={t('title')}
-        description={t('description')}
-      >
-        <p className='type-body-sm text-faint'>{t('contact')}</p>
-        <div className='flex flex-wrap items-start gap-6'>
-          <EmailCopy email={emails[locale]} />
-          {[profiles.linkedin, profiles.discord].map((profile) => (
-            <ExternalTextLink key={profile.url} href={profile.url}>
-              {profile.label}
-            </ExternalTextLink>
-          ))}
+      <StatusPage title={t('title')} description={t('description')}>
+        <p className='type-label-base text-foreground'>{t('contact')}</p>
+        <div className='flex flex-col items-start gap-5 md:flex-row md:gap-0'>
+          <div className='md:w-md'>
+            <EmailCopy email={emails[locale]} />
+          </div>
+          <ExternalTextLink href={profiles.linkedin.url}>
+            {profiles.linkedin.label}
+          </ExternalTextLink>
         </div>
       </StatusPage>
     </InternalShell>
