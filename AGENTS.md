@@ -18,8 +18,9 @@ src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
+src/components/home/       Intro, LinksStrip, About, Services, Tools, SectionTitle
 src/components/seo/        JSON-LD
-src/config/                site (author, url, isProduction) and social (email, profiles)
+src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info
 src/theme/                 config, inline script, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
@@ -105,3 +106,13 @@ Never comment what the code already says. Comments are always in English.
 - Conventional commits, one line: `feat: add projects page`.
 - Work on a `MM-DD/description` branch from `preview` and open the pull request against `preview` using the template. `main` and `preview` are protected: no direct pushes, force pushes or deletion, and the CI `checks` job must pass before merge.
 - Push and open the pull request once the work is ready and `pnpm verify` passes. Never merge, force-push or create tags.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
