@@ -38,6 +38,7 @@ const TINTS = {
   2: [255, 107, 94],
 } as const satisfies Record<1 | 2, readonly [number, number, number]>;
 const WHITE_STEPS = 8;
+const FRAME_MS = 1000 / 30;
 
 type Range = readonly [number, number];
 type Point = { x: number; y: number };
@@ -73,6 +74,18 @@ type View = {
   fy: number;
   cols: number;
   rows: number;
+};
+type PairState = {
+  p: Pair;
+  ca: Point;
+  cb: Point;
+  apart: number;
+  complete: number;
+  appear: number;
+  liftB: number;
+  overlapIn: number;
+  call: number;
+  len: number;
 };
 type Layer = { wicks: number[]; bodies: Map<string, number[]> };
 type Run = { level: number; color: string; layer: Layer; start: number };
@@ -192,6 +205,7 @@ export function createField(
   let heights = new Float32Array(0);
   let orders = new Float32Array(0);
   let tints = new Uint8Array(0);
+  const history: Array<{ t: number; heights: Float32Array }> = [];
   const sources: Source[] = [];
   const pairs: Pair[] = [];
   let nextPair = ft + 0.2;
@@ -297,16 +311,9 @@ export function createField(
     });
   }
 
-  function integrate(i: number, j: number, t: number) {
-    pairAdd = 0;
-    pairOrder = 0;
-    pairCall = 0;
-    pairClear = 0;
-    pairTint = 0;
-    if (!pairs.length) return;
-    const tx = i * view.fx + t * DRIFT;
-    const ty = j * view.fy;
+  function pairStates(t: number): PairState[] {
     const { emerge: E, approach: A, hold: H, release: R } = PAIR;
+    const states: PairState[] = [];
     for (const p of pairs) {
       const age = t - p.t;
       if (age < 0 || age > PAIR_LIFE) continue;
@@ -322,17 +329,41 @@ export function createField(
         x: p.b.x + (p.mid.x - p.b.x) * k,
         y: p.b.y + (p.mid.y - p.b.y) * k,
       };
-      const appear =
-        smooth(0, E, age) * (1 - smooth(A + H + R * 0.3, A + H + R, a));
       const complete =
         smooth(A - 0.4, A + 0.4, a) * (1 - smooth(A + H, A + H + 0.9, a));
+      states.push({
+        p,
+        ca,
+        cb,
+        apart,
+        complete,
+        appear: smooth(0, E, age) * (1 - smooth(A + H + R * 0.3, A + H + R, a)),
+        liftB: PAIR.lift * (0.6 + 0.4 * complete),
+        overlapIn: smooth(A * 0.5, A, a),
+        call: smooth(A * 0.2, A * 0.4, a) * (1 - smooth(A * 0.8, A + 0.1, a)),
+        len: Math.hypot((cb.x - ca.x) / FXP, (cb.y - ca.y) / FYP),
+      });
+    }
+    return states;
+  }
+
+  function integrate(i: number, j: number, t: number, states: PairState[]) {
+    pairAdd = 0;
+    pairOrder = 0;
+    pairCall = 0;
+    pairClear = 0;
+    pairTint = 0;
+    if (!states.length) return;
+    const tx = i * view.fx + t * DRIFT;
+    const ty = j * view.fy;
+    for (const s of states) {
+      const { p, ca, cb } = s;
       const sa = halfShape(tx, ty, ca, p.ha, p);
       const sb = halfShape(tx, ty, cb, p.hb, p);
-      const liftB = PAIR.lift * (0.6 + 0.4 * complete);
-      const add = appear * Math.max(PAIR.lift * sa.g, liftB * sb.g);
+      const add = s.appear * Math.max(PAIR.lift * sa.g, s.liftB * sb.g);
       if (add > pairAdd) {
         pairAdd = add;
-        const fromA = PAIR.lift * sa.g >= liftB * sb.g;
+        const fromA = PAIR.lift * sa.g >= s.liftB * sb.g;
         pairTint = add > 0.04 ? (fromA === p.aFirst ? 1 : 2) : 0;
       }
       const origin = Math.max(
@@ -340,38 +371,33 @@ export function createField(
         halfShape(tx, ty, p.b, p.hb, p).g,
       );
       const zone = Math.max(wide(sa, p.ha), wide(sb, p.hb), origin ** 0.5);
-      const clear = PAIR.clear * appear * zone;
+      const clear = PAIR.clear * s.appear * zone;
       if (clear > pairClear) pairClear = clear;
       const overlap =
-        smooth(0.1, 0.35, Math.min(sa.g, sb.g)) *
-        smooth(A * 0.5, A, a) *
-        (1 - apart);
+        smooth(0.1, 0.35, Math.min(sa.g, sb.g)) * s.overlapIn * (1 - s.apart);
       const o = Math.max(
         overlap,
-        complete * smooth(0.25, 0.6, Math.max(sa.g, sb.g)),
+        s.complete * smooth(0.25, 0.6, Math.max(sa.g, sb.g)),
       );
       if (o > pairOrder) pairOrder = o;
-      const call =
-        smooth(A * 0.2, A * 0.4, a) * (1 - smooth(A * 0.8, A + 0.1, a));
-      if (call > 0) {
+      if (s.call > 0) {
         const mx = (tx - ca.x) / FXP;
         const my = (ty - ca.y) / FYP;
-        const len = Math.hypot((cb.x - ca.x) / FXP, (cb.y - ca.y) / FYP);
         const along = mx * p.cos + my * p.sin;
         const across = -mx * p.sin + my * p.cos;
         if (
           Math.abs(across) < view.cell * 0.6 &&
           along > p.ha.rx * 0.5 &&
-          along < len - p.hb.rx * 0.5 &&
-          call > pairCall
+          along < s.len - p.hb.rx * 0.5 &&
+          s.call > pairCall
         ) {
-          pairCall = call;
+          pairCall = s.call;
         }
       }
     }
   }
 
-  function order(i: number, j: number, t: number): number {
+  function order(i: number, j: number, t: number, states: PairState[]): number {
     let best = 0;
     pointerLift = 0;
     const tx = i * view.fx + t * DRIFT;
@@ -388,7 +414,7 @@ export function createField(
       if (o > best) best = o;
       if (s.lift) pointerLift = Math.max(pointerLift, s.lift * o);
     }
-    integrate(i, j, t);
+    integrate(i, j, t, states);
     return Math.max(best, pairOrder);
   }
 
@@ -435,18 +461,20 @@ export function createField(
 
   function draw(t: number) {
     const { cols, rows } = view;
+    const current = pairStates(t);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (heights.length !== cols * rows) {
       heights = new Float32Array(cols * rows);
       orders = new Float32Array(cols * rows);
       tints = new Uint8Array(cols * rows);
+      history.length = 0;
     }
     const sample: number[] = [];
     for (let j = 0; j < rows; j++) {
       for (let i = 0; i < cols; i++) {
         const k = j * cols + i;
-        const o = order(i, j, t);
+        const o = order(i, j, t, current);
         orders[k] = o;
         tints[k] = pairTint;
         const height = heightAt(i, j, t, o);
@@ -462,6 +490,20 @@ export function createField(
           Math.min(sample.length - 1, Math.floor(sample.length * target))
         ] ?? THRESHOLDS[0];
       balance += (cutoff - THRESHOLDS[0] - balance) * COVER_EASE;
+    }
+
+    const target = t - SLOPE_DT;
+    while (history.length > 1 && (history[1]?.t ?? Infinity) <= target) {
+      history.shift();
+    }
+    const oldest = history[0];
+    const next = history[1];
+    let past: Float32Array | undefined;
+    if (oldest && oldest.t <= target) {
+      past =
+        next && next.t - target < target - oldest.t
+          ? next.heights
+          : oldest.heights;
     }
 
     const fresh: Layer = { wicks: [], bodies: new Map() };
@@ -491,13 +533,11 @@ export function createField(
             }
           }
           if (level >= 0) {
-            const before = heightAt(
-              i,
-              j,
-              t - SLOPE_DT,
-              order(i, j, t - SLOPE_DT),
-            );
-            layer = now >= before || o > 0.5 || tint ? fresh : faded;
+            const before = past?.[k];
+            layer =
+              before === undefined || now >= before || o > 0.5 || tint
+                ? fresh
+                : faded;
           }
         }
         if (layer && wickStart < 0) {
@@ -540,6 +580,7 @@ export function createField(
       }
     }
 
+    history.push({ t, heights: heights.slice() });
     paint(fresh, 1);
     paint(faded, FADED_ALPHA);
     ctx.globalAlpha = 1;
@@ -549,6 +590,10 @@ export function createField(
     frame = 0;
     if (reduceMotion.matches) {
       draw(ft);
+      return;
+    }
+    if (last && now - last < FRAME_MS - 2) {
+      wake();
       return;
     }
     const dt = last ? Math.min(64, now - last) / 1000 : 0.016;

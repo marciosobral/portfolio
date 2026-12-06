@@ -10,7 +10,7 @@ marciosobral.com, built with Next.js 16 (App Router, Cache Components), next-int
 messages/                  UI text: en-US.json and pt-BR.json (pt-BR is typed against en-US)
 public/og/                 Open Graph and Twitter images, declared in src/lib/metadata.ts
 scripts/assert-static.mjs  fails `pnpm verify` when a localized page is not fully static
-scripts/assert-css.mjs     fails `pnpm verify` when the built CSS loses the theme reveal timing or Geist Mono gets a generated fallback
+scripts/assert-css.mjs     fails `pnpm verify` when the built CSS loses the theme reveal timing
 scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical form in `pnpm format`; fails `pnpm lint` when one is not canonical
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)

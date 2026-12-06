@@ -81,7 +81,6 @@
   --color-on-band-track: var(--on-band-track);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @theme {

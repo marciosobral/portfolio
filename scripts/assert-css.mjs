@@ -38,21 +38,4 @@ if (!revealDurations.some((duration) => duration > 0)) {
   process.exit(1);
 }
 
-// Turbopack's next/font adds an Arial fallback much wider than Geist Mono.
-const monoStack = /--font-geist-mono:([^;}]+)/.exec(css)?.[1];
-
-if (!monoStack) {
-  console.error('--font-geist-mono is missing from the built CSS.');
-  process.exit(1);
-}
-
-if (monoStack.includes('Fallback')) {
-  console.error(
-    `Geist Mono has a generated fallback font (${monoStack.trim()}); keep it on next/font/local with adjustFontFallback: false.`,
-  );
-  process.exit(1);
-}
-
-console.log(
-  'Built CSS: theme reveal keeps its duration, Geist Mono falls back to system monospace',
-);
+console.log('Built CSS: theme reveal keeps its duration');
