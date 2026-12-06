@@ -12,7 +12,7 @@ const sizes = {
   },
   // The underline overlays below the label so footer links stay as tall as the plain text beside them.
   footer: {
-    root: 'relative type-caption-base text-soft hover:text-foreground',
+    root: 'relative type-caption-base text-soft after:absolute after:inset-x-0 after:-inset-y-1.5 hover:text-foreground',
     underline: 'absolute inset-x-0 -bottom-0.5',
   },
 } satisfies Record<TextLinkSize, { root: string; underline: string }>;
@@ -24,13 +24,13 @@ function textLinkClassName(size: TextLinkSize): string {
 type TextLinkContentProps = {
   children: ReactNode;
   size?: TextLinkSize;
-  external?: boolean;
+  arrow?: '→' | '↗';
 };
 
 function TextLinkContent({
   children,
   size = 'base',
-  external = false,
+  arrow,
 }: TextLinkContentProps) {
   const style = sizes[size];
 
@@ -38,7 +38,7 @@ function TextLinkContent({
     <>
       <span>
         {children}
-        {external && <span aria-hidden>&nbsp;↗</span>}
+        {arrow && <span aria-hidden>&nbsp;{arrow}</span>}
       </span>
       <span
         aria-hidden
@@ -57,16 +57,20 @@ type TextLinkProps = Omit<
 > & {
   children: ReactNode;
   size?: TextLinkSize;
+  arrow?: boolean;
 };
 
 export function TextLink({
   children,
   size = 'base',
+  arrow = false,
   ...linkProps
 }: TextLinkProps) {
   return (
     <Link {...linkProps} className={textLinkClassName(size)}>
-      <TextLinkContent size={size}>{children}</TextLinkContent>
+      <TextLinkContent size={size} arrow={arrow ? '→' : undefined}>
+        {children}
+      </TextLinkContent>
     </Link>
   );
 }
@@ -89,7 +93,7 @@ export function ExternalTextLink({
       rel='noopener noreferrer'
       className={textLinkClassName(size)}
     >
-      <TextLinkContent size={size} external>
+      <TextLinkContent size={size} arrow='↗'>
         {children}
       </TextLinkContent>
     </a>

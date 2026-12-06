@@ -29,10 +29,11 @@ export function ThemeToggle() {
     <button
       type='button'
       onClick={toggle}
-      aria-label={t('toggleTheme')}
       className='group/theme -m-2 inline-flex items-center justify-center p-2 text-on-band focus-visible:outline focus-visible:outline-on-band'
     >
       <span className='fill-hover inline-flex size-5 items-center justify-center before:bg-on-band group-hover/theme:text-band group-hover/theme:before:origin-top group-hover/theme:before:scale-y-100'>
+        <span className='sr-only dark:hidden'>{t('themeToDark')}</span>
+        <span className='sr-only hidden dark:inline'>{t('themeToLight')}</span>
         <SunIcon
           aria-hidden
           size={14}
