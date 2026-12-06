@@ -20,7 +20,7 @@
   "shell": {
     "rights": "All rights reserved",
     "privacy": "Privacy",
-    "star": "Leave a star on GitHub",
+    "star": "Star on GitHub",
     "toggleTheme": "Switch between light and dark mode",
     "language": "Language"
   },
@@ -56,11 +56,11 @@
     "sections": {
       "email": {
         "heading": "Email",
-        "body": "There's no sign-up and no form. If you email me, I use your address and your message only to reply, and I delete everything if you ask."
+        "body": "There's no sign-up and no form. If you email me, I use it only to reply and delete it if you ask."
       },
       "browser": {
         "heading": "Browser",
-        "body": "I don't use cookies. Your browser only keeps the light or dark mode you picked and, during your visit, whether the intro animation has already played. None of it identifies you."
+        "body": "I don't use cookies. Your browser only keeps the light or dark mode you picked and, during your visit, whether the intro animation has already played."
       },
       "analytics": {
         "heading": "Analytics",

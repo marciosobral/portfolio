@@ -56,11 +56,11 @@
     "sections": {
       "email": {
         "heading": "E-mail",
-        "body": "Não tem cadastro nem formulário. Se você me mandar um e-mail, uso seu endereço e sua mensagem só para responder, e apago tudo se você pedir."
+        "body": "Não tem cadastro nem formulário. Se você me mandar um e-mail, uso ele só para te responder e apago quando você pedir."
       },
       "browser": {
         "heading": "Navegador",
-        "body": "Não uso cookies. O navegador guarda só o modo claro ou escuro que você escolheu e, durante a visita, se a animação de entrada já apareceu. Nada disso identifica você."
+        "body": "Não uso cookies. O navegador guarda só o modo claro ou escuro que você escolheu e, durante a visita, se a animação de entrada já apareceu."
       },
       "analytics": {
         "heading": "Estatísticas",
