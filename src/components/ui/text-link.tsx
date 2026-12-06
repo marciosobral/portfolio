@@ -3,12 +3,16 @@ import type { ComponentProps, ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { cx } from '@/lib/cx';
 
-type TextLinkSize = 'base' | 'footer';
+type TextLinkSize = 'base' | 'small' | 'footer';
 
 const sizes = {
   base: {
     root: 'type-label-base text-foreground',
     underline: 'mt-1.5',
+  },
+  small: {
+    root: 'relative type-label-sm text-foreground',
+    underline: 'absolute inset-x-0 -bottom-0.5',
   },
   // The underline overlays below the label so footer links stay as tall as the plain text beside them.
   footer: {
@@ -17,7 +21,7 @@ const sizes = {
   },
 } satisfies Record<TextLinkSize, { root: string; underline: string }>;
 
-function textLinkClassName(size: TextLinkSize): string {
+export function textLinkClassName(size: TextLinkSize): string {
   return cx('group inline-flex flex-col transition-colors', sizes[size].root);
 }
 
@@ -27,7 +31,7 @@ type TextLinkContentProps = {
   arrow?: '→' | '↗';
 };
 
-function TextLinkContent({
+export function TextLinkContent({
   children,
   size = 'base',
   arrow,

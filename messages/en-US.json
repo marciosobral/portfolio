@@ -26,7 +26,77 @@
     "language": "Language"
   },
   "home": {
-    "role": "Software Engineer"
+    "role": "Software Engineer",
+    "contact": "Get in touch",
+    "links": {
+      "resume": "Resume"
+    },
+    "about": {
+      "title": "About",
+      "paragraphs": {
+        "work": "I connect software with the business operations that depend on it. It started with integration problems managers brought to me, and it grew into a specialty. I was on the front line as a full ticketing platform grew and evolved. These days I build products with applied AI.",
+        "origin": "I started coding to get my own ideas off the ground. Once I began building for other people, I saw how intimidating technology can be for anyone outside the field. Ever since, I've tried to make it simpler for the people who use it and the people who maintain it.",
+        "security": "My background in cybersecurity rounds this out. When I integrate systems that handle customer and payment data, I make sure the data stays protected and access stays controlled, to keep risk low."
+      }
+    },
+    "services": {
+      "title": "What I do",
+      "items": {
+        "ai": {
+          "name": "Applied AI",
+          "description": "I build AI into the tools a company already uses, so it can automate repetitive work and answer questions using its own data and documents."
+        },
+        "seo": {
+          "name": "Technical SEO",
+          "description": "I tune a site's structure so search engines index and rank it better, covering keywords, content hierarchy, and load speed."
+        },
+        "integrations": {
+          "name": "Integrations",
+          "description": "Every platform and system works its own way. My job is to connect them so sales, payment, inventory, and shipping data flow smoothly across the operation."
+        },
+        "payments": {
+          "name": "Payments",
+          "description": "I build secure payment flows that convert well and comply with Brazil's LGPD privacy law. I work with online payments, recurring billing, installments, and card terminals."
+        },
+        "product": {
+          "name": "End-to-end product",
+          "description": "I own the whole project, from idea to launch: concept, design, and code. After it goes live, I keep monitoring and refining it."
+        }
+      }
+    },
+    "tools": {
+      "title": "What I work with",
+      "items": {
+        "languages": {
+          "label": "Languages",
+          "items": "TypeScript · JavaScript · Python · Java · SQL"
+        },
+        "interfaces": {
+          "label": "Frontend and design",
+          "items": "Figma · React · Next.js · Tailwind CSS · shadcn/ui"
+        },
+        "mobile": {
+          "label": "Mobile",
+          "items": "React Native · Expo · EAS · Kotlin · Sentry"
+        },
+        "backend": {
+          "label": "Backend and data",
+          "items": "Node.js · NestJS · GraphQL · PostgreSQL · Redis · Bull"
+        },
+        "ai": {
+          "label": "AI and customer support",
+          "items": "OpenAI API · RAG · LangChain · n8n · Meta Cloud API"
+        },
+        "infrastructure": {
+          "label": "Infrastructure",
+          "items": "Docker · Vercel · Cloudflare · Railway · Render · VPS"
+        },
+        "seo": {
+          "label": "SEO and analytics",
+          "items": "Search Console · Google Analytics · Tag Manager"
+        }
+      }
+    }
   },
   "status": {
     "notFound": {
