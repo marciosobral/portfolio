@@ -17,7 +17,7 @@ export default function HomePage() {
     <>
       <Band mode='home' titleId='home-title' />
       <main className='flex flex-1 flex-col'>
-        <Section className='flex flex-col gap-2 px-6 py-10 md:px-8 md:py-12'>
+        <Section className='flex flex-col gap-2 py-10 md:py-12'>
           <h1
             id='home-title'
             className='type-display-name-mobile text-foreground md:type-display-name'

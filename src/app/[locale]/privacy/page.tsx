@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 
   return (
     <InternalShell>
-      <Section as='div' className='px-6 py-10 md:px-8 md:py-12'>
+      <Section as='div' className='py-10 md:py-12'>
         <article className='flex flex-col gap-14 md:gap-18'>
           <PageHeading
             as='header'

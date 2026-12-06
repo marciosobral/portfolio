@@ -19,7 +19,7 @@ export function Section({
     // The top line overlays the first pixel instead of adding height, like the inside strokes in Figma.
     <Element
       className={cx(
-        'relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-soft',
+        'relative px-6 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-soft md:px-8',
         className,
       )}
     >

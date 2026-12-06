@@ -34,7 +34,7 @@ export function LanguageTheme() {
               locale={locale}
               hrefLang={locale}
               lang={locale}
-              className='relative isolate px-1.5 type-caption-chip text-on-band transition-colors duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-on-band before:transition-transform before:duration-200 before:ease-out motion-reduce:before:transition-none hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
+              className='fill-hover px-1.5 type-caption-chip text-on-band before:bg-on-band hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
             >
               {localeInfo[locale].short}
             </Link>

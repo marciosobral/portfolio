@@ -2,8 +2,6 @@ import { bandGeometry } from './geometry';
 
 type BandParts = {
   header: HTMLElement;
-  panel: HTMLElement;
-  canvas: HTMLElement;
   title: HTMLElement | null;
 };
 
@@ -13,53 +11,40 @@ const readPx = (name: string): number =>
   );
 
 // Styles are written directly so React does not re-render on every frame.
-export function followScroll({
-  header,
-  panel,
-  canvas,
-  title,
-}: BandParts): () => void {
+export function followScroll({ header, title }: BandParts): () => void {
   let frame = 0;
+  let full = 0;
+  let min = 0;
 
+  const measure = () => {
+    full = readPx('--band-full');
+    min = readPx('--band-min');
+  };
   const apply = () => {
     frame = 0;
-    const geometry = bandGeometry(
-      window.scrollY,
-      readPx('--band-full'),
-      readPx('--band-min'),
-    );
-    header.style.setProperty('--band-height', `${geometry.height}px`);
-    panel.style.transform = `translateY(${geometry.fieldOffset}px)`;
-    canvas.style.setProperty('mask-image', geometry.mask);
-    canvas.style.setProperty('-webkit-mask-image', geometry.mask);
+    const brand =
+      title && title.getBoundingClientRect().bottom <= min ? 'on' : 'off';
+    const { height, progress } = bandGeometry(window.scrollY, full, min);
+    header.style.setProperty('--band-height', `${height}px`);
+    header.style.setProperty('--band-progress', `${progress}`);
+    if (header.dataset.brand !== brand) header.dataset.brand = brand;
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(apply);
   };
+  const resize = () => {
+    measure();
+    schedule();
+  };
 
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
+  window.addEventListener('resize', resize);
+  measure();
   apply();
-
-  const min = readPx('--band-min');
-  const observer = title
-    ? new IntersectionObserver(
-        ([entry]) => {
-          const gone =
-            entry !== undefined &&
-            !entry.isIntersecting &&
-            entry.boundingClientRect.top < min;
-          header.dataset.brand = gone ? 'on' : 'off';
-        },
-        { rootMargin: `-${min}px 0px 0px 0px` },
-      )
-    : null;
-  if (observer && title) observer.observe(title);
 
   return () => {
     cancelAnimationFrame(frame);
     window.removeEventListener('scroll', schedule);
-    window.removeEventListener('resize', schedule);
-    observer?.disconnect();
+    window.removeEventListener('resize', resize);
   };
 }

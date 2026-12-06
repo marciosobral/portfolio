@@ -32,7 +32,7 @@ export function ThemeToggle() {
       aria-label={t('toggleTheme')}
       className='group/theme -m-2 inline-flex items-center justify-center p-2 text-on-band focus-visible:outline focus-visible:outline-on-band'
     >
-      <span className='relative isolate inline-flex size-5 items-center justify-center transition-colors duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-on-band before:transition-transform before:duration-200 before:ease-out motion-reduce:before:transition-none group-hover/theme:text-band group-hover/theme:before:origin-top group-hover/theme:before:scale-y-100'>
+      <span className='fill-hover inline-flex size-5 items-center justify-center before:bg-on-band group-hover/theme:text-band group-hover/theme:before:origin-top group-hover/theme:before:scale-y-100'>
         <SunIcon
           aria-hidden
           size={14}
