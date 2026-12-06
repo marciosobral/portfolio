@@ -15,9 +15,6 @@
     "error": {
       "title": "Error page",
       "description": "Page for testing the error screen."
-    },
-    "person": {
-      "jobTitle": "Software Engineer"
     }
   },
   "shell": {

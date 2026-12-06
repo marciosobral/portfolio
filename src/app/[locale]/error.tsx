@@ -20,7 +20,7 @@ export default function ErrorPage({ retry }: ErrorPageProps) {
         <button
           type='button'
           onClick={() => retry()}
-          className={buttonClassName('primary')}
+          className={buttonClassName}
         >
           {t('action')}
         </button>

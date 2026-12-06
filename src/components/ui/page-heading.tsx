@@ -1,11 +1,8 @@
-import { cx } from '@/lib/cx';
-
 type PageHeadingProps = {
   label?: string;
   title: string;
   description: string;
   as?: 'header' | 'div';
-  className?: string;
 };
 
 export function PageHeading({
@@ -13,10 +10,9 @@ export function PageHeading({
   title,
   description,
   as: Element = 'div',
-  className,
 }: PageHeadingProps) {
   return (
-    <Element className={cx('flex flex-col gap-4', className)}>
+    <Element className='flex flex-col gap-4'>
       {label && <p className='type-body-sm text-soft'>{label}</p>}
       <h1 className='type-display-name-mobile text-foreground md:type-display-name'>
         {title}

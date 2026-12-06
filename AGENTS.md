@@ -19,11 +19,11 @@ src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, St
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
 src/components/seo/        JSON-LD
-src/config/                site (author, url, isProduction) and social (emails, profiles)
+src/config/                site (author, url, isProduction) and social (email, profiles)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info
 src/theme/                 config, inline script, DOM helpers, ThemeSync, ThemeToggle, transitions
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
-src/lib/                   cx, fonts, metadata, maintenance
+src/lib/                   cx, fonts, metadata
 src/hooks/                 useMountEffect, useMountLayoutEffect
 src/tests/                 Vitest specs
 ```
@@ -86,8 +86,8 @@ Never comment what the code already says. Comments are always in English.
 1. Add the localized pathname to `src/i18n/routing.ts`.
 2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band + `<main>`). The column and footer come from the layout, so pages never render them.
 3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
-4. Export `generateMetadata` with `pageMetadata(href, key)`.
-5. If it should be indexed, add it to `indexed` in `src/app/sitemap.ts`. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.
+4. Export `generateMetadata` with `pageMetadata(href)` and add the path's catalog key to `metadataKeys` in `src/lib/metadata.ts`.
+5. If it should be indexed, add it to `indexedPages` in `src/lib/metadata.ts`; the sitemap and `noindex` both read it. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.
 
 ## SEO
 

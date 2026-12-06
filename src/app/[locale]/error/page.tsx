@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { ThrowOnMount } from './throw-on-mount';
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('/error', 'error', { noindex: true });
+  return pageMetadata('/error');
 }
 
 // Lets the error screen be checked outside production; production gets a 404.

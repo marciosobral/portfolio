@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <InternalShell>
       <StatusPage title={t('title')} description={t('description')}>
-        <Link href='/' className={buttonClassName('primary')}>
+        <Link href='/' className={buttonClassName}>
           {t('action')}
         </Link>
       </StatusPage>

@@ -1,6 +1,7 @@
 @custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
 
-:root {
+:root,
+[data-theme='flexoki'][data-mode='light'] {
   --background: #ffffff;
   --foreground: #100f0f;
   --text-muted: #403e3c;
@@ -48,22 +49,6 @@
   }
 }
 
-[data-theme='flexoki'][data-mode='light'] {
-  --background: #ffffff;
-  --foreground: #100f0f;
-  --text-muted: #403e3c;
-  --text-soft: #575653;
-  --text-faint: #6f6e69;
-  --line-soft: #e3e3e1;
-  --tick: #c9c9c6;
-  --mark: #9a9a96;
-  --accent: #0c00d8;
-  --on-accent: #ffffff;
-  --band: #0c00d8;
-  --on-band: #ffffff;
-  --on-band-track: #ffffff40;
-}
-
 [data-theme='flexoki'][data-mode='dark'] {
   --background: #100f0f;
   --foreground: #e6e4d9;
@@ -101,5 +86,4 @@
 
 @theme {
   --container-column: 674px;
-  --container-band: 672px;
 }

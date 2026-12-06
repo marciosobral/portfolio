@@ -24,22 +24,21 @@ function textLinkClassName(size: TextLinkSize): string {
 type TextLinkContentProps = {
   children: ReactNode;
   size?: TextLinkSize;
-  icon?: 'back' | 'external';
+  external?: boolean;
 };
 
 function TextLinkContent({
   children,
   size = 'base',
-  icon,
+  external = false,
 }: TextLinkContentProps) {
   const style = sizes[size];
 
   return (
     <>
       <span>
-        {icon === 'back' && <span aria-hidden>←&nbsp;</span>}
         {children}
-        {icon === 'external' && <span aria-hidden>&nbsp;↗</span>}
+        {external && <span aria-hidden>&nbsp;↗</span>}
       </span>
       <span
         aria-hidden
@@ -58,20 +57,16 @@ type TextLinkProps = Omit<
 > & {
   children: ReactNode;
   size?: TextLinkSize;
-  icon?: 'back';
 };
 
 export function TextLink({
   children,
   size = 'base',
-  icon,
   ...linkProps
 }: TextLinkProps) {
   return (
     <Link {...linkProps} className={textLinkClassName(size)}>
-      <TextLinkContent size={size} icon={icon}>
-        {children}
-      </TextLinkContent>
+      <TextLinkContent size={size}>{children}</TextLinkContent>
     </Link>
   );
 }
@@ -94,7 +89,7 @@ export function ExternalTextLink({
       rel='noopener noreferrer'
       className={textLinkClassName(size)}
     >
-      <TextLinkContent size={size} icon='external'>
+      <TextLinkContent size={size} external>
         {children}
       </TextLinkContent>
     </a>

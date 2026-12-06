@@ -17,7 +17,7 @@ import { themeColors } from '@/theme/config';
 import { themeScript } from '@/theme/script';
 import { ThemeSync } from '@/theme/theme-sync';
 
-import '../globals.css';
+import '@/app/globals.css';
 
 export const viewport: Viewport = {
   themeColor: [
@@ -48,7 +48,7 @@ export default async function LocaleLayout({
   children,
 }: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
-  const t = await getTranslations('metadata');
+  const t = await getTranslations();
 
   return (
     <html
@@ -63,7 +63,7 @@ export default async function LocaleLayout({
       <body>
         <ThemeSync />
         <JsonLd
-          data={personJsonLd(t('person.jobTitle'), t('home.description'))}
+          data={personJsonLd(t('home.role'), t('metadata.home.description'))}
         />
         <JsonLd data={webSiteJsonLd(locale)} />
         <NextIntlClientProvider messages={getClientMessages(locale)}>

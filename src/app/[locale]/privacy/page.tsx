@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata';
 const sections = ['email', 'browser', 'analytics', 'hosting'] as const;
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('/privacy', 'privacy');
+  return pageMetadata('/privacy');
 }
 
 export default function PrivacyPage() {

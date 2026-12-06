@@ -6,7 +6,7 @@ const check = process.argv.includes('--check');
 const literal = /'([^'\n]*)'|"([^"\n]*)"/g;
 
 const files = readdirSync('src', { recursive: true })
-  .filter((file) => file.endsWith('.tsx'))
+  .filter((file) => /\.tsx?$/.test(file))
   .map((file) => join('src', file));
 
 const sources = new Map(

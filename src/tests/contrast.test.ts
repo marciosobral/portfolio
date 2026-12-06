@@ -2,18 +2,24 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { themeColors } from '@/theme/config';
+
 const css = readFileSync(
   resolve(process.cwd(), 'src/styles/tokens.css'),
   'utf8',
 );
 
-function block(mode: 'light' | 'dark'): string {
-  const selector = `[data-theme='flexoki'][data-mode='${mode}']`;
+function block(selector: string): string {
   const start = css.indexOf(`${selector} {`);
   if (start < 0) throw new Error(`Missing block ${selector}`);
   const end = css.indexOf('}', start);
   return css.slice(start, end);
 }
+
+const blocks = {
+  light: block(":root,\n[data-theme='flexoki'][data-mode='light']"),
+  dark: block("[data-theme='flexoki'][data-mode='dark']"),
+};
 
 function token(source: string, name: string): string {
   const match = source.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6});`));
@@ -36,7 +42,7 @@ function contrast(a: string, b: string): number {
 }
 
 describe.each(['light', 'dark'] as const)('Flexoki %s', (mode) => {
-  const source = block(mode);
+  const source = blocks[mode];
   const background = token(source, 'background');
 
   it.each(['foreground', 'text-muted', 'text-soft', 'text-faint'])(
@@ -60,3 +66,16 @@ describe.each(['light', 'dark'] as const)('Flexoki %s', (mode) => {
     ).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+it('system dark matches the dark theme', () => {
+  const tokens = (source: string) =>
+    source.match(/--[\w-]+:\s*#[0-9a-fA-F]+;/g);
+  expect(tokens(block(':root:not([data-mode])'))).toEqual(tokens(blocks.dark));
+});
+
+it.each(['light', 'dark'] as const)(
+  'theme-color for %s matches the band',
+  (mode) => {
+    expect(themeColors[mode]).toBe(token(blocks[mode], 'band'));
+  },
+);

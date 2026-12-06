@@ -9,17 +9,26 @@ import type { AppLocale, AppPathname } from '@/i18n/routing';
 
 type PageMetadataOptions = {
   absoluteTitle?: boolean;
-  noindex?: boolean;
 };
 
 type PageMetadataInput = PageMetadataOptions & {
+  noindex?: boolean;
   locale: AppLocale;
   href: AppPathname;
   title: string;
   description: string;
 };
 
-type PageMetadataKey = Exclude<keyof Catalog['metadata'], 'person'>;
+type PageMetadataKey = keyof Catalog['metadata'];
+
+const metadataKeys = {
+  '/': 'home',
+  '/privacy': 'privacy',
+  '/maintenance': 'maintenance',
+  '/error': 'error',
+} satisfies Record<AppPathname, PageMetadataKey>;
+
+export const indexedPages: AppPathname[] = ['/', '/privacy'];
 
 export function buildPageMetadata({
   locale,
@@ -56,9 +65,9 @@ export function buildPageMetadata({
 
 export async function pageMetadata(
   href: AppPathname,
-  key: PageMetadataKey,
   options: PageMetadataOptions = {},
 ): Promise<Metadata> {
+  const key = metadataKeys[href];
   const [locale, t] = await Promise.all([
     getLocale(),
     getTranslations('metadata'),
@@ -69,6 +78,7 @@ export async function pageMetadata(
     href,
     title: t(`${key}.title`),
     description: t(`${key}.description`),
+    noindex: !indexedPages.includes(href),
     ...options,
   });
 }

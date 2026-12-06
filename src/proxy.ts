@@ -4,7 +4,6 @@ import createMiddleware from 'next-intl/middleware';
 
 import { localizedPathname } from '@/i18n/paths';
 import { routing } from '@/i18n/routing';
-import { isMaintenanceEnabled } from '@/lib/maintenance';
 
 // Browser language only decides an arrival at the root; elsewhere the URL decides.
 const detectLocale = createMiddleware(routing);
@@ -37,7 +36,7 @@ export default function proxy(request: NextRequest) {
   if (!hasLocale(routing.locales, locale)) return response;
 
   const onMaintenancePage = `/${rest.join('/')}` === '/maintenance';
-  const maintenance = isMaintenanceEnabled();
+  const maintenance = process.env.MAINTENANCE === 'true';
 
   if (maintenance && !onMaintenancePage) {
     return NextResponse.redirect(

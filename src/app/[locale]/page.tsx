@@ -7,7 +7,7 @@ import { site } from '@/config/site';
 import { pageMetadata } from '@/lib/metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('/', 'home', { absoluteTitle: true });
+  return pageMetadata('/', { absoluteTitle: true });
 }
 
 export default function HomePage() {
