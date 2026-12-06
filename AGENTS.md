@@ -22,7 +22,7 @@ src/components/home/       Intro, LinksStrip, About, Services, Tools, SectionTit
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info
-src/theme/                 config, inline script, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
+src/theme/                 config, inline script and ThemeScript, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
 src/hooks/                 useMountEffect, useMountLayoutEffect

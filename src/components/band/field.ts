@@ -92,6 +92,16 @@ type Run = { level: number; color: string; layer: Layer; start: number };
 
 type FieldHandle = { destroy(): void };
 
+type Snapshot = {
+  ft: number;
+  nextPair: number;
+  pairs: Pair[];
+  sources: Source[];
+};
+
+// Each page mounts its own band; the next field resumes from here.
+let snapshot: Snapshot | null = null;
+
 const hash = (i: number, j: number): number => {
   const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453;
   return s - Math.floor(s);
@@ -199,16 +209,18 @@ export function createField(
   let frame = 0;
   let visible = true;
   let last = 0;
-  let ft = 8;
+  const resume = snapshot;
+  snapshot = null;
+  let ft = resume?.ft ?? 8;
   let activity = 1;
   let balance = 0;
   let heights = new Float32Array(0);
   let orders = new Float32Array(0);
   let tints = new Uint8Array(0);
   const history: Array<{ t: number; heights: Float32Array }> = [];
-  const sources: Source[] = [];
-  const pairs: Pair[] = [];
-  let nextPair = ft + 0.2;
+  const sources: Source[] = resume?.sources ?? [];
+  const pairs: Pair[] = options.pairs ? (resume?.pairs ?? []) : [];
+  let nextPair = resume?.nextPair ?? ft + 0.2;
   let pointerLift = 0;
   let pairAdd = 0;
   let pairOrder = 0;
@@ -664,10 +676,17 @@ export function createField(
   reduceMotion.addEventListener('change', onMotionChange);
   updateActivity();
   const activityTimer = window.setInterval(updateActivity, 15_000);
+  draw(ft);
   wake();
 
   return {
     destroy() {
+      snapshot = {
+        ft,
+        nextPair,
+        pairs: options.pairs ? pairs : (resume?.pairs ?? []),
+        sources,
+      };
       cancelAnimationFrame(frame);
       frame = 0;
       visible = false;

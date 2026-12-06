@@ -3,13 +3,15 @@
 import { useRef } from 'react';
 
 import { site } from '@/config/site';
-import { useMountEffect } from '@/hooks/use-mount-effect';
+import { useMountEffect, useMountLayoutEffect } from '@/hooks/use-mount-effect';
 import { Link } from '@/i18n/navigation';
 
 import { BandField } from './band-field';
 import { releaseEntrance } from './entrance';
 import { followScroll } from './follow-scroll';
+import { growFromCompact } from './grow';
 import { LanguageTheme } from './language-theme';
+import { markPageEnter } from './page-enter';
 
 type BandProps = {
   mode: 'home' | 'compact';
@@ -21,13 +23,21 @@ export function Band({ mode, titleId }: BandProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  useMountLayoutEffect(markPageEnter);
+
   useMountEffect(() => {
     const header = headerRef.current;
     if (!header) return;
     return releaseEntrance(header);
   });
 
-  useMountEffect(() => {
+  useMountLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    return growFromCompact(header, mode);
+  });
+
+  useMountLayoutEffect(() => {
     const header = headerRef.current;
     if (mode !== 'home' || !header) return;
     return followScroll({

@@ -2,7 +2,7 @@
 
 import type { RefObject } from 'react';
 
-import { useMountEffect } from '@/hooks/use-mount-effect';
+import { useMountLayoutEffect } from '@/hooks/use-mount-effect';
 
 import { createField } from './field';
 
@@ -13,7 +13,7 @@ type BandFieldProps = {
 };
 
 export function BandField({ panelRef, canvasRef, pairs }: BandFieldProps) {
-  useMountEffect(() => {
+  useMountLayoutEffect(() => {
     const panel = panelRef.current;
     const canvas = canvasRef.current;
     if (!panel || !canvas) return;

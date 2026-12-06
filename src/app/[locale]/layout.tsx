@@ -14,7 +14,7 @@ import { getClientMessages } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
 import { themeColors } from '@/theme/config';
-import { themeScript } from '@/theme/script';
+import { ThemeScript } from '@/theme/theme-script';
 import { ThemeSync } from '@/theme/theme-sync';
 
 import '@/app/globals.css';
@@ -58,7 +58,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        <script>{themeScript}</script>
+        <ThemeScript />
       </head>
       <body>
         <ThemeSync />
