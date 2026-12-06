@@ -37,7 +37,7 @@ export function Band({ mode, titleId }: BandProps) {
     return growFromCompact(header, mode);
   });
 
-  useMountEffect(() => {
+  useMountLayoutEffect(() => {
     const header = headerRef.current;
     if (mode !== 'home' || !header) return;
     return followScroll({

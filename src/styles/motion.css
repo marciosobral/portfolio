@@ -54,6 +54,26 @@
   initial-value: 0;
 }
 
+/* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. */
+@keyframes band-collapse {
+  from {
+    --band-height: var(--band-full);
+    --band-progress: 0;
+  }
+  to {
+    --band-height: var(--band-min);
+    --band-progress: 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  header[data-band='home'] {
+    animation: band-collapse linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 calc(var(--band-full) - var(--band-min));
+  }
+}
+
 /* First visit: hold the band at full height until entrance.ts releases it; unlayered to beat the height utilities. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   [data-first-visit] header[data-band]:not([data-entered]) {
