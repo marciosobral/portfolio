@@ -16,15 +16,16 @@ src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
-src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll
+src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info
-src/theme/                 config, inline script, DOM helpers, ThemeSync, ThemeToggle, transitions
+src/theme/                 config, inline script, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
 src/hooks/                 useMountEffect, useMountLayoutEffect
+src/types/                 next-intl type augmentation
 src/tests/                 Vitest specs
 ```
 
@@ -102,5 +103,5 @@ Never comment what the code already says. Comments are always in English.
 ## Git
 
 - Conventional commits, one line: `feat: add projects page`.
-- Work on a `MM-DD/description` branch and merge through a pull request using the template; the CI `checks` job must pass.
-- Never push, open pull requests or create tags unless explicitly asked.
+- Work on a `MM-DD/description` branch from `preview` and open the pull request against `preview` using the template. `main` and `preview` are protected: no direct pushes, force pushes or deletion, and the CI `checks` job must pass before merge.
+- Push and open the pull request once the work is ready and `pnpm verify` passes. Never merge, force-push or create tags.
