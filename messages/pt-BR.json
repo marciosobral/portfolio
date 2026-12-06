@@ -21,7 +21,8 @@
     "rights": "Todos os direitos reservados",
     "privacy": "Privacidade",
     "star": "Deixe uma estrela no GitHub",
-    "toggleTheme": "Alternar entre modo claro e escuro",
+    "themeToDark": "Ativar modo escuro",
+    "themeToLight": "Ativar modo claro",
     "language": "Idioma"
   },
   "home": {

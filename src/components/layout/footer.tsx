@@ -21,7 +21,7 @@ export function Footer() {
         <p className='type-caption-base text-soft'>
           © {site.copyrightYear} · {t('rights')} ·
         </p>
-        <TextLink href='/privacy' size='footer'>
+        <TextLink href='/privacy' size='footer' arrow>
           {t('privacy')}
         </TextLink>
       </div>
