@@ -15,8 +15,8 @@ export function LanguageTheme() {
   const pathname = usePathname();
 
   return (
-    <div className='flex items-center gap-4 bg-band p-1'>
-      <nav aria-label={t('language')} className='flex'>
+    <div className='flex items-center gap-2'>
+      <nav aria-label={t('language')} className='flex bg-band p-1'>
         {order.map((locale) =>
           locale === current ? (
             <span
@@ -34,14 +34,16 @@ export function LanguageTheme() {
               locale={locale}
               hrefLang={locale}
               lang={locale}
-              className='px-1.5 type-caption-chip text-on-band transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-on-band'
+              className='relative isolate px-1.5 type-caption-chip text-on-band transition-colors duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-on-band before:transition-transform before:duration-200 before:ease-out motion-reduce:before:transition-none hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
             >
               {localeInfo[locale].short}
             </Link>
           ),
         )}
       </nav>
-      <ThemeToggle />
+      <div className='flex bg-band p-1'>
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

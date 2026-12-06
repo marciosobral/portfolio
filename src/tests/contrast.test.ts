@@ -39,17 +39,14 @@ describe.each(['light', 'dark'] as const)('Flexoki %s', (mode) => {
   const source = block(mode);
   const background = token(source, 'background');
 
-  it.each([
-    'foreground',
-    'text-muted',
-    'text-soft',
-    'text-faint',
-    'accent-text',
-  ])('%s on background meets WCAG AA for text', (name) => {
-    expect(contrast(token(source, name), background)).toBeGreaterThanOrEqual(
-      4.5,
-    );
-  });
+  it.each(['foreground', 'text-muted', 'text-soft', 'text-faint'])(
+    '%s on background meets WCAG AA for text',
+    (name) => {
+      expect(contrast(token(source, name), background)).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    },
+  );
 
   it('on-accent on accent meets WCAG AA for text', () => {
     expect(

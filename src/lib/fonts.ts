@@ -1,8 +1,9 @@
-import { Geist } from 'next/font/google';
 import localFont from 'next/font/local';
 
-const geist = Geist({
-  subsets: ['latin'],
+// Self-hosted because the Google Fonts subsets leave out the link arrows (↗, ←).
+const geist = localFont({
+  src: './fonts/geist-variable.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-geist',
 });

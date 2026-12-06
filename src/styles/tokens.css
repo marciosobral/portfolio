@@ -10,7 +10,6 @@
   --tick: #c9c9c6;
   --mark: #9a9a96;
   --accent: #0c00d8;
-  --accent-text: #0c00d8;
   --on-accent: #ffffff;
   --band: #0c00d8;
   --on-band: #ffffff;
@@ -29,7 +28,6 @@
     --tick: #403e3c;
     --mark: #575653;
     --accent: #e6e4d9;
-    --accent-text: #e6e4d9;
     --on-accent: #100f0f;
     --band: #1c1b1a;
     --on-band: #ffffff;
@@ -60,7 +58,6 @@
   --tick: #c9c9c6;
   --mark: #9a9a96;
   --accent: #0c00d8;
-  --accent-text: #0c00d8;
   --on-accent: #ffffff;
   --band: #0c00d8;
   --on-band: #ffffff;
@@ -77,7 +74,6 @@
   --tick: #403e3c;
   --mark: #575653;
   --accent: #e6e4d9;
-  --accent-text: #e6e4d9;
   --on-accent: #100f0f;
   --band: #1c1b1a;
   --on-band: #ffffff;
@@ -94,7 +90,6 @@
   --color-tick: var(--tick);
   --color-mark: var(--mark);
   --color-accent: var(--accent);
-  --color-accent-text: var(--accent-text);
   --color-on-accent: var(--on-accent);
   --color-band: var(--band);
   --color-on-band: var(--on-band);

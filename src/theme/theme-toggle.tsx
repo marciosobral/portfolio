@@ -1,6 +1,6 @@
 'use client';
 
-import { MoonIcon, SunIcon } from '@phosphor-icons/react/ssr';
+import { MoonIcon, SunIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { MouseEvent } from 'react';
 
@@ -37,12 +37,24 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       onClick={toggle}
       aria-label={t('toggleTheme')}
       className={cx(
-        '-m-2 inline-flex items-center justify-center p-2 text-on-band transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-on-band',
+        'group/theme -m-2 inline-flex items-center justify-center p-2 text-on-band focus-visible:outline focus-visible:outline-on-band',
         className,
       )}
     >
-      <SunIcon aria-hidden size={14} className='hidden dark:block' />
-      <MoonIcon aria-hidden size={14} className='block dark:hidden' />
+      <span className='relative isolate inline-flex size-5 items-center justify-center transition-colors duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-on-band before:transition-transform before:duration-200 before:ease-out motion-reduce:before:transition-none group-hover/theme:text-band group-hover/theme:before:origin-top group-hover/theme:before:scale-y-100'>
+        <SunIcon
+          aria-hidden
+          size={14}
+          strokeWidth={1.5}
+          className='hidden dark:block'
+        />
+        <MoonIcon
+          aria-hidden
+          size={14}
+          strokeWidth={1.5}
+          className='block dark:hidden'
+        />
+      </span>
     </button>
   );
 }

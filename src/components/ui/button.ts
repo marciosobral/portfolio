@@ -3,7 +3,8 @@ import { cx } from '@/lib/cx';
 type ButtonVariant = 'primary';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-on-accent hover:opacity-85 active:opacity-70',
+  primary:
+    'border border-accent bg-accent text-on-accent before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-background before:transition-transform before:duration-200 before:ease-out hover:text-accent hover:before:origin-top hover:before:scale-y-100 motion-reduce:before:transition-none',
 };
 
 export function buttonClassName(
@@ -11,7 +12,7 @@ export function buttonClassName(
   className?: string,
 ): string {
   return cx(
-    'inline-flex h-12 w-full items-center justify-center px-5 type-label-base transition-opacity md:h-10 md:w-auto',
+    'relative isolate inline-flex h-12 w-full items-center justify-center px-4.75 type-label-base transition-colors duration-200 ease-out md:h-10 md:w-auto',
     variants[variant],
     className,
   );

@@ -1,5 +1,3 @@
-import type { Icon } from '@phosphor-icons/react';
-import { ArrowLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
 import type { ComponentProps, ReactNode } from 'react';
 
 import { Link } from '@/i18n/navigation';
@@ -10,21 +8,14 @@ type TextLinkSize = 'base' | 'footer';
 const sizes = {
   base: {
     root: 'type-label-base text-foreground',
-    row: 'gap-1',
     underline: 'mt-1.5',
-    icon: 14,
   },
   // The underline overlays below the label so footer links stay as tall as the plain text beside them.
   footer: {
     root: 'relative type-caption-base text-soft hover:text-foreground',
-    row: 'gap-0.75',
     underline: 'absolute inset-x-0 -bottom-0.5',
-    icon: 11,
   },
-} satisfies Record<
-  TextLinkSize,
-  { root: string; row: string; underline: string; icon: number }
->;
+} satisfies Record<TextLinkSize, { root: string; underline: string }>;
 
 function textLinkClassName(size: TextLinkSize): string {
   return cx('group inline-flex flex-col transition-colors', sizes[size].root);
@@ -36,28 +27,6 @@ type TextLinkContentProps = {
   icon?: 'back' | 'external';
 };
 
-type WipeArrowProps = {
-  icon: Icon;
-  size: number;
-  className?: string;
-};
-
-function WipeArrow({ icon: ArrowIcon, size, className }: WipeArrowProps) {
-  return (
-    <span className='relative inline-flex shrink-0'>
-      <ArrowIcon aria-hidden size={size} />
-      <ArrowIcon
-        aria-hidden
-        size={size}
-        className={cx(
-          'arrow-wipe absolute inset-0 text-accent-text',
-          className,
-        )}
-      />
-    </span>
-  );
-}
-
 function TextLinkContent({
   children,
   size = 'base',
@@ -67,18 +36,10 @@ function TextLinkContent({
 
   return (
     <>
-      <span className={cx('inline-flex items-center', style.row)}>
-        {icon === 'back' && (
-          <WipeArrow icon={ArrowLeftIcon} size={style.icon} />
-        )}
-        <span>{children}</span>
-        {icon === 'external' && (
-          <WipeArrow
-            icon={ArrowUpRightIcon}
-            size={style.icon}
-            className='[--arrow-wipe-in-delay:200ms] [--arrow-wipe-out-delay:150ms]'
-          />
-        )}
+      <span>
+        {icon === 'back' && <span aria-hidden>←&nbsp;</span>}
+        {children}
+        {icon === 'external' && <span aria-hidden>&nbsp;↗</span>}
       </span>
       <span
         aria-hidden
