@@ -1,4 +1,11 @@
+import type { AppLocale } from '@/i18n/routing';
+
 export const email = 'me@marciosobral.com';
+
+export const resume = {
+  'en-US': '/resume-marcio-sobral.pdf',
+  'pt-BR': '/curriculo-marcio-sobral.pdf',
+} satisfies Record<AppLocale, string>;
 
 export const profiles = {
   linkedin: {

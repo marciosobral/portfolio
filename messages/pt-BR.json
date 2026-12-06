@@ -26,7 +26,77 @@
     "language": "Idioma"
   },
   "home": {
-    "role": "Desenvolvedor de software"
+    "role": "Desenvolvedor de software",
+    "contact": "Fale comigo",
+    "links": {
+      "resume": "Currículo"
+    },
+    "about": {
+      "title": "Sobre",
+      "paragraphs": {
+        "work": "Trabalho conectando sistemas e operações. Comecei resolvendo problemas de integração que gestores me traziam e acabei me aprofundando nisso. Estive na linha de frente da evolução de uma plataforma completa de bilheteria. Hoje desenvolvo projetos com IA aplicada.",
+        "origin": "Comecei a programar para tirar minhas ideias do papel. Quando passei a fazer projetos para outras pessoas, percebi que a tecnologia pode assustar quem não é da área. Desde então, tento deixar a tecnologia mais simples para quem usa e para quem vai manter.",
+        "security": "Meu background em cibersegurança complementa essa atuação. Ao integrar sistemas que envolvem dados de clientes e pagamentos, cuido da proteção das informações e do controle de acesso para reduzir riscos."
+      }
+    },
+    "services": {
+      "title": "O que eu faço",
+      "items": {
+        "ai": {
+          "name": "IA aplicada",
+          "description": "Coloco IA dentro dos sistemas que a empresa já usa, para automatizar tarefas repetitivas e trazer respostas a partir de dados e documentos."
+        },
+        "seo": {
+          "name": "SEO técnico",
+          "description": "Otimizo a estrutura do site para melhorar sua indexação e seu posicionamento nos buscadores, considerando palavras-chave, hierarquia de informações e velocidade de carregamento."
+        },
+        "integrations": {
+          "name": "Integrações",
+          "description": "Cada plataforma e sistema funciona de um jeito. Meu papel é conectá-los para que informações de vendas, pagamentos, estoque e logística circulem com fluidez entre as operações."
+        },
+        "payments": {
+          "name": "Pagamentos",
+          "description": "Desenvolvo soluções seguras, pensadas para facilitar a conversão e em conformidade com a LGPD. Atuo com pagamentos online, cobranças automáticas, parcelamentos e sistemas para maquininhas de cartão."
+        },
+        "product": {
+          "name": "Produto de ponta a ponta",
+          "description": "Cuido do projeto inteiro, da ideia ao lançamento: concepção, design e programação. Depois que ele vai ao ar, sigo acompanhando e ajustando."
+        }
+      }
+    },
+    "tools": {
+      "title": "Com o que eu trabalho",
+      "items": {
+        "languages": {
+          "label": "Linguagens",
+          "items": "TypeScript · JavaScript · Python · Java · SQL"
+        },
+        "interfaces": {
+          "label": "Interfaces",
+          "items": "Figma · React · Next.js · Tailwind CSS · shadcn/ui"
+        },
+        "mobile": {
+          "label": "Aplicativos",
+          "items": "React Native · Expo · EAS · Kotlin · Sentry"
+        },
+        "backend": {
+          "label": "Servidor e dados",
+          "items": "Node.js · NestJS · GraphQL · PostgreSQL · Redis · Bull"
+        },
+        "ai": {
+          "label": "IA e atendimento",
+          "items": "OpenAI API · RAG · LangChain · n8n · Meta Cloud API"
+        },
+        "infrastructure": {
+          "label": "Infraestrutura",
+          "items": "Docker · Vercel · Cloudflare · Railway · Render · VPS"
+        },
+        "seo": {
+          "label": "SEO e métricas",
+          "items": "Search Console · Google Analytics · Tag Manager"
+        }
+      }
+    }
   },
   "status": {
     "notFound": {
