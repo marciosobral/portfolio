@@ -15,7 +15,7 @@ scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical f
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
-src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage, Loader
+src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
 src/components/seo/        JSON-LD

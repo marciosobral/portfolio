@@ -4,7 +4,6 @@ type BandParts = {
   header: HTMLElement;
   panel: HTMLElement;
   canvas: HTMLElement;
-  tools: HTMLElement;
   title: HTMLElement | null;
 };
 
@@ -18,7 +17,6 @@ export function followScroll({
   header,
   panel,
   canvas,
-  tools,
   title,
 }: BandParts): () => void {
   let frame = 0;
@@ -30,11 +28,10 @@ export function followScroll({
       readPx('--band-full'),
       readPx('--band-min'),
     );
-    header.style.height = `${geometry.height}px`;
+    header.style.setProperty('--band-height', `${geometry.height}px`);
     panel.style.transform = `translateY(${geometry.fieldOffset}px)`;
     canvas.style.setProperty('mask-image', geometry.mask);
     canvas.style.setProperty('-webkit-mask-image', geometry.mask);
-    tools.style.top = `${geometry.toolsTop}px`;
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(apply);

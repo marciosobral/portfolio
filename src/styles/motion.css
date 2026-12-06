@@ -41,26 +41,24 @@
   }
 }
 
-@layer components {
-  .loader {
-    display: none;
+/* First visit: hold the band at full height until entrance.ts releases it; unlayered to beat the height utilities. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-first-visit] header[data-mode]:not([data-entered]) {
+    height: 100svh;
+    margin-bottom: -100svh;
   }
 
-  [data-first-visit] .loader {
-    display: flex;
-    animation: loader-out 400ms ease-out 500ms both;
+  [data-first-visit] header[data-mode]:not([data-entered]) [data-band-panel] {
+    height: 100svh;
   }
 }
 
-@keyframes loader-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
+header[data-entering] {
+  transition:
+    height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-first-visit] .loader {
-    display: none;
-  }
+header[data-entering] [data-band-panel] {
+  transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }

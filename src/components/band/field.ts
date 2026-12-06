@@ -176,6 +176,7 @@ function bodyColor(level: number, o: number, tint: Tint): string {
 export function createField(
   canvas: HTMLCanvasElement,
   panel: HTMLElement,
+  options: { pairs: boolean },
 ): FieldHandle {
   const context = canvas.getContext('2d');
   if (!context) return { destroy() {} };
@@ -553,7 +554,8 @@ export function createField(
     const dt = last ? Math.min(64, now - last) / 1000 : 0.016;
     last = now;
     ft += dt * (0.45 + 0.55 * activity);
-    if (ft >= nextPair) spawnPair();
+    // Pairs would fill the 64px compact strip.
+    if (options.pairs && ft >= nextPair) spawnPair();
     for (let n = pairs.length - 1; n >= 0; n--) {
       const p = pairs[n];
       if (p && ft - p.t > PAIR_LIFE) pairs.splice(n, 1);
@@ -596,8 +598,10 @@ export function createField(
 
   const onMotionChange = () => wake();
 
+  // Resizing clears the canvas, so redraw before the next paint.
   const resizeObserver = new ResizeObserver(() => {
     view = measure();
+    draw(ft);
     wake();
   });
   resizeObserver.observe(panel);

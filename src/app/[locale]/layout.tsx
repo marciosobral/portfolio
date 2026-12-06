@@ -7,7 +7,6 @@ import { Suspense } from 'react';
 
 import { Column } from '@/components/layout/column';
 import { Footer } from '@/components/layout/footer';
-import { Loader } from '@/components/layout/loader';
 import { JsonLd, personJsonLd, webSiteJsonLd } from '@/components/seo/json-ld';
 import { isProduction, site } from '@/config/site';
 import { localeInfo } from '@/i18n/locales';
@@ -63,7 +62,6 @@ export default async function LocaleLayout({
       </head>
       <body>
         <ThemeSync />
-        <Loader />
         <JsonLd
           data={personJsonLd(t('person.jobTitle'), t('home.description'))}
         />

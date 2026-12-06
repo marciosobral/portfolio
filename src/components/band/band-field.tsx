@@ -12,6 +12,7 @@ type BandFieldProps = {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   className?: string;
   canvasClassName?: string;
+  pairs: boolean;
 };
 
 export function BandField({
@@ -19,12 +20,13 @@ export function BandField({
   canvasRef,
   className,
   canvasClassName,
+  pairs,
 }: BandFieldProps) {
   useMountEffect(() => {
     const panel = panelRef.current;
     const canvas = canvasRef.current;
     if (!panel || !canvas) return;
-    const field = createField(canvas, panel);
+    const field = createField(canvas, panel, { pairs });
     return () => field.destroy();
   });
 
@@ -32,6 +34,7 @@ export function BandField({
     <div
       ref={panelRef}
       aria-hidden
+      data-band-panel
       className={cx(
         'absolute inset-x-0 top-0 h-(--band-full) will-change-transform',
         className,
