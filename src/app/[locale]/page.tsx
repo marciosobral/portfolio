@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 
 import { Band } from '@/components/band/band';
-import { Column } from '@/components/layout/column';
-import { Footer } from '@/components/layout/footer';
 import { Section } from '@/components/layout/section';
 import { site } from '@/config/site';
 import { pageMetadata } from '@/lib/metadata';
@@ -16,7 +14,7 @@ export default function HomePage() {
   const t = useTranslations('home');
 
   return (
-    <Column>
+    <>
       <Band mode='home' titleId='home-title' />
       <main className='flex flex-1 flex-col'>
         <Section className='flex flex-col gap-2 px-6 py-10 md:px-8 md:py-12'>
@@ -31,7 +29,6 @@ export default function HomePage() {
           </p>
         </Section>
       </main>
-      <Footer />
-    </Column>
+    </>
   );
 }

@@ -84,7 +84,7 @@ Never comment what the code already says. Comments are always in English.
 ## Adding a page
 
 1. Add the localized pathname to `src/i18n/routing.ts`.
-2. Create the page under `src/app/[locale]/`.
+2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band + `<main>`). The column and footer come from the layout, so pages never render them.
 3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
 4. Export `generateMetadata` with `pageMetadata(href, key)`.
 5. If it should be indexed, add it to `indexed` in `src/app/sitemap.ts`. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.
