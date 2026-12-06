@@ -1,17 +1,11 @@
 'use client';
 
-import { MoonIcon, SunIcon } from '@phosphor-icons/react/ssr';
+import { MoonIcon, SunIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { MouseEvent } from 'react';
 
-import { cx } from '@/lib/cx';
-
 import { applyMode, currentMode, storeMode } from './dom';
 import { runThemeTransition } from './transitions';
-
-type ThemeToggleProps = {
-  className?: string;
-};
 
 function transitionOrigin(event: MouseEvent<HTMLButtonElement>) {
   // Keyboard activation reports (0, 0); start the reveal from the button instead.
@@ -22,7 +16,7 @@ function transitionOrigin(event: MouseEvent<HTMLButtonElement>) {
   return { x: event.clientX, y: event.clientY };
 }
 
-export function ThemeToggle({ className }: ThemeToggleProps) {
+export function ThemeToggle() {
   const t = useTranslations('shell');
 
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
@@ -36,13 +30,22 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       type='button'
       onClick={toggle}
       aria-label={t('toggleTheme')}
-      className={cx(
-        '-m-2 inline-flex items-center justify-center p-2 text-foreground transition-colors hover:text-accent-text',
-        className,
-      )}
+      className='group/theme -m-2 inline-flex items-center justify-center p-2 text-on-band focus-visible:outline focus-visible:outline-on-band'
     >
-      <SunIcon aria-hidden size={18} className='hidden dark:block' />
-      <MoonIcon aria-hidden size={18} className='block dark:hidden' />
+      <span className='fill-hover inline-flex size-5 items-center justify-center before:bg-on-band group-hover/theme:text-band group-hover/theme:before:origin-top group-hover/theme:before:scale-y-100'>
+        <SunIcon
+          aria-hidden
+          size={14}
+          strokeWidth={1.5}
+          className='hidden dark:block'
+        />
+        <MoonIcon
+          aria-hidden
+          size={14}
+          strokeWidth={1.5}
+          className='block dark:hidden'
+        />
+      </span>
     </button>
   );
 }

@@ -16,15 +16,11 @@ export default function ErrorPage({ retry }: ErrorPageProps) {
 
   return (
     <InternalShell>
-      <StatusPage
-        label={t('label')}
-        title={t('title')}
-        description={t('description')}
-      >
+      <StatusPage title={t('title')} description={t('description')}>
         <button
           type='button'
           onClick={() => retry()}
-          className={buttonClassName('neutral')}
+          className={buttonClassName}
         >
           {t('action')}
         </button>

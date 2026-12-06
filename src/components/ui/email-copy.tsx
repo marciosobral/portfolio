@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckIcon, CopyIcon } from '@phosphor-icons/react/ssr';
+import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 
@@ -48,7 +48,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
           </span>
           {copied && (
             <span className='col-start-1 row-start-1 inline-flex items-center gap-2'>
-              <CheckIcon aria-hidden size={18} />
+              <CheckIcon aria-hidden size={18} strokeWidth={1.5} />
               {t('copied')}
             </span>
           )}
@@ -56,7 +56,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
         <span aria-hidden className='mt-1.5 block h-px w-full bg-accent' />
       </span>
       <span className='inline-flex items-center gap-1.5 pt-0.5 text-soft transition-colors group-hover:text-foreground'>
-        <CopyIcon aria-hidden size={18} />
+        <CopyIcon aria-hidden size={18} strokeWidth={1.5} />
         <span className='type-body-sm'>{t('copy')}</span>
       </span>
     </button>

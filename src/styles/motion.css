@@ -41,73 +41,28 @@
   }
 }
 
-@layer components {
-  .loader {
-    display: none;
+/* First visit: hold the band at full height until entrance.ts releases it; unlayered to beat the height utilities. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-first-visit] header[data-band]:not([data-entered]) {
+    height: 100svh;
+    margin-bottom: -100svh;
   }
 
-  [data-first-visit] .loader {
-    display: flex;
-    animation: loader-out 400ms ease-out 500ms both;
+  [data-first-visit] header[data-band]:not([data-entered]) [data-band-panel] {
+    height: 100svh;
   }
 }
 
-@keyframes loader-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
+header[data-entering] {
+  transition:
+    height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-first-visit] .loader {
-    display: none;
-  }
+header[data-entering] [data-band-panel] {
+  transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
- * Link arrows: an accent copy is wiped in left to right on hover and leaves to the right,
- * matching the underline. A transition alone would enter and leave from the same side, so
- * the entry is a keyframe animation and the exit is the transition back to the resting clip.
- */
-@layer components {
-  .arrow-wipe {
-    clip-path: inset(0 0 0 100%);
-    transition: clip-path 150ms ease-out var(--arrow-wipe-out-delay, 0ms);
-  }
-
-  .group:focus-visible .arrow-wipe {
-    clip-path: inset(0);
-    transition-delay: 0ms;
-    animation: arrow-wipe-in 150ms ease-out var(--arrow-wipe-in-delay, 0ms) both;
-  }
-
-  @media (hover: hover) {
-    .group:hover .arrow-wipe {
-      clip-path: inset(0);
-      transition-delay: 0ms;
-      animation: arrow-wipe-in 150ms ease-out var(--arrow-wipe-in-delay, 0ms)
-        both;
-    }
-  }
-}
-
-@keyframes arrow-wipe-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arrow-wipe {
-    transition: none;
-  }
-
-  .group:hover .arrow-wipe,
-  .group:focus-visible .arrow-wipe {
-    animation: none;
-  }
+@utility fill-hover {
+  @apply relative isolate transition-colors duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-200 before:ease-out motion-reduce:before:transition-none;
 }

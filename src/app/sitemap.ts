@@ -2,16 +2,15 @@ import type { MetadataRoute } from 'next';
 
 import { site } from '@/config/site';
 import { localizedPathname } from '@/i18n/paths';
-import { type AppPathname, routing } from '@/i18n/routing';
-
-const indexed: AppPathname[] = ['/', '/privacy'];
+import { routing } from '@/i18n/routing';
+import { indexedPages } from '@/lib/metadata';
 
 function absolute(path: string): string {
   return new URL(path, site.url).href;
 }
 
 export function buildSitemap(): MetadataRoute.Sitemap {
-  return indexed.flatMap((href) =>
+  return indexedPages.flatMap((href) =>
     routing.locales.map((locale) => ({
       url: absolute(localizedPathname(href, locale)),
       changeFrequency: 'monthly' as const,

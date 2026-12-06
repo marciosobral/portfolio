@@ -5,7 +5,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
-import { Loader } from '@/components/layout/loader';
+import { Column } from '@/components/layout/column';
+import { Footer } from '@/components/layout/footer';
 import { JsonLd, personJsonLd, webSiteJsonLd } from '@/components/seo/json-ld';
 import { isProduction, site } from '@/config/site';
 import { localeInfo } from '@/i18n/locales';
@@ -16,7 +17,7 @@ import { themeColors } from '@/theme/config';
 import { themeScript } from '@/theme/script';
 import { ThemeSync } from '@/theme/theme-sync';
 
-import '../globals.css';
+import '@/app/globals.css';
 
 export const viewport: Viewport = {
   themeColor: [
@@ -47,7 +48,7 @@ export default async function LocaleLayout({
   children,
 }: LayoutProps<'/[locale]'>) {
   const locale = await getLocale();
-  const t = await getTranslations('metadata');
+  const t = await getTranslations();
 
   return (
     <html
@@ -61,13 +62,15 @@ export default async function LocaleLayout({
       </head>
       <body>
         <ThemeSync />
-        <Loader />
         <JsonLd
-          data={personJsonLd(t('person.jobTitle'), t('home.description'))}
+          data={personJsonLd(t('home.role'), t('metadata.home.description'))}
         />
         <JsonLd data={webSiteJsonLd(locale)} />
         <NextIntlClientProvider messages={getClientMessages(locale)}>
-          {children}
+          <Column>
+            {children}
+            <Footer />
+          </Column>
         </NextIntlClientProvider>
         <Suspense fallback={null}>
           <Analytics />

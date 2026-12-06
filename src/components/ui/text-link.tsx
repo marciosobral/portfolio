@@ -1,5 +1,3 @@
-import type { Icon } from '@phosphor-icons/react';
-import { ArrowLeftIcon, ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
 import type { ComponentProps, ReactNode } from 'react';
 
 import { Link } from '@/i18n/navigation';
@@ -10,22 +8,14 @@ type TextLinkSize = 'base' | 'footer';
 const sizes = {
   base: {
     root: 'type-label-base text-foreground',
-    row: 'gap-1',
     underline: 'mt-1.5',
-    icon: 14,
   },
-  // Footer links sit next to plain text (copyright, current locale), so the underline
-  // overlays below the label instead of adding height.
+  // The underline overlays below the label so footer links stay as tall as the plain text beside them.
   footer: {
     root: 'relative type-caption-base text-soft hover:text-foreground',
-    row: 'gap-0.75',
     underline: 'absolute inset-x-0 -bottom-0.5',
-    icon: 11,
   },
-} satisfies Record<
-  TextLinkSize,
-  { root: string; row: string; underline: string; icon: number }
->;
+} satisfies Record<TextLinkSize, { root: string; underline: string }>;
 
 function textLinkClassName(size: TextLinkSize): string {
   return cx('group inline-flex flex-col transition-colors', sizes[size].root);
@@ -34,52 +24,21 @@ function textLinkClassName(size: TextLinkSize): string {
 type TextLinkContentProps = {
   children: ReactNode;
   size?: TextLinkSize;
-  icon?: 'back' | 'external';
+  external?: boolean;
 };
-
-type WipeArrowProps = {
-  icon: Icon;
-  size: number;
-  className?: string;
-};
-
-function WipeArrow({ icon: ArrowIcon, size, className }: WipeArrowProps) {
-  return (
-    <span className='relative inline-flex shrink-0'>
-      <ArrowIcon aria-hidden size={size} />
-      <ArrowIcon
-        aria-hidden
-        size={size}
-        className={cx(
-          'arrow-wipe absolute inset-0 text-accent-text',
-          className,
-        )}
-      />
-    </span>
-  );
-}
 
 function TextLinkContent({
   children,
   size = 'base',
-  icon,
+  external = false,
 }: TextLinkContentProps) {
   const style = sizes[size];
 
   return (
     <>
-      <span className={cx('inline-flex items-center', style.row)}>
-        {icon === 'back' && (
-          <WipeArrow icon={ArrowLeftIcon} size={style.icon} />
-        )}
-        <span>{children}</span>
-        {icon === 'external' && (
-          <WipeArrow
-            icon={ArrowUpRightIcon}
-            size={style.icon}
-            className='[--arrow-wipe-in-delay:200ms] [--arrow-wipe-out-delay:150ms]'
-          />
-        )}
+      <span>
+        {children}
+        {external && <span aria-hidden>&nbsp;↗</span>}
       </span>
       <span
         aria-hidden
@@ -98,20 +57,16 @@ type TextLinkProps = Omit<
 > & {
   children: ReactNode;
   size?: TextLinkSize;
-  icon?: 'back';
 };
 
 export function TextLink({
   children,
   size = 'base',
-  icon,
   ...linkProps
 }: TextLinkProps) {
   return (
     <Link {...linkProps} className={textLinkClassName(size)}>
-      <TextLinkContent size={size} icon={icon}>
-        {children}
-      </TextLinkContent>
+      <TextLinkContent size={size}>{children}</TextLinkContent>
     </Link>
   );
 }
@@ -134,7 +89,7 @@ export function ExternalTextLink({
       rel='noopener noreferrer'
       className={textLinkClassName(size)}
     >
-      <TextLinkContent size={size} icon='external'>
+      <TextLinkContent size={size} external>
         {children}
       </TextLinkContent>
     </a>

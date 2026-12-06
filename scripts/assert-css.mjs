@@ -22,8 +22,7 @@ function seconds(value) {
   return match[2] === 'ms' ? Number(match[1]) / 1000 : Number(match[1]);
 }
 
-// The minifier turns an `animation` shorthand without a name into `animation: none`,
-// which leaves the theme reveal with a 0s duration.
+// The minifier can turn a nameless `animation` shorthand into `none`, leaving the reveal at 0s.
 const revealDurations = rules
   .filter(({ selector }) => selector.includes('::view-transition-new(root)'))
   .flatMap(({ body }) =>
@@ -39,22 +38,4 @@ if (!revealDurations.some((duration) => duration > 0)) {
   process.exit(1);
 }
 
-// next/font/google under Turbopack adds an Arial-based fallback scaled to monospace width,
-// which renders much wider than Geist Mono until it loads.
-const monoStack = /--font-geist-mono:([^;}]+)/.exec(css)?.[1];
-
-if (!monoStack) {
-  console.error('--font-geist-mono is missing from the built CSS.');
-  process.exit(1);
-}
-
-if (monoStack.includes('Fallback')) {
-  console.error(
-    `Geist Mono has a generated fallback font (${monoStack.trim()}); keep it on next/font/local with adjustFontFallback: false.`,
-  );
-  process.exit(1);
-}
-
-console.log(
-  'Built CSS: theme reveal keeps its duration, Geist Mono falls back to system monospace',
-);
+console.log('Built CSS: theme reveal keeps its duration');

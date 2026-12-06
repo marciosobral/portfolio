@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { buildSitemap } from '@/app/sitemap';
 import { site } from '@/config/site';
-import { localizedPathname } from '@/i18n/paths';
 import { buildPageMetadata } from '@/lib/metadata';
 
 describe('buildPageMetadata', () => {
@@ -42,29 +41,6 @@ describe('buildPageMetadata', () => {
       noindex: true,
     });
     expect(page.robots).toEqual({ index: false, follow: false });
-  });
-});
-
-describe('buildPageMetadata alternates', () => {
-  const hrefs = ['/', '/privacy', '/maintenance'] as const;
-  const locales = ['en-US', 'pt-BR'] as const;
-  const cases = hrefs.flatMap((href) =>
-    locales.map((locale) => ({ href, locale })),
-  );
-
-  it.each(cases)('is consistent for $href in $locale', ({ href, locale }) => {
-    const { alternates } = buildPageMetadata({
-      locale,
-      href,
-      title: 'T',
-      description: 'D',
-    });
-    expect(alternates?.canonical).toBe(localizedPathname(href, locale));
-    expect(alternates?.languages).toEqual({
-      'en-US': localizedPathname(href, 'en-US'),
-      'pt-BR': localizedPathname(href, 'pt-BR'),
-      'x-default': localizedPathname(href, 'en-US'),
-    });
   });
 });
 

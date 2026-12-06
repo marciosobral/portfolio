@@ -20,6 +20,10 @@ export const pathnames = {
     'en-US': '/maintenance',
     'pt-BR': '/manutencao',
   },
+  '/error': {
+    'en-US': '/error',
+    'pt-BR': '/erro',
+  },
 } satisfies Pathnames<typeof locales>;
 
 export type AppPathname = keyof typeof pathnames;

@@ -1,46 +1,47 @@
 import type { Metadata } from 'next';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { InternalShell } from '@/components/layout/internal-shell';
+import { Section } from '@/components/layout/section';
 import { PageHeading } from '@/components/ui/page-heading';
-import { emails } from '@/config/social';
 import { pageMetadata } from '@/lib/metadata';
 
-const sections = ['data', 'storage', 'analytics', 'rights', 'contact'] as const;
+const sections = ['email', 'browser', 'analytics', 'hosting'] as const;
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('/privacy', 'privacy');
+  return pageMetadata('/privacy');
 }
 
 export default function PrivacyPage() {
   const t = useTranslations('privacy');
-  const locale = useLocale();
 
   return (
     <InternalShell>
-      <article className='flex w-full max-w-column flex-col'>
-        <PageHeading
-          as='header'
-          tone='faint'
-          className='pb-12'
-          label={t('lastUpdated')}
-          title={t('title')}
-          description={t('intro')}
-        />
-        {sections.map((section) => (
-          <section
-            key={section}
-            className='grid gap-3 border-t border-line-soft py-8 md:grid-cols-[240px_1fr] md:items-baseline md:gap-x-6'
-          >
-            <h2 className='type-heading-item text-foreground'>
-              {t(`sections.${section}.heading`)}
-            </h2>
-            <p className='type-body-base text-soft'>
-              {t(`sections.${section}.body`, { email: emails[locale] })}
-            </p>
-          </section>
-        ))}
-      </article>
+      <Section as='div' className='py-10 md:py-12'>
+        <article className='flex flex-col gap-14 md:gap-18'>
+          <PageHeading
+            as='header'
+            label={t('lastUpdated')}
+            title={t('title')}
+            description={t('intro')}
+          />
+          <div className='flex flex-col gap-6 md:gap-8'>
+            {sections.map((section) => (
+              <section
+                key={section}
+                className='flex flex-col gap-1.5 md:grid md:grid-cols-[192px_1fr] md:gap-x-8'
+              >
+                <h2 className='type-heading-item text-foreground'>
+                  {t(`sections.${section}.heading`)}
+                </h2>
+                <p className='type-body-base text-soft'>
+                  {t(`sections.${section}.body`)}
+                </p>
+              </section>
+            ))}
+          </div>
+        </article>
+      </Section>
     </InternalShell>
   );
 }
