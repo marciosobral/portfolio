@@ -17,8 +17,8 @@ src/app/[locale]/          root layout and pages (there is no app/layout.tsx on 
 src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
-src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading
-src/components/home/       Intro, LinksStrip, About, Services, Tools, SectionTitle
+src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, ContactLinks
+src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline, Contact, Signature (ink particles in ink/), SectionTitle
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info
@@ -86,7 +86,7 @@ Never comment what the code already says. Comments are always in English.
 ## Adding a page
 
 1. Add the localized pathname to `src/i18n/routing.ts`.
-2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band + `<main>`). The column and footer come from the layout, so pages never render them.
+2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band, `<main>` and footer). The column comes from the layout; only the home renders its own footer, so the signature can sit below it.
 3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
 4. Export `generateMetadata` with `pageMetadata(href)` and add the path's catalog key to `metadataKeys` in `src/lib/metadata.ts`.
 5. If it should be indexed, add it to `indexedPages` in `src/lib/metadata.ts`; the sitemap and `noindex` both read it. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.

@@ -86,3 +86,19 @@
 @theme {
   --container-column: 674px;
 }
+
+@utility bg-ticks-x {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-tick) 0 1px,
+    transparent 1px 16px
+  );
+}
+
+@utility bg-ticks-y {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-tick) 0 1px,
+    transparent 1px 15px
+  );
+}

@@ -6,7 +6,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { Column } from '@/components/layout/column';
-import { Footer } from '@/components/layout/footer';
 import { JsonLd, personJsonLd, webSiteJsonLd } from '@/components/seo/json-ld';
 import { isProduction, site } from '@/config/site';
 import { localeInfo } from '@/i18n/locales';
@@ -67,10 +66,7 @@ export default async function LocaleLayout({
         />
         <JsonLd data={webSiteJsonLd(locale)} />
         <NextIntlClientProvider messages={getClientMessages(locale)}>
-          <Column>
-            {children}
-            <Footer />
-          </Column>
+          <Column>{children}</Column>
         </NextIntlClientProvider>
         <Suspense fallback={null}>
           <Analytics />

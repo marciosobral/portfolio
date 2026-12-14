@@ -5,6 +5,7 @@ import { cx } from '@/lib/cx';
 import { EdgeTicks } from './edge-ticks';
 
 type SectionProps = {
+  id?: string;
   as?: 'section' | 'div' | 'footer';
   className?: string;
   gutter?: boolean;
@@ -12,6 +13,7 @@ type SectionProps = {
 };
 
 export function Section({
+  id,
   as: Element = 'section',
   className,
   gutter = true,
@@ -20,6 +22,7 @@ export function Section({
   return (
     // The top line overlays the first pixel instead of adding height, like the inside strokes in Figma.
     <Element
+      id={id}
       className={cx(
         'relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-soft',
         gutter && 'px-6 md:px-8',
