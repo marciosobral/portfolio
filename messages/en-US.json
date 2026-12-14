@@ -96,6 +96,23 @@
           "items": "Search Console · Google Analytics · Tag Manager"
         }
       }
+    },
+    "experience": {
+      "title": "Experience",
+      "items": {
+        "now": {
+          "label": "Now",
+          "description": "AI products that talk to a company's systems, automate routine work, and answer with real data."
+        },
+        "before": {
+          "label": "Before",
+          "description": "A ticketing platform, from the website to the card reader, with a buying app, a finance dashboard, and check-in at the door."
+        },
+        "start": {
+          "label": "Early on",
+          "description": "Custom business systems: client management, digital contract signing, and document generation."
+        }
+      }
     }
   },
   "status": {

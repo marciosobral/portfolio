@@ -96,6 +96,23 @@
           "items": "Search Console · Google Analytics · Tag Manager"
         }
       }
+    },
+    "experience": {
+      "title": "Experiência",
+      "items": {
+        "now": {
+          "label": "Hoje",
+          "description": "Produtos com IA que conversam com os sistemas da empresa, automatizam rotinas e respondem com dados."
+        },
+        "before": {
+          "label": "Antes",
+          "description": "Plataforma de ingressos, do site à maquininha, com app de compra, painel financeiro e validação na entrada."
+        },
+        "start": {
+          "label": "Início",
+          "description": "Sistemas sob medida para empresas: gestão de clientes, assinatura digital de contrato e geração de documentos."
+        }
+      }
     }
   },
   "status": {
