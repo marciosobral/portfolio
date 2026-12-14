@@ -18,7 +18,6 @@ export function getClientMessages(locale: AppLocale) {
   const catalog = catalogs[locale];
   return {
     shell: catalog.shell,
-    email: catalog.email,
     status: { error: catalog.status.error },
   };
 }

@@ -112,13 +112,9 @@
     "maintenance": {
       "title": "Under maintenance.",
       "description": "My portfolio is being updated right now. Check back soon.",
-      "contact": "Need to reach me?"
+      "contact": "Need to reach me?",
+      "email": "Email"
     }
-  },
-  "email": {
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyLabel": "Copy e-mail address {email}"
   },
   "privacy": {
     "lastUpdated": "Last updated: December 5, 2026",

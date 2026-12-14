@@ -112,13 +112,9 @@
     "maintenance": {
       "title": "Em manutenção.",
       "description": "Meu portfólio está sendo atualizado no momento. Volte em breve.",
-      "contact": "Precisa falar comigo?"
+      "contact": "Precisa falar comigo?",
+      "email": "E-mail"
     }
-  },
-  "email": {
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "copyLabel": "Copiar endereço de e-mail {email}"
   },
   "privacy": {
     "lastUpdated": "Última atualização: 5 de dezembro de 2026",

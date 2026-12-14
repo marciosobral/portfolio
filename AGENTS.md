@@ -17,7 +17,7 @@ src/app/[locale]/          root layout and pages (there is no app/layout.tsx on 
 src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
-src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, EmailCopy
+src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading
 src/components/home/       Intro, LinksStrip, About, Services, Tools, SectionTitle
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
