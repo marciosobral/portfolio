@@ -3,8 +3,11 @@ import { useTranslations } from 'next-intl';
 
 import { InternalShell } from '@/components/layout/internal-shell';
 import { StatusPage } from '@/components/layout/status-page';
-import { EmailCopy } from '@/components/ui/email-copy';
-import { ExternalTextLink } from '@/components/ui/text-link';
+import {
+  ExternalTextLink,
+  TextLinkContent,
+  textLinkClassName,
+} from '@/components/ui/text-link';
 import { email, profiles } from '@/config/social';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -19,13 +22,21 @@ export default function MaintenancePage() {
     <InternalShell>
       <StatusPage title={t('title')} description={t('description')}>
         <p className='type-label-base text-foreground'>{t('contact')}</p>
-        <div className='flex flex-col items-start gap-5 md:flex-row md:gap-0'>
-          <div className='md:w-md'>
-            <EmailCopy email={email} />
+        <div className='flex flex-col items-start gap-8 md:flex-row md:gap-0'>
+          <div className='flex flex-col items-start gap-2 md:w-56'>
+            <a href={`mailto:${email}`} className={textLinkClassName('base')}>
+              <TextLinkContent arrow='↗'>{t('email')}</TextLinkContent>
+            </a>
+            <p className='type-body-sm text-soft'>{email}</p>
           </div>
-          <ExternalTextLink href={profiles.linkedin.url}>
-            {profiles.linkedin.label}
-          </ExternalTextLink>
+          <div className='flex flex-col items-start gap-2'>
+            <ExternalTextLink href={profiles.linkedin.url}>
+              {profiles.linkedin.label}
+            </ExternalTextLink>
+            <p className='type-body-sm text-soft'>
+              {profiles.linkedin.display}
+            </p>
+          </div>
         </div>
       </StatusPage>
     </InternalShell>

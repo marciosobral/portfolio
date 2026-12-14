@@ -7,14 +7,13 @@ type TextLinkSize = 'base' | 'small' | 'footer';
 
 const sizes = {
   base: {
-    root: 'type-label-base text-foreground',
-    underline: 'mt-1.5',
+    root: 'relative type-label-base text-foreground',
+    underline: 'absolute inset-x-0 -bottom-0.75',
   },
   small: {
     root: 'relative type-label-sm text-foreground',
     underline: 'absolute inset-x-0 -bottom-0.5',
   },
-  // The underline overlays below the label so footer links stay as tall as the plain text beside them.
   footer: {
     root: 'relative type-caption-base text-soft after:absolute after:inset-x-0 after:-inset-y-1.5 hover:text-foreground',
     underline: 'absolute inset-x-0 -bottom-0.5',
