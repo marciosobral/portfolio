@@ -12,7 +12,7 @@ const sizes = {
   },
   small: {
     root: 'relative type-label-sm text-foreground',
-    underline: 'absolute inset-x-0 -bottom-0.5',
+    underline: 'absolute inset-x-0 -bottom-0.75',
   },
   footer: {
     root: 'relative type-caption-base text-soft after:absolute after:inset-x-0 after:-inset-y-1.5 hover:text-foreground',
