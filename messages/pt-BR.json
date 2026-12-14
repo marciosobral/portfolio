@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Márcio Sobral · Desenvolvedor de software",
+      "description": "Desenvolvo sites e aplicativos rápidos e seguros, ligados a pagamento, atendimento, gestão e logística, e preparados para aparecer nas buscas do Google."
+    },
+    "privacy": {
+      "title": "Política de Privacidade",
+      "description": "Quais dados este site usa, para quê, e quais são os seus direitos."
+    },
+    "maintenance": {
+      "title": "Em manutenção",
+      "description": "Meu portfólio está sendo atualizado no momento."
+    },
+    "error": {
+      "title": "Página de erro",
+      "description": "Página para testar a tela de erro."
+    }
+  },
+  "shell": {
+    "rights": "Todos os direitos reservados",
+    "privacy": "Privacidade",
+    "star": "Deixe uma estrela no GitHub",
+    "themeToDark": "Mudar para o modo escuro",
+    "themeToLight": "Mudar para o modo claro",
+    "language": "Idioma"
+  },
+  "home": {
+    "role": "Desenvolvedor de software",
+    "contact": "Fale comigo",
+    "links": {
+      "resume": "Currículo"
+    },
+    "about": {
+      "title": "Sobre",
+      "paragraphs": {
+        "work": "Trabalho conectando sistemas e operações. Comecei resolvendo problemas de integração que gestores me traziam e acabei me aprofundando nisso. Estive na linha de frente da evolução de uma plataforma completa de bilheteria. Hoje desenvolvo projetos com IA aplicada.",
+        "origin": "Comecei a programar para tirar minhas ideias do papel. Quando passei a fazer projetos para outras pessoas, percebi que a tecnologia pode assustar quem não é da área. Desde então, tento deixar a tecnologia mais simples para quem usa e para quem vai manter.",
+        "security": "Meu background em cibersegurança complementa essa atuação. Ao integrar sistemas que envolvem dados de clientes e pagamentos, cuido da proteção das informações e do controle de acesso para reduzir riscos."
+      }
+    },
+    "services": {
+      "title": "O que eu faço",
+      "items": {
+        "ai": {
+          "name": "IA aplicada",
+          "description": "Coloco IA dentro dos sistemas que a empresa já usa, para automatizar tarefas repetitivas e trazer respostas a partir de dados e documentos."
+        },
+        "seo": {
+          "name": "SEO técnico",
+          "description": "Otimizo a estrutura do site para melhorar sua indexação e seu posicionamento nos buscadores, considerando palavras-chave, hierarquia de informações e velocidade de carregamento."
+        },
+        "integrations": {
+          "name": "Integrações",
+          "description": "Cada plataforma e sistema funciona de um jeito. Meu papel é conectá-los para que informações de vendas, pagamentos, estoque e logística circulem com fluidez entre as operações."
+        },
+        "payments": {
+          "name": "Pagamentos",
+          "description": "Desenvolvo soluções seguras, pensadas para facilitar a conversão e em conformidade com a LGPD. Atuo com pagamentos online, cobranças automáticas, parcelamentos e sistemas para maquininhas de cartão."
+        },
+        "product": {
+          "name": "Produto de ponta a ponta",
+          "description": "Cuido do projeto inteiro, da ideia ao lançamento: concepção, design e programação. Depois que ele vai ao ar, sigo acompanhando e ajustando."
+        }
+      }
+    },
+    "tools": {
+      "title": "Com o que eu trabalho",
+      "items": {
+        "languages": {
+          "label": "Linguagens",
+          "items": "TypeScript · JavaScript · Python · Java · SQL"
+        },
+        "interfaces": {
+          "label": "Interfaces",
+          "items": "Figma · React · Next.js · Tailwind CSS · shadcn/ui"
+        },
+        "mobile": {
+          "label": "Aplicativos",
+          "items": "React Native · Expo · EAS · Kotlin · Sentry"
+        },
+        "backend": {
+          "label": "Servidor e dados",
+          "items": "Node.js · NestJS · GraphQL · PostgreSQL · Redis · Bull"
+        },
+        "ai": {
+          "label": "IA e atendimento",
+          "items": "OpenAI API · RAG · LangChain · n8n · Meta Cloud API"
+        },
+        "infrastructure": {
+          "label": "Infraestrutura",
+          "items": "Docker · Vercel · Cloudflare · Railway · Render · VPS"
+        },
+        "seo": {
+          "label": "SEO e métricas",
+          "items": "Search Console · Google Analytics · Tag Manager"
+        }
+      }
+    },
+    "experience": {
+      "title": "Experiência",
+      "items": {
+        "now": {
+          "label": "Hoje",
+          "description": "Produtos com IA que conversam com os sistemas da empresa, automatizam rotinas e respondem com dados."
+        },
+        "before": {
+          "label": "Antes",
+          "description": "Plataforma de ingressos, do site à maquininha, com app de compra, painel financeiro e validação na entrada."
+        },
+        "start": {
+          "label": "Início",
+          "description": "Sistemas sob medida para empresas: gestão de clientes, assinatura digital de contrato e geração de documentos."
+        }
+      }
+    }
+  },
+  "contact": {
+    "headline": "Me chama<dot>.</dot>",
+    "email": "E-mail"
+  },
+  "status": {
+    "notFound": {
+      "title": "Página não encontrada.",
+      "description": "A página que você procura não existe ou foi movida.",
+      "action": "Ir para o início"
+    },
+    "error": {
+      "title": "Algo deu errado.",
+      "description": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+      "action": "Tentar novamente"
+    },
+    "maintenance": {
+      "title": "Em manutenção.",
+      "description": "Meu portfólio está sendo atualizado no momento. Volte em breve.",
+      "contact": "Precisa falar comigo?"
+    }
+  },
+  "privacy": {
+    "lastUpdated": "Última atualização: 5 de dezembro de 2026",
+    "title": "Política de Privacidade",
+    "intro": "O que este site guarda e como pedir para apagar.",
+    "sections": {
+      "email": {
+        "heading": "E-mail",
+        "body": "Não tem cadastro nem formulário. Se você me mandar um e-mail, uso ele só para te responder e apago quando você pedir."
+      },
+      "browser": {
+        "heading": "Navegador",
+        "body": "Não uso cookies. O navegador guarda só o modo claro ou escuro que você escolheu e, durante a visita, se a animação de entrada já apareceu."
+      },
+      "analytics": {
+        "heading": "Estatísticas",
+        "body": "Uso Vercel Analytics e Speed Insights para contar visitas e medir a velocidade das páginas, sem cookies e sem identificar você."
+      },
+      "hosting": {
+        "heading": "Hospedagem",
+        "body": "O site fica na Vercel, que registra dados técnicos das visitas, como o endereço IP, para manter o serviço no ar e seguro."
+      }
+    }
+  }
+}
