@@ -115,6 +115,10 @@
       }
     }
   },
+  "contact": {
+    "headline": "Me chama<dot>.</dot>",
+    "email": "E-mail"
+  },
   "status": {
     "notFound": {
       "title": "Página não encontrada.",
@@ -129,8 +133,7 @@
     "maintenance": {
       "title": "Em manutenção.",
       "description": "Meu portfólio está sendo atualizado no momento. Volte em breve.",
-      "contact": "Precisa falar comigo?",
-      "email": "E-mail"
+      "contact": "Precisa falar comigo?"
     }
   },
   "privacy": {

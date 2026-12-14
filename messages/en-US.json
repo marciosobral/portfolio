@@ -115,6 +115,10 @@
       }
     }
   },
+  "contact": {
+    "headline": "Let's talk<dot>.</dot>",
+    "email": "Email"
+  },
   "status": {
     "notFound": {
       "title": "Page not found.",
@@ -129,8 +133,7 @@
     "maintenance": {
       "title": "Under maintenance.",
       "description": "My portfolio is being updated right now. Check back soon.",
-      "contact": "Need to reach me?",
-      "email": "Email"
+      "contact": "Need to reach me?"
     }
   },
   "privacy": {

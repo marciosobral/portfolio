@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { Band } from '@/components/band/band';
 import { About } from '@/components/home/about';
+import { Contact } from '@/components/home/contact';
 import { Experience } from '@/components/home/experience';
 import { Intro } from '@/components/home/intro';
 import { LinksStrip } from '@/components/home/links-strip';
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Services />
         <Tools />
         <Experience />
+        <Contact />
       </main>
     </>
   );

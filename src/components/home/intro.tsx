@@ -3,8 +3,9 @@ import { useTranslations } from 'next-intl';
 import { Section } from '@/components/layout/section';
 import { buttonClassName } from '@/components/ui/button';
 import { site } from '@/config/site';
-import { email } from '@/config/social';
 import { cx } from '@/lib/cx';
+
+import { contactId } from './contact';
 
 type IntroProps = {
   titleId: string;
@@ -26,10 +27,7 @@ export function Intro({ titleId }: IntroProps) {
           {t('role')}
         </p>
       </div>
-      <a
-        href={`mailto:${email}`}
-        className={cx(buttonClassName, 'md:min-w-40')}
-      >
+      <a href={`#${contactId}`} className={cx(buttonClassName, 'md:min-w-40')}>
         {t('contact')}
       </a>
     </Section>
