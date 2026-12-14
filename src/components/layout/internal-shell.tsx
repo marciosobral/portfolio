@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { Band } from '@/components/band/band';
 
+import { Footer } from './footer';
+
 type InternalShellProps = {
   children: ReactNode;
 };
@@ -11,6 +13,7 @@ export function InternalShell({ children }: InternalShellProps) {
     <>
       <Band mode='compact' />
       <main className='flex flex-1 flex-col'>{children}</main>
+      <Footer />
     </>
   );
 }

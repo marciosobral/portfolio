@@ -117,3 +117,25 @@
   font-size: 12px;
   line-height: 20px;
 }
+
+@utility type-display-signature {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 103.5px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@utility type-display-signature-mobile {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  /* 58.2px at 390 wide: the name fills the screen minus the 24px gutters (58.2 / 342). */
+  font-size: calc((100vw - 3rem) * 0.1702);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Pulls large display text left so the ink, not the side bearing, lines up with the column edge. */
+@utility ml-optical {
+  margin-left: -0.086em;
+}

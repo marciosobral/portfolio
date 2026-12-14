@@ -7,7 +7,9 @@ import { Experience } from '@/components/home/experience';
 import { Intro } from '@/components/home/intro';
 import { LinksStrip } from '@/components/home/links-strip';
 import { Services } from '@/components/home/services';
+import { Signature } from '@/components/home/signature';
 import { Tools } from '@/components/home/tools';
+import { Footer } from '@/components/layout/footer';
 import { pageMetadata } from '@/lib/metadata';
 
 export function generateMetadata(): Promise<Metadata> {
@@ -27,6 +29,8 @@ export default function HomePage() {
         <Experience />
         <Contact />
       </main>
+      <Footer closesPage={false} />
+      <Signature />
     </>
   );
 }
