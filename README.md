@@ -4,7 +4,7 @@ Portfolio built with Next.js (App Router, Cache Components), next-intl and Tailw
 
 ## Requirements
 
-- Node.js 22.12 or newer
+- Node.js 22 (22.12 or newer)
 - pnpm 10.15 or newer
 
 ## Getting started
