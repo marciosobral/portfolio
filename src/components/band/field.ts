@@ -43,7 +43,7 @@ const FRAME_MS = 1000 / 30;
 type Range = readonly [number, number];
 type Point = { x: number; y: number };
 type Half = { rx: number; ry: number };
-type Shape = { u: number; v: number; g: number };
+type Reach = { core: number; wide: number };
 type Tint = 0 | 1 | 2;
 type Source = {
   grow: number;
@@ -54,6 +54,14 @@ type Source = {
   y: number;
   t: number;
   r: number;
+};
+type Glow = {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  env: number;
+  lift: number;
 };
 type Pair = {
   a: Point;
@@ -175,16 +183,49 @@ const toTint = (value: number): Tint => {
   return 0;
 };
 
-function halfShape(tx: number, ty: number, c: Point, h: Half, p: Pair): Shape {
+// Squared distance to a mass, on its own shape and on a wider one; exp(-distance) is its strength there.
+function reach(
+  tx: number,
+  ty: number,
+  c: Point,
+  h: Half,
+  p: Pair,
+  out: Reach,
+): void {
   const dx = (tx - c.x) / FXP;
   const dy = (ty - c.y) / FYP;
-  const u = dx * p.cos + dy * p.sin;
-  const v = -dx * p.sin + dy * p.cos;
-  return { u, v, g: Math.exp(-((u / h.rx) ** 2 + (v / h.ry) ** 2)) };
+  const u = (dx * p.cos + dy * p.sin) / h.rx;
+  const v = (-dx * p.sin + dy * p.cos) / h.ry;
+  out.core = u * u + v * v;
+  out.wide = (u / 1.7) ** 2 + (v / 1.9) ** 2;
 }
 
-const wide = (s: Shape, h: Half): number =>
-  Math.exp(-((s.u / (h.rx * 1.7)) ** 2 + (s.v / (h.ry * 1.9)) ** 2));
+// Quickselect: reorders the values and returns the one that sorting from high to low would put at the index.
+export function nthLargest(
+  values: Float64Array,
+  length: number,
+  index: number,
+): number {
+  let low = 0;
+  let high = length - 1;
+  while (low < high) {
+    const pivot = values[(low + high) >> 1] ?? 0;
+    let left = low;
+    let right = high;
+    while (left <= right) {
+      while ((values[left] ?? 0) > pivot) left++;
+      while ((values[right] ?? 0) < pivot) right--;
+      if (left > right) break;
+      const swap = values[left] ?? 0;
+      values[left++] = values[right] ?? 0;
+      values[right--] = swap;
+    }
+    if (index <= right) high = right;
+    else if (index >= left) low = left;
+    else break;
+  }
+  return values[index] ?? 0;
+}
 
 function bodyColor(level: number, o: number, tint: Tint): string {
   if (tint) {
@@ -218,6 +259,10 @@ export function createField(
   let heights = new Float32Array(0);
   let orders = new Float32Array(0);
   let tints = new Uint8Array(0);
+  let sample = new Float64Array(0);
+  const nearA: Reach = { core: 0, wide: 0 };
+  const nearB: Reach = { core: 0, wide: 0 };
+  const start: Reach = { core: 0, wide: 0 };
   const history: Array<{ t: number; heights: Float32Array }> = [];
   const sources: Source[] = resume?.sources ?? [];
   const pairs: Pair[] = options.pairs ? (resume?.pairs ?? []) : [];
@@ -376,26 +421,27 @@ export function createField(
     const ty = j * view.fy;
     for (const s of states) {
       const { p, ca, cb } = s;
-      const sa = halfShape(tx, ty, ca, p.ha, p);
-      const sb = halfShape(tx, ty, cb, p.hb, p);
-      const add = s.appear * Math.max(PAIR.lift * sa.g, s.liftB * sb.g);
+      reach(tx, ty, ca, p.ha, p, nearA);
+      reach(tx, ty, cb, p.hb, p, nearB);
+      const ga = Math.exp(-nearA.core);
+      const gb = Math.exp(-nearB.core);
+      const add = s.appear * Math.max(PAIR.lift * ga, s.liftB * gb);
       if (add > pairAdd) {
         pairAdd = add;
-        const fromA = PAIR.lift * sa.g >= s.liftB * sb.g;
+        const fromA = PAIR.lift * ga >= s.liftB * gb;
         pairTint = add > 0.04 ? (fromA === p.aFirst ? 1 : 2) : 0;
       }
-      const origin = Math.max(
-        halfShape(tx, ty, p.a, p.ha, p).g,
-        halfShape(tx, ty, p.b, p.hb, p).g,
-      );
-      const zone = Math.max(wide(sa, p.ha), wide(sb, p.hb), origin ** 0.5);
-      const clear = PAIR.clear * s.appear * zone;
+      reach(tx, ty, p.a, p.ha, p, start);
+      let nearest = Math.min(nearA.wide, nearB.wide, start.core / 2);
+      reach(tx, ty, p.b, p.hb, p, start);
+      nearest = Math.min(nearest, start.core / 2);
+      const clear = PAIR.clear * s.appear * Math.exp(-nearest);
       if (clear > pairClear) pairClear = clear;
       const overlap =
-        smooth(0.1, 0.35, Math.min(sa.g, sb.g)) * s.overlapIn * (1 - s.apart);
+        smooth(0.1, 0.35, Math.min(ga, gb)) * s.overlapIn * (1 - s.apart);
       const o = Math.max(
         overlap,
-        s.complete * smooth(0.25, 0.6, Math.max(sa.g, sb.g)),
+        s.complete * smooth(0.25, 0.6, Math.max(ga, gb)),
       );
       if (o > pairOrder) pairOrder = o;
       if (s.call > 0) {
@@ -415,20 +461,44 @@ export function createField(
     }
   }
 
-  function order(i: number, j: number, t: number, states: PairState[]): number {
-    let best = 0;
-    pointerLift = 0;
-    const tx = i * view.fx + terrainX(t);
-    const ty = j * view.fy;
+  function glowsAt(t: number): Glow[] {
+    const glows: Glow[] = [];
     for (const s of sources) {
       const age = t - s.t;
       if (age < 0) continue;
       const env =
         smooth(0, s.grow, age) *
         (1 - smooth(s.grow + s.hold, s.grow + s.hold + s.release, age));
-      const d = Math.hypot((tx - s.x) / (s.r * FXP), (ty - s.y) / (s.r * FYP));
+      if (env <= 0) continue;
+      glows.push({
+        x: s.x,
+        y: s.y,
+        rx: s.r * FXP,
+        ry: s.r * FYP,
+        env,
+        lift: s.lift,
+      });
+    }
+    return glows;
+  }
+
+  function order(
+    i: number,
+    j: number,
+    t: number,
+    states: PairState[],
+    glows: Glow[],
+  ): number {
+    let best = 0;
+    pointerLift = 0;
+    const tx = i * view.fx + terrainX(t);
+    const ty = j * view.fy;
+    for (const s of glows) {
+      const dx = (tx - s.x) / s.rx;
+      if (dx >= 1 || dx <= -1) continue;
+      const d = Math.hypot(dx, (ty - s.y) / s.ry);
       if (d >= 1) continue;
-      const o = env * (1 - smooth(0.35, 1, d));
+      const o = s.env * (1 - smooth(0.35, 1, d));
       if (o > best) best = o;
       if (s.lift) pointerLift = Math.max(pointerLift, s.lift * o);
     }
@@ -480,33 +550,37 @@ export function createField(
   function draw(t: number) {
     const { cols, rows } = view;
     const current = pairStates(t);
+    const glows = glowsAt(t);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (heights.length !== cols * rows) {
       heights = new Float32Array(cols * rows);
       orders = new Float32Array(cols * rows);
       tints = new Uint8Array(cols * rows);
+      sample = new Float64Array(cols * rows);
       history.length = 0;
     }
-    const sample: number[] = [];
+    let sampled = 0;
     for (let j = 0; j < rows; j++) {
+      const ty = j * view.fy;
+      const rowGlows = glows.filter((s) => Math.abs(ty - s.y) < s.ry);
       for (let i = 0; i < cols; i++) {
         const k = j * cols + i;
-        const o = order(i, j, t, current);
+        const o = order(i, j, t, current, rowGlows);
         orders[k] = o;
         tints[k] = pairTint;
         const height = heightAt(i, j, t, o);
         heights[k] = height;
-        if ((i + j) % 3 === 0 && o < 0.5) sample.push(height);
+        if ((i + j) % 3 === 0 && o < 0.5) sample[sampled++] = height;
       }
     }
-    if (sample.length) {
-      sample.sort((a, b) => b - a);
+    if (sampled) {
       const target = TARGET_COVER * (0.55 + 0.45 * activity);
-      const cutoff =
-        sample[
-          Math.min(sample.length - 1, Math.floor(sample.length * target))
-        ] ?? THRESHOLDS[0];
+      const cutoff = nthLargest(
+        sample,
+        sampled,
+        Math.min(sampled - 1, Math.floor(sampled * target)),
+      );
       balance += (cutoff - THRESHOLDS[0] - balance) * COVER_EASE;
     }
 
