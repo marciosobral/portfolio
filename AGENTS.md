@@ -22,6 +22,7 @@ src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)
+src/motion/                page entrance, timing and reduced-motion helpers
 src/theme/                 config, inline script and ThemeScript, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
@@ -101,6 +102,12 @@ Never comment what the code already says. Comments are always in English.
 
 - The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference; tokens and `type-*` styles mirror its variables and text styles.
 - Check UI changes rendered in the browser, in both themes and both locales, before calling them done.
+
+## Motion
+
+- The grid (lines, dividers, ruler, band) stays still; content moves over it. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
+- A page change cascades (`src/motion/page-enter.ts`), an interaction moves lines and fills.
+- Curve and durations come from the `--motion-*` tokens in `src/styles/motion.css`.
 
 ## Git
 

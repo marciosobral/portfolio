@@ -12,7 +12,7 @@ type TimelineProps = {
 
 export function Timeline({ items }: TimelineProps) {
   return (
-    <div className='relative pb-10.5 pl-6 md:pt-10 md:pb-0 md:pl-0'>
+    <div data-static className='relative pb-10.5 pl-6 md:pt-10 md:pb-0 md:pl-0'>
       <TimelineRuler />
       <ol className='flex flex-col gap-8 md:grid md:grid-cols-3 md:gap-x-16'>
         {items.map((item, index) => (

@@ -129,32 +129,22 @@ header[data-entering] [data-band-panel] {
   }
 
   [data-page-enter]
-    :is(main > * > :not([aria-hidden]), footer > :not([aria-hidden])) {
+    :is(
+      :is(main > *, footer) > :not([aria-hidden], [data-static]),
+      main > * > [data-static] > :not([aria-hidden])
+    ) {
     animation: page-enter var(--motion-enter) var(--motion-ease) both;
     animation-delay: calc(
-      (var(--fade-section, 0) + var(--fade-child, 0)) *
+      (var(--enter-step, 0) + var(--enter-child, 0)) *
       50ms
     );
   }
 
-  main > :nth-child(2) {
-    --fade-section: 1;
+  main > * > :nth-child(3) {
+    --enter-child: 1;
   }
-  main > :nth-child(3) {
-    --fade-section: 2;
-  }
-  main > :nth-child(4) {
-    --fade-section: 3;
-  }
-  main > :nth-child(n + 5),
-  footer {
-    --fade-section: 4;
-  }
-  :is(main > *, footer) > :nth-child(3) {
-    --fade-child: 1;
-  }
-  :is(main > *, footer) > :nth-child(n + 4) {
-    --fade-child: 2;
+  main > * > :nth-child(n + 4) {
+    --enter-child: 2;
   }
 }
 
