@@ -26,7 +26,7 @@ export function BandField({ panelRef, canvasRef, pairs }: BandFieldProps) {
       ref={panelRef}
       aria-hidden
       data-band-panel
-      className='absolute inset-x-0 top-0 h-(--band-full) translate-y-[calc((var(--band-height)-var(--band-full))/2)] will-change-transform'
+      className='absolute inset-x-0 top-0 will-change-transform'
     >
       <canvas
         ref={canvasRef}

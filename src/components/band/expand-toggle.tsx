@@ -9,7 +9,7 @@ type ExpandToggleProps = {
 };
 
 const arrowClassName =
-  'origin-center rotate-[calc(var(--band-open)*180deg)] transition-[translate] duration-(--motion-quick) ease-out transform-fill motion-reduce:transition-none';
+  'origin-center rotate-[calc(var(--band-wide)*180deg)] transition-[translate] duration-(--motion-quick) ease-out transform-fill motion-reduce:transition-none';
 
 // Lucide's maximize-2. Each arrow turned half way draws minimize-2, so the icon turns along with the band.
 function ExpandIcon() {

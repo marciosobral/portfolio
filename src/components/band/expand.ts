@@ -44,7 +44,7 @@ export function finishCollapse(
   if (!collapsing) return () => {};
 
   const animation = header.animate(
-    [{ offset: 0, '--band-open': '1' }],
+    [{ offset: 0, '--band-open': '1', '--band-wide': '1' }],
     enterTiming(),
   );
   animation.onfinish = () => {

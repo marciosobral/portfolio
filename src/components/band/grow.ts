@@ -17,7 +17,7 @@ export function growFromCompact(
   if (!growing || prefersReducedMotion()) return () => {};
 
   const animation = header.animate(
-    [{ offset: 0, '--band-height': 'var(--band-min)', '--band-progress': '1' }],
+    [{ offset: 0, '--band-progress': '1' }],
     enterTiming(),
   );
   animation.onfinish = () => {

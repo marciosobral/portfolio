@@ -1,13 +1,7 @@
-type BandGeometry = {
-  height: number;
-  progress: number;
-};
-
-export function bandGeometry(
+export function bandProgress(
   scrollY: number,
   full: number,
   min: number,
-): BandGeometry {
-  const height = Math.max(min, full - Math.max(0, scrollY));
-  return { height, progress: (full - height) / (full - min) };
+): number {
+  return Math.min(1, Math.max(0, scrollY) / (full - min));
 }

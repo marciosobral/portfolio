@@ -1,6 +1,6 @@
 import { readPx } from '@/lib/read-px';
 
-import { bandGeometry } from './geometry';
+import { bandProgress } from './geometry';
 
 type BandParts = {
   header: HTMLElement;
@@ -21,9 +21,10 @@ export function followScroll({ header, title }: BandParts): () => void {
     frame = 0;
     const brand =
       title && title.getBoundingClientRect().bottom <= min ? 'on' : 'off';
-    const { height, progress } = bandGeometry(window.scrollY, full, min);
-    header.style.setProperty('--band-height', `${height}px`);
-    header.style.setProperty('--band-progress', `${progress}`);
+    header.style.setProperty(
+      '--band-progress',
+      `${bandProgress(window.scrollY, full, min)}`,
+    );
     if (header.dataset.brand !== brand) header.dataset.brand = brand;
   };
   const schedule = () => {
