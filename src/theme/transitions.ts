@@ -1,14 +1,9 @@
+import { prefersReducedMotion } from '@/motion/reduced-motion';
+
 import { themeTransition } from './config';
 import { radialRevealVars, type TransitionOrigin } from './radial-reveal';
 
 const REVEAL_ATTRIBUTE = 'data-theme-reveal';
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
 
 export function runThemeTransition(
   apply: () => void,

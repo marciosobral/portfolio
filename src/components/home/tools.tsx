@@ -18,7 +18,10 @@ export function Tools() {
   const t = useTranslations('home.tools');
 
   return (
-    <Section className='flex flex-col gap-8 py-12 md:gap-10 md:py-16'>
+    <Section
+      swapName='tools'
+      className='flex flex-col gap-8 py-12 md:gap-10 md:py-16'
+    >
       <SectionTitle>{t('title')}</SectionTitle>
       <dl>
         {groups.map((key) => (

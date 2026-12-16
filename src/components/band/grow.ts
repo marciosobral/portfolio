@@ -1,3 +1,6 @@
+import { prefersReducedMotion } from '@/motion/reduced-motion';
+import { enterTiming } from '@/motion/timing';
+
 type BandMode = 'home' | 'compact';
 
 let previousMode: BandMode | null = null;
@@ -11,16 +14,11 @@ export function growFromCompact(
   if (mode === 'compact') growing = false;
   if (mode === 'home' && previousMode === 'compact') growing = true;
   previousMode = mode;
-  if (
-    !growing ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    return () => {};
-  }
+  if (!growing || prefersReducedMotion()) return () => {};
 
   const animation = header.animate(
     [{ offset: 0, '--band-height': 'var(--band-min)', '--band-progress': '1' }],
-    { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    enterTiming(),
   );
   animation.onfinish = () => {
     growing = false;

@@ -15,13 +15,14 @@ scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical f
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
-src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, StatusPage
+src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, LocaleSwap, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
-src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, ContactLinks
-src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline, Contact, Signature (ink particles in ink/), SectionTitle
+src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
+src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (RulerArea, ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)
+src/motion/                page entrance, reading position across a language switch, timing and reduced-motion helpers
 src/theme/                 config, inline script and ThemeScript, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
@@ -101,6 +102,13 @@ Never comment what the code already says. Comments are always in English.
 
 - The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference; tokens and `type-*` styles mirror its variables and text styles.
 - Check UI changes rendered in the browser, in both themes and both locales, before calling them done.
+
+## Motion
+
+- The grid (lines, dividers, ruler, band) stays still; content moves over it. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
+- A page change cascades (`src/motion/page-enter.ts`), a language switch crossfades in place, an interaction moves lines and fills.
+- Link to another language with `LocaleLink`, which keeps the reading position. Give each section of a page with several a unique `swapName`, so it crossfades on its own; `InternalShell` already does it for single-section pages.
+- Curve and durations come from the `--motion-*` tokens in `src/styles/motion.css`.
 
 ## Git
 

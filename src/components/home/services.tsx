@@ -10,7 +10,10 @@ export function Services() {
   const t = useTranslations('home.services');
 
   return (
-    <Section className='flex flex-col gap-8 py-12 md:gap-10 md:py-16'>
+    <Section
+      swapName='services'
+      className='flex flex-col gap-8 py-12 md:gap-10 md:py-16'
+    >
       <SectionTitle>{t('title')}</SectionTitle>
       <ul>
         {services.map((key) => (

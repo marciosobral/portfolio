@@ -3,12 +3,14 @@ import type { ReactNode } from 'react';
 import { cx } from '@/lib/cx';
 
 import { EdgeTicks } from './edge-ticks';
+import { LocaleSwap } from './locale-swap';
 
 type SectionProps = {
   id?: string;
   as?: 'section' | 'div' | 'footer';
   className?: string;
   gutter?: boolean;
+  swapName?: string;
   children: ReactNode;
 };
 
@@ -17,9 +19,10 @@ export function Section({
   as: Element = 'section',
   className,
   gutter = true,
+  swapName,
   children,
 }: SectionProps) {
-  return (
+  const section = (
     // The top line overlays the first pixel instead of adding height, like the inside strokes in Figma.
     <Element
       id={id}
@@ -33,4 +36,7 @@ export function Section({
       {children}
     </Element>
   );
+
+  if (!swapName) return section;
+  return <LocaleSwap name={swapName}>{section}</LocaleSwap>;
 }
