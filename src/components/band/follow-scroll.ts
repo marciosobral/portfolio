@@ -1,14 +1,11 @@
+import { readPx } from '@/lib/read-px';
+
 import { bandGeometry } from './geometry';
 
 type BandParts = {
   header: HTMLElement;
   title: HTMLElement | null;
 };
-
-const readPx = (name: string): number =>
-  Number.parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue(name),
-  );
 
 // Styles are written directly so React does not re-render on every frame.
 export function followScroll({ header, title }: BandParts): () => void {
