@@ -88,16 +88,22 @@
   initial-value: 0px;
 }
 
-/* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. */
+/* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. Plain numbers only: Firefox does not interpolate var() in keyframes. */
 @keyframes band-collapse {
   from {
-    --band-height: var(--band-full);
     --band-progress: 0;
   }
   to {
-    --band-height: var(--band-min);
     --band-progress: 1;
   }
+}
+
+header[data-band] {
+  --band-height: calc(
+    var(--band-full) -
+    var(--band-progress) *
+    (var(--band-full) - var(--band-min))
+  );
 }
 
 @supports (animation-timeline: scroll()) {
