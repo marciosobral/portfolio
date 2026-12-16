@@ -10,6 +10,12 @@ export const localePrefixes = {
   'pt-BR': '/br',
 } satisfies Record<AppLocale, string>;
 
+export const localeCookie = {
+  name: 'NEXT_LOCALE',
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: 'lax',
+} as const;
+
 export const pathnames = {
   '/': '/',
   '/privacy': {
@@ -33,6 +39,6 @@ export const routing = defineRouting({
   defaultLocale,
   localePrefix: { mode: 'as-needed', prefixes: localePrefixes },
   localeDetection: true,
-  localeCookie: false,
+  localeCookie,
   pathnames,
 });

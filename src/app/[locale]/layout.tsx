@@ -6,10 +6,11 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { Column } from '@/components/layout/column';
+import { LanguageSuggestion } from '@/components/layout/language-suggestion';
 import { JsonLd, personJsonLd, webSiteJsonLd } from '@/components/seo/json-ld';
 import { isProduction, site } from '@/config/site';
 import { localeInfo } from '@/i18n/locales';
-import { getClientMessages } from '@/i18n/messages';
+import { getClientMessages, getLanguageSuggestions } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
 import { themeColors } from '@/theme/config';
@@ -67,6 +68,10 @@ export default async function LocaleLayout({
         <JsonLd data={webSiteJsonLd(locale)} />
         <NextIntlClientProvider messages={getClientMessages(locale)}>
           <Column>{children}</Column>
+          <LanguageSuggestion
+            key={locale}
+            suggestions={getLanguageSuggestions()}
+          />
         </NextIntlClientProvider>
         <Suspense fallback={null}>
           <Analytics />

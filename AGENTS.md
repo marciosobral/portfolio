@@ -15,13 +15,13 @@ scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical f
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
-src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
+src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, ContactLinks
 src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline, Contact, Signature (ink particles in ink/), SectionTitle
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
-src/i18n/                  routing, paths, messages, request config, navigation, locale info
+src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)
 src/theme/                 config, inline script and ThemeScript, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
@@ -79,7 +79,7 @@ Never comment what the code already says. Comments are always in English.
 
 - `cacheComponents` is on and every localized page must be fully static. `pnpm verify` fails when a page is missing from the prerender or still renders a part on each request (for example, request data inside `Suspense`).
 - Never read `cookies()`, `headers()` or the clock (`new Date()`, `Date.now()`) while rendering layouts, pages, metadata, sitemap, robots or manifest. It turns the page dynamic or breaks the build.
-- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). There is no locale cookie; browser language only decides an outside arrival at `/` (`src/proxy.ts`).
+- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). The `NEXT_LOCALE` cookie is written only when the visitor switches language or closes the language suggestion, never by opening a link. The saved language, then the browser's, only decides an outside arrival at `/` (`src/proxy.ts`).
 - Server Components by default. A Client Component only receives the messages listed in `getClientMessages` (`src/i18n/messages.ts`); add new client-side keys there.
 - The theme preference lives in `localStorage` and is applied by the inline script in `src/theme/script.ts` before paint. That script must stay plain ES5 with no imports. The server never reads the theme.
 
