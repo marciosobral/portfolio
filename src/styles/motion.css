@@ -41,6 +41,19 @@
   }
 }
 
+/* Typed so follow-scroll.ts reads the rem values already computed in px. */
+@property --band-full {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --band-min {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* Typed so the band height and the canvas mask can animate. */
 @property --band-height {
   syntax: '<length>';

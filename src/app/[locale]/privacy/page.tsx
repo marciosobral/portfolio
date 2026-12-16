@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             {sections.map((section) => (
               <section
                 key={section}
-                className='flex flex-col gap-1.5 md:grid md:grid-cols-[192px_1fr] md:gap-x-8'
+                className='flex flex-col gap-1.5 md:grid md:grid-cols-[12rem_1fr] md:gap-x-8'
               >
                 <h2 className='type-heading-item text-foreground'>
                   {t(`sections.${section}.heading`)}

@@ -36,15 +36,13 @@ export function ThemeToggle() {
         <span className='sr-only hidden dark:inline'>{t('themeToLight')}</span>
         <SunIcon
           aria-hidden
-          size={14}
           strokeWidth={1.5}
-          className='hidden dark:block'
+          className='hidden size-3.5 dark:block'
         />
         <MoonIcon
           aria-hidden
-          size={14}
           strokeWidth={1.5}
-          className='block dark:hidden'
+          className='block size-3.5 dark:hidden'
         />
       </span>
     </button>

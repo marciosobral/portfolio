@@ -61,28 +61,30 @@ function SuggestionBar({ locale, suggestion, onClose }: SuggestionBarProps) {
     <aside
       lang={locale}
       aria-labelledby={textId}
-      className='fixed inset-x-0 bottom-4 z-30 mx-auto flex h-10 w-fit items-center whitespace-nowrap border border-band bg-band pl-3.5 text-on-band motion-safe:animate-[page-enter_500ms_cubic-bezier(0.22,1,0.36,1)_1200ms_both] md:bottom-6 dark:border-tick'
+      className='fixed inset-x-0 bottom-4 z-30 mx-auto flex min-h-10 w-fit max-w-[calc(100%-2rem)] flex-wrap items-center border border-band bg-band pl-3.5 text-on-band motion-safe:animate-[page-enter_500ms_cubic-bezier(0.22,1,0.36,1)_1200ms_both] md:bottom-6 dark:border-tick'
     >
-      <p id={textId} className='mr-3 type-body-sm'>
+      <p id={textId} className='mr-3 py-2 type-body-sm'>
         {suggestion.text}
       </p>
-      <Link
-        href={pathname}
-        locale={locale}
-        hrefLang={locale}
-        scroll={false}
-        className='fill-hover border border-on-band bg-on-band px-1.5 type-caption-chip text-band before:bg-band after:absolute after:inset-x-0 after:-inset-y-2.5 hover:text-on-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band focus-visible:outline-offset-2'
-      >
-        {suggestion.switch}
-      </Link>
-      <button
-        type='button'
-        onClick={onClose}
-        aria-label={suggestion.close}
-        className='inline-flex size-10 items-center justify-center focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-on-band'
-      >
-        <XIcon aria-hidden size={14} strokeWidth={1.5} />
-      </button>
+      <div className='ml-auto flex items-center'>
+        <Link
+          href={pathname}
+          locale={locale}
+          hrefLang={locale}
+          scroll={false}
+          className='fill-hover border border-on-band bg-on-band px-1.5 type-caption-chip text-band before:bg-band after:absolute after:inset-x-0 after:-inset-y-2.5 hover:text-on-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band focus-visible:outline-offset-2'
+        >
+          {suggestion.switch}
+        </Link>
+        <button
+          type='button'
+          onClick={onClose}
+          aria-label={suggestion.close}
+          className='inline-flex size-9.5 items-center justify-center focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-on-band'
+        >
+          <XIcon aria-hidden strokeWidth={1.5} className='size-3.5' />
+        </button>
+      </div>
     </aside>
   );
 }

@@ -61,6 +61,7 @@ Before calling work done, run `pnpm verify`. It must pass.
 - Imports use `@/` for `src` and `#messages/*` for the catalogs (`package.json` `imports`). Never climb directories with `../`; same-folder imports stay relative (`./x`).
 - Biome formats and lints; do not hand-format against it.
 - Tailwind: use the scale value when one exists (`gap-4.5`, not `gap-[18px]`); arbitrary values only when the scale has no match. Colors, layout sizes and text styles come from `src/styles/` (`bg-accent`, `max-w-column`, `type-display-name`).
+- Sizes use `rem`, so text and layout follow the browser's font size. Keep `px` only for hairlines, decorative patterns and animation offsets.
 - Conditional JSX uses `&&`. Short value ternaries are fine; a multi-line choice between blocks goes into a small function with `if`.
 - Do not call `useEffect` directly. Derive values during render; use `useMountEffect` / `useMountLayoutEffect` (`src/hooks`) for mount-only work.
 - Reuse the shared pieces instead of rebuilding them: `TextLink` / `ExternalTextLink` for text links, `buttonClassName` for buttons, `PageHeading` for page titles, `StatusPage` for status screens, `pageMetadata` for page metadata.

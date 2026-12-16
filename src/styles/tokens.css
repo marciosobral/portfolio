@@ -38,14 +38,14 @@
 }
 
 :root {
-  --band-full: 160px;
-  --band-min: 56px;
+  --band-full: 10rem;
+  --band-min: 3.5rem;
 }
 
 @media (width >= 48rem) {
   :root {
-    --band-full: 280px;
-    --band-min: 64px;
+    --band-full: 17.5rem;
+    --band-min: 4rem;
   }
 }
 
@@ -84,7 +84,7 @@
 }
 
 @theme {
-  --container-column: 674px;
+  --container-column: 42.125rem;
 }
 
 @utility bg-ticks-x {
