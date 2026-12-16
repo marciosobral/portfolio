@@ -25,6 +25,11 @@
     "themeToLight": "Mudar para o modo claro",
     "language": "Idioma"
   },
+  "languageSuggestion": {
+    "text": "Também em português",
+    "switch": "Trocar",
+    "close": "Fechar"
+  },
   "home": {
     "role": "Desenvolvedor de software",
     "contact": "Fale comigo",
@@ -137,7 +142,7 @@
     }
   },
   "privacy": {
-    "lastUpdated": "Última atualização: 5 de dezembro de 2026",
+    "lastUpdated": "Última atualização: 16 de dezembro de 2026",
     "title": "Política de Privacidade",
     "intro": "O que este site guarda e como pedir para apagar.",
     "sections": {
@@ -147,7 +152,7 @@
       },
       "browser": {
         "heading": "Navegador",
-        "body": "Não uso cookies. O navegador guarda só o modo claro ou escuro que você escolheu e, durante a visita, se a animação de entrada já apareceu."
+        "body": "Uso um único cookie, que guarda o seu idioma por até um ano. Ele só é criado quando você troca de idioma ou fecha o aviso de idioma, e não identifica você. Fora isso, o navegador guarda só o modo claro ou escuro que você escolheu e, durante a visita, se a animação de entrada já apareceu."
       },
       "analytics": {
         "heading": "Estatísticas",

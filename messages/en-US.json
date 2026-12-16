@@ -25,6 +25,11 @@
     "themeToLight": "Switch to light mode",
     "language": "Language"
   },
+  "languageSuggestion": {
+    "text": "Also available in English",
+    "switch": "Switch",
+    "close": "Close"
+  },
   "home": {
     "role": "Software Engineer",
     "contact": "Get in touch",
@@ -137,7 +142,7 @@
     }
   },
   "privacy": {
-    "lastUpdated": "Last updated: December 5, 2026",
+    "lastUpdated": "Last updated: December 16, 2026",
     "title": "Privacy Policy",
     "intro": "What this site stores and how to ask for it to be deleted.",
     "sections": {
@@ -147,7 +152,7 @@
       },
       "browser": {
         "heading": "Browser",
-        "body": "I don't use cookies. Your browser only keeps the light or dark mode you picked and, during your visit, whether the intro animation has already played."
+        "body": "I use a single cookie, which keeps your language for up to a year. It's only created when you switch languages or close the language notice, and it doesn't identify you. Besides that, your browser only keeps the light or dark mode you picked and, during your visit, whether the intro animation has already played."
       },
       "analytics": {
         "heading": "Analytics",

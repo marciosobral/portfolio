@@ -14,6 +14,13 @@ export function getCatalog(locale: AppLocale): Catalog {
   return catalogs[locale];
 }
 
+export function getLanguageSuggestions() {
+  return {
+    'en-US': en.languageSuggestion,
+    'pt-BR': pt.languageSuggestion,
+  } satisfies Record<AppLocale, Catalog['languageSuggestion']>;
+}
+
 export function getClientMessages(locale: AppLocale) {
   const catalog = catalogs[locale];
   return {

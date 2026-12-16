@@ -5,9 +5,14 @@ import createMiddleware from 'next-intl/middleware';
 import { localizedPathname } from '@/i18n/paths';
 import { routing } from '@/i18n/routing';
 
-// Browser language only decides an arrival at the root; elsewhere the URL decides.
+// The saved or browser language only decides an arrival at the root; elsewhere the URL decides.
 const detectLocale = createMiddleware(routing);
-const routeByUrl = createMiddleware({ ...routing, localeDetection: false });
+// No cookie here: next-intl would save the language of any link opened as if the visitor had picked it.
+const routeByUrl = createMiddleware({
+  ...routing,
+  localeDetection: false,
+  localeCookie: false,
+});
 
 function arrivesFromOutside(request: NextRequest): boolean {
   const referer = request.headers.get('referer');
