@@ -19,6 +19,7 @@ export function Footer({ closesPage = true }: FooterProps) {
     // 25px on top: the footer's line is part of its layout in Figma (legal text sits at y 25).
     <Section
       as='footer'
+      swapName='footer'
       className={cx(
         'flex flex-wrap items-center gap-x-6 gap-y-4 pt-6.25 pb-6 md:gap-x-1.5',
         closesPage &&

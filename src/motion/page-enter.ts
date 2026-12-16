@@ -1,4 +1,5 @@
 import { pageSections } from './page-sections';
+import { restoreReadingPosition } from './reading-anchor';
 
 const ENTER_MS = 1000;
 const LAST_STEP = 4;
@@ -34,7 +35,8 @@ let enterPath: string | null = null;
 
 export function markPageEnter(): () => void {
   const path = window.location.pathname;
-  if (lastPath !== null && lastPath !== path) {
+  const switchedLocale = restoreReadingPosition();
+  if (!switchedLocale && lastPath !== null && lastPath !== path) {
     enterPath = path;
   }
   lastPath = path;

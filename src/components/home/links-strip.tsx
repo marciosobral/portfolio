@@ -17,6 +17,7 @@ export function LinksStrip() {
   return (
     <Section
       as='div'
+      swapName='links'
       gutter={false}
       className='grid grid-cols-3 max-[19rem]:grid-cols-1'
     >

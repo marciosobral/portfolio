@@ -4,6 +4,7 @@ import { XIcon } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useId, useState } from 'react';
 
+import { LocaleLink } from '@/components/ui/locale-link';
 import { useMountLayoutEffect } from '@/hooks/use-mount-effect';
 import {
   hasLocaleChoice,
@@ -11,7 +12,6 @@ import {
   suggestedLocale,
 } from '@/i18n/locale-choice';
 import type { Catalog } from '@/i18n/messages';
-import { Link, usePathname } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 
 type Suggestion = Catalog['languageSuggestion'];
@@ -55,7 +55,6 @@ type SuggestionBarProps = {
 
 function SuggestionBar({ locale, suggestion, onClose }: SuggestionBarProps) {
   const textId = useId();
-  const pathname = usePathname();
 
   return (
     <aside
@@ -67,15 +66,12 @@ function SuggestionBar({ locale, suggestion, onClose }: SuggestionBarProps) {
         {suggestion.text}
       </p>
       <div className='ml-auto flex items-center'>
-        <Link
-          href={pathname}
+        <LocaleLink
           locale={locale}
-          hrefLang={locale}
-          scroll={false}
           className='fill-hover border border-on-band bg-on-band px-1.5 type-caption-chip text-band before:bg-band after:absolute after:inset-x-0 after:-inset-y-2.5 hover:text-on-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band focus-visible:outline-offset-2'
         >
           {suggestion.switch}
-        </Link>
+        </LocaleLink>
         <button
           type='button'
           onClick={onClose}

@@ -2,8 +2,8 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 
+import { LocaleLink } from '@/components/ui/locale-link';
 import { localeInfo } from '@/i18n/locales';
-import { Link, usePathname } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { ThemeToggle } from '@/theme/theme-toggle';
 
@@ -12,7 +12,6 @@ const order = ['pt-BR', 'en-US'] as const satisfies readonly AppLocale[];
 export function LanguageTheme() {
   const t = useTranslations('shell');
   const current = useLocale();
-  const pathname = usePathname();
 
   return (
     <div className='flex items-center gap-2'>
@@ -28,18 +27,15 @@ export function LanguageTheme() {
               {localeInfo[locale].short}
             </span>
           ) : (
-            <Link
+            <LocaleLink
               key={locale}
-              href={pathname}
               locale={locale}
-              hrefLang={locale}
-              scroll={false}
               aria-label={localeInfo[locale].label}
               lang={locale}
               className='fill-hover px-1.5 type-caption-chip text-on-band before:bg-on-band hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
             >
               {localeInfo[locale].short}
-            </Link>
+            </LocaleLink>
           ),
         )}
       </nav>

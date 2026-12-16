@@ -1,6 +1,7 @@
 :root {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-quick: 200ms;
+  --motion-swap: 240ms;
   --motion-enter: 500ms;
 }
 
@@ -146,6 +147,39 @@ header[data-entering] [data-band-panel] {
   }
   main > * > :nth-child(n + 4) {
     --enter-child: 2;
+  }
+}
+
+:root:not([data-theme-reveal])::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.locale-crossfade),
+::view-transition-old(.locale-crossfade),
+::view-transition-new(.locale-crossfade) {
+  animation-duration: var(--motion-swap);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The band keeps drawing above the crossfade: only its live image shows. */
+::view-transition-group(.locale-live) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(.locale-live) {
+  display: none;
+}
+
+::view-transition-new(.locale-live) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.locale-crossfade),
+  ::view-transition-old(.locale-crossfade),
+  ::view-transition-new(.locale-crossfade) {
+    animation-duration: 0s;
   }
 }
 
