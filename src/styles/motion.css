@@ -124,7 +124,8 @@ header[data-entering] [data-band-panel] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  /* Not while a page enters: going back would scroll all the way down from the top. */
+  html:not([data-page-enter]) {
     scroll-behavior: smooth;
   }
 
