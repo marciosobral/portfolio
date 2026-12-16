@@ -79,7 +79,7 @@ function SuggestionBar({
       data-notice={closing ? 'closing' : 'open'}
       onAnimationEnd={finish}
       aria-labelledby={textId}
-      className='fixed inset-x-0 bottom-4 z-30 mx-auto flex min-h-10 w-fit max-w-[calc(100%-2rem)] flex-wrap items-center border border-band bg-band pl-3.5 text-on-band md:bottom-6 dark:border-tick'
+      className='fixed inset-x-0 bottom-4 z-30 mx-auto flex min-h-10 w-fit max-w-[calc(100%-2rem)] flex-wrap items-center border border-band bg-band pl-3.5 text-on-band selection:bg-on-band selection:text-band md:bottom-6 dark:border-tick'
     >
       <p id={textId} className='mr-3 py-2 type-body-sm'>
         {suggestion.text}
