@@ -72,7 +72,7 @@ export function Band({ mode, titleId }: BandProps) {
           ref={headerRef}
           data-band={mode}
           data-brand={mode === 'compact' ? 'on' : 'off'}
-          className='group sticky top-0 z-40 -mx-(--band-bleed) -mb-(--band-height) h-(--band-height) w-[calc(100%+var(--band-bleed)*2)] overflow-hidden bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
+          className='group sticky top-0 z-40 -mx-(--band-bleed) w-[calc(100%+var(--band-bleed)*2)] overflow-hidden bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
         >
           <BandField
             panelRef={panelRef}
