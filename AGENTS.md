@@ -16,7 +16,7 @@ src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, LocaleSwap, StatusPage
-src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
+src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance, ExpandToggle (home only)
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
 src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (RulerArea, ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
 src/components/seo/        JSON-LD

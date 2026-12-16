@@ -6,10 +6,12 @@
 @layer base {
   html {
     background-color: var(--background);
+    scrollbar-color: var(--text-faint) var(--background);
+    scrollbar-width: thin;
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased selection:bg-accent selection:text-on-accent;
   }
 
   button:not(:disabled),

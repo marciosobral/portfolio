@@ -74,6 +74,20 @@
   initial-value: 0;
 }
 
+/* 0 at rest, 1 when the band fills the window. */
+@property --band-open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* How far the expanded band reaches past the column on each side. */
+@property --band-bleed {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. */
 @keyframes band-collapse {
   from {
@@ -106,14 +120,60 @@
   }
 }
 
-header[data-entering] {
-  transition:
-    height var(--motion-enter) var(--motion-ease),
-    margin-bottom var(--motion-enter) var(--motion-ease);
+/* Only --band-open animates, so the band keeps following the scroll while it closes. Unlayered to beat the height utilities. */
+header[data-band='home'] {
+  --band-shown: calc(
+    var(--band-height) +
+    var(--band-open) *
+    (100dvh - var(--band-height))
+  );
+  height: var(--band-shown);
+  margin-bottom: calc(var(--band-shown) * -1);
 }
 
-header[data-entering] [data-band-panel] {
-  transition: height var(--motion-enter) var(--motion-ease);
+header[data-band='home'] [data-band-panel] {
+  height: calc(
+    var(--band-full) +
+    var(--band-open) *
+    (100dvh - var(--band-full))
+  );
+  translate: 0
+    calc((1 - var(--band-open)) * (var(--band-height) - var(--band-full)) / 2);
+}
+
+header[data-expanded] {
+  --band-open: 1;
+}
+
+@media (width >= 48rem) {
+  header[data-band='home'] {
+    /* The extra pixel covers the column border. */
+    --band-bleed: calc(
+      var(--band-open) *
+      ((100vw - var(--container-column)) / 2 + 1px)
+    );
+  }
+}
+
+/* 100vw includes the scrollbar, which would add a horizontal scroll to the expanded band. */
+html:has(header[data-band='home']) {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header[data-entering] {
+    transition:
+      height var(--motion-enter) var(--motion-ease),
+      margin-bottom var(--motion-enter) var(--motion-ease);
+  }
+
+  header[data-entering] [data-band-panel] {
+    transition: height var(--motion-enter) var(--motion-ease);
+  }
+
+  header[data-band='home']:not([data-entering]) {
+    transition: --band-open var(--motion-enter) var(--motion-ease);
+  }
 }
 
 @keyframes page-enter {

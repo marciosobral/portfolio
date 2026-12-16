@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Section } from '@/components/layout/section';
 import { TextLinkContent, textLinkClassName } from '@/components/ui/text-link';
 import { profiles, resume } from '@/config/social';
+import { cx } from '@/lib/cx';
 
 export function LinksStrip() {
   const t = useTranslations('home.links');
@@ -21,11 +22,14 @@ export function LinksStrip() {
       gutter={false}
       className='grid grid-cols-3 max-[19rem]:grid-cols-1'
     >
-      {links.map((link) => (
+      {links.map((link, index) => (
         <div
           key={link.href}
           data-static
-          className='not-first:border-l not-first:border-line-soft max-[19rem]:not-first:border-t max-[19rem]:not-first:border-l-0'
+          className={cx(
+            index > 0 &&
+              'border-l border-line-soft max-[19rem]:border-t max-[19rem]:border-l-0',
+          )}
         >
           <a
             href={link.href}

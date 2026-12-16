@@ -30,7 +30,7 @@ export function BandField({ panelRef, canvasRef, pairs }: BandFieldProps) {
     >
       <canvas
         ref={canvasRef}
-        className='absolute inset-0 size-full mask-[linear-gradient(to_right,rgb(0_0_0/calc(1-var(--band-progress,0)))_0_10rem,#000_20rem)]'
+        className='absolute inset-0 size-full mask-[linear-gradient(to_right,rgb(0_0_0/calc(1-var(--band-progress,0)*(1-var(--band-open))))_0_10rem,#000_20rem)]'
       />
     </div>
   );
