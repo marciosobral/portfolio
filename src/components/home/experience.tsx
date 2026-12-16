@@ -17,7 +17,10 @@ export function Experience() {
   }));
 
   return (
-    <Section className='flex flex-col gap-8 py-12 md:gap-10 md:py-16'>
+    <Section
+      swapName='experience'
+      className='flex flex-col gap-8 py-12 md:gap-10 md:py-16'
+    >
       <SectionTitle>{t('title')}</SectionTitle>
       <Timeline items={items} />
     </Section>

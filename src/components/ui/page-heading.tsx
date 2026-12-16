@@ -14,7 +14,7 @@ export function PageHeading({
   return (
     <Element className='flex flex-col gap-4'>
       {label && <p className='type-body-sm text-soft'>{label}</p>}
-      <h1 className='type-display-name-mobile text-foreground md:type-display-name'>
+      <h1 className='ml-optical type-display-name-mobile text-foreground md:type-display-name'>
         {title}
       </h1>
       <p className='type-body-base text-soft'>{description}</p>

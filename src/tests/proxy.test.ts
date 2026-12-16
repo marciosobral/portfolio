@@ -2,18 +2,20 @@ import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { localePrefixes } from '@/i18n/routing';
+import { localeCookie, localePrefixes } from '@/i18n/routing';
 import proxy, { config } from '@/proxy';
 
 function request(
   path: string,
   acceptLanguage = 'en-US,en;q=0.9',
   referer?: string,
+  cookie?: string,
 ) {
   return new NextRequest(`http://localhost:3000${path}`, {
     headers: {
       'accept-language': acceptLanguage,
       ...(referer ? { referer } : {}),
+      ...(cookie ? { cookie } : {}),
     },
   });
 }
@@ -77,8 +79,40 @@ describe('proxy routing', () => {
     expect(rewrittenPath(proxy(request('/privacy')))).toBe('/en-US/privacy');
   });
 
-  it('never sets a locale cookie', () => {
-    const response = proxy(request('/br'));
+  it('prefers the saved language over the browser at the root', () => {
+    const english = proxy(
+      request('/', 'pt-BR,pt;q=0.9', undefined, `${localeCookie.name}=en-US`),
+    );
+    expect(english.status).toBe(200);
+    expect(rewrittenPath(english)).toBe('/en-US');
+
+    const portuguese = proxy(
+      request('/', 'en-US,en;q=0.9', undefined, `${localeCookie.name}=pt-BR`),
+    );
+    expect(redirectedPath(portuguese)).toBe('/br');
+  });
+
+  it('falls back to the browser when the saved language is unknown', () => {
+    const response = proxy(
+      request('/', 'pt-BR,pt;q=0.9', undefined, `${localeCookie.name}=xx`),
+    );
+    expect(redirectedPath(response)).toBe('/br');
+  });
+
+  it('keeps the URL language on direct links despite the saved one', () => {
+    const response = proxy(
+      request('/br', 'en-US', undefined, `${localeCookie.name}=en-US`),
+    );
+    expect(rewrittenPath(response)).toBe('/pt-BR');
+  });
+
+  it.each([
+    ['/', undefined],
+    ['/br', undefined],
+    ['/br', `${localeCookie.name}=en-US`],
+    ['/privacy', `${localeCookie.name}=pt-BR`],
+  ])('does not count opening %s as a choice (cookie: %s)', (path, cookie) => {
+    const response = proxy(request(path, 'en-US', undefined, cookie));
     expect(response.headers.get('set-cookie')).toBeNull();
   });
 });

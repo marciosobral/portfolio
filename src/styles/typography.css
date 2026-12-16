@@ -1,105 +1,106 @@
+/* The vw caps on the mobile display sizes only act when the browser's font size is enlarged; they keep long words on screen. */
 @utility type-display-headline {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 88px;
-  line-height: 88px;
+  font-size: 5.5rem;
+  line-height: 5.5rem;
   letter-spacing: -0.04em;
 }
 
 @utility type-display-headline-mobile {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 56px;
-  line-height: 56px;
+  font-size: min(3.5rem, 20vw);
+  line-height: 1;
   letter-spacing: -0.04em;
 }
 
 @utility type-display-name {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 48px;
-  line-height: 48px;
+  font-size: 3rem;
+  line-height: 3rem;
   letter-spacing: -0.04em;
 }
 
 @utility type-display-name-mobile {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 32px;
-  line-height: 36px;
+  font-size: min(2rem, 13vw);
+  line-height: 1.125;
   letter-spacing: -0.04em;
 }
 
 @utility type-heading-section {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 2rem;
+  line-height: 2.5rem;
   letter-spacing: -0.03em;
 }
 
 @utility type-heading-section-mobile {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 28px;
-  line-height: 36px;
+  font-size: min(1.75rem, 13vw);
+  line-height: calc(9 / 7);
   letter-spacing: -0.03em;
 }
 
 @utility type-heading-item {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }
 
 @utility type-body-lead {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }
 
 @utility type-body-lead-mobile {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
 }
 
 @utility type-body-base {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 @utility type-body-sm {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 @utility type-label-base {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 @utility type-label-sm {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 @utility type-label-caps {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -107,21 +108,21 @@
 @utility type-caption-base {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 
 @utility type-caption-chip {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
 }
 
 @utility type-display-signature {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 103.5px;
+  font-size: 6.46875rem;
   line-height: 1;
   letter-spacing: -0.04em;
 }

@@ -1,3 +1,10 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-quick: 200ms;
+  --motion-swap: 240ms;
+  --motion-enter: 500ms;
+}
+
 @keyframes radial-reveal-expand {
   from {
     clip-path: circle(0 at var(--radial-reveal-x) var(--radial-reveal-y));
@@ -27,7 +34,7 @@
   :root[data-theme-reveal]::view-transition-new(root) {
     /* Longhands on purpose: the minifier turns a shorthand without a name into `animation: none`. */
     animation-duration: 420ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-timing-function: var(--motion-ease);
     animation-fill-mode: both;
     mix-blend-mode: normal;
   }
@@ -39,6 +46,19 @@
   :root[data-theme-reveal='radial']::view-transition-new(root) {
     animation-name: radial-reveal-expand;
   }
+}
+
+/* Typed so follow-scroll.ts reads the rem values already computed in px. */
+@property --band-full {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --band-min {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
 }
 
 /* Typed so the band height and the canvas mask can animate. */
@@ -54,14 +74,32 @@
   initial-value: 0;
 }
 
-/* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. */
+/* 0 at rest, 1 when the band fills the window: its height, then its width. */
+@property --band-open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --band-wide {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* How far the expanded band reaches past the column on each side. */
+@property --band-bleed {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. Plain numbers only: Firefox does not interpolate var() in keyframes. */
 @keyframes band-collapse {
   from {
-    --band-height: var(--band-full);
     --band-progress: 0;
   }
   to {
-    --band-height: var(--band-min);
     --band-progress: 1;
   }
 }
@@ -74,30 +112,65 @@
   }
 }
 
-/* First visit: hold the band at full height until entrance.ts releases it; unlayered to beat the height utilities. */
+/* Only the numbers animate: the band keeps following the scroll while it closes, and in WebKit the scroll animation would hide a height transition. */
+header[data-band] {
+  --band-height: calc(
+    var(--band-full) -
+    var(--band-progress) *
+    (var(--band-full) - var(--band-min))
+  );
+  --band-shown: calc(
+    var(--band-height) +
+    var(--band-open) *
+    (100dvh - var(--band-height))
+  );
+  height: var(--band-shown);
+  margin-bottom: calc(var(--band-shown) * -1);
+}
+
+header[data-band] [data-band-panel] {
+  height: calc(
+    var(--band-full) +
+    var(--band-open) *
+    (100dvh - var(--band-full))
+  );
+  translate: 0
+    calc((1 - var(--band-open)) * (var(--band-height) - var(--band-full)) / 2);
+}
+
+header[data-expanded] {
+  --band-open: 1;
+  --band-wide: 1;
+}
+
+@media (width >= 48rem) {
+  header[data-band='home'] {
+    /* The extra pixel covers the column border. */
+    --band-bleed: calc(
+      var(--band-wide) *
+      ((100vw - var(--container-column)) / 2 + 1px)
+    );
+  }
+}
+
+/* 100vw includes the scrollbar, which would add a horizontal scroll to the expanded band. */
+html:has(header[data-band='home']) {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header[data-band] {
+    transition:
+      --band-open var(--motion-enter) var(--motion-ease),
+      --band-wide var(--motion-enter) var(--motion-ease);
+  }
+}
+
+/* First visit: hold the band open until entrance.ts releases it. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   [data-first-visit] header[data-band]:not([data-entered]) {
-    height: 100svh;
-    margin-bottom: -100svh;
+    --band-open: 1;
   }
-
-  [data-first-visit] header[data-band]:not([data-entered]) [data-band-panel] {
-    height: 100svh;
-  }
-}
-
-header[data-entering] {
-  transition:
-    height 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    margin-bottom 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-header[data-entering] [data-band-panel] {
-  transition: height 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@utility fill-hover {
-  @apply relative isolate transition-colors duration-200 ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-200 before:ease-out motion-reduce:before:transition-none;
 }
 
 @keyframes page-enter {
@@ -109,36 +182,134 @@ header[data-entering] [data-band-panel] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  /* Not while a page enters: going back would scroll all the way down from the top. */
+  html:not([data-page-enter]) {
     scroll-behavior: smooth;
   }
 
   [data-page-enter]
-    :is(main > * > :not([aria-hidden]), footer > :not([aria-hidden])) {
-    animation: page-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    :is(
+      :is(main > *, footer) > :not([aria-hidden], [data-static]),
+      main > * > [data-static] > :not([aria-hidden])
+    ) {
+    animation: page-enter var(--motion-enter) var(--motion-ease) both;
     animation-delay: calc(
-      (var(--fade-section, 0) + var(--fade-child, 0)) *
+      (var(--enter-step, 0) + var(--enter-child, 0)) *
       50ms
     );
   }
 
-  main > :nth-child(2) {
-    --fade-section: 1;
+  main > * > :nth-child(3) {
+    --enter-child: 1;
   }
-  main > :nth-child(3) {
-    --fade-section: 2;
+  main > * > :nth-child(n + 4) {
+    --enter-child: 2;
   }
-  main > :nth-child(4) {
-    --fade-section: 3;
+}
+
+:root:not([data-theme-reveal])::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.locale-crossfade),
+::view-transition-old(.locale-crossfade),
+::view-transition-new(.locale-crossfade) {
+  animation-duration: var(--motion-swap);
+  animation-timing-function: var(--motion-ease);
+}
+
+/* The band keeps drawing above the crossfade: only its live image shows. */
+::view-transition-group(.locale-live) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(.locale-live) {
+  display: none;
+}
+
+::view-transition-new(.locale-live) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.locale-crossfade),
+  ::view-transition-old(.locale-crossfade),
+  ::view-transition-new(.locale-crossfade) {
+    animation-duration: 0s;
   }
-  main > :nth-child(n + 5),
-  footer {
-    --fade-section: 4;
+}
+
+@utility fill-hover {
+  @apply relative isolate transition-colors duration-(--motion-quick) ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-(--motion-quick) before:ease-out motion-reduce:before:transition-none;
+}
+
+@property --stop {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ruler-wave {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+[data-ruler] {
+  transition: --stop var(--motion-enter) ease-in-out;
+}
+
+/* Shows a taller copy of the ticks around the marker, so the wave travels with it. */
+@utility mask-ruler-wave {
+  mask-image: radial-gradient(
+    ellipse calc(var(--ruler-wave) * 5rem) calc(var(--ruler-wave) * 1.5rem) at
+      var(--stop-x) 0,
+    #000 35%,
+    transparent
+  );
+}
+
+@keyframes notice-open {
+  from {
+    clip-path: inset(calc(100% - 1px) 100% 0 0);
   }
-  :is(main > *, footer) > :nth-child(3) {
-    --fade-child: 1;
+  45% {
+    clip-path: inset(calc(100% - 1px) 0 0 0);
   }
-  :is(main > *, footer) > :nth-child(n + 4) {
-    --fade-child: 2;
+}
+
+@keyframes notice-close {
+  55% {
+    clip-path: inset(calc(100% - 1px) 0 0 0);
+  }
+  to {
+    clip-path: inset(calc(100% - 1px) 100% 0 0);
+  }
+}
+
+@keyframes notice-text {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-theme-reveal]) [data-notice] {
+    view-transition-name: notice;
+  }
+
+  [data-notice='open'] {
+    clip-path: inset(0);
+    animation: notice-open var(--motion-enter) ease-in-out 1200ms backwards;
+  }
+
+  [data-notice='open'] > * {
+    animation: notice-text var(--motion-quick) ease-out 1550ms backwards;
+  }
+
+  [data-notice='closing'] {
+    clip-path: inset(0);
+    animation: notice-close 250ms ease-in-out forwards;
   }
 }

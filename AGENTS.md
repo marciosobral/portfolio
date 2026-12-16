@@ -15,13 +15,14 @@ scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical f
 src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
-src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, StatusPage
-src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
-src/components/ui/         buttonClassName, TextLink, ExternalTextLink, PageHeading, ContactLinks
-src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline, Contact, Signature (ink particles in ink/), SectionTitle
+src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, LocaleSwap, StatusPage
+src/components/band/       Band, BandField, field engine, LanguageTheme, bandProgress, followScroll, releaseEntrance, ExpandToggle (home only)
+src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
+src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (RulerArea, ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
-src/i18n/                  routing, paths, messages, request config, navigation, locale info
+src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)
+src/motion/                page entrance, reading position across a language switch, timing and reduced-motion helpers
 src/theme/                 config, inline script and ThemeScript, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
@@ -61,6 +62,7 @@ Before calling work done, run `pnpm verify`. It must pass.
 - Imports use `@/` for `src` and `#messages/*` for the catalogs (`package.json` `imports`). Never climb directories with `../`; same-folder imports stay relative (`./x`).
 - Biome formats and lints; do not hand-format against it.
 - Tailwind: use the scale value when one exists (`gap-4.5`, not `gap-[18px]`); arbitrary values only when the scale has no match. Colors, layout sizes and text styles come from `src/styles/` (`bg-accent`, `max-w-column`, `type-display-name`).
+- Sizes use `rem`, so text and layout follow the browser's font size. Keep `px` only for hairlines, decorative patterns and animation offsets.
 - Conditional JSX uses `&&`. Short value ternaries are fine; a multi-line choice between blocks goes into a small function with `if`.
 - Do not call `useEffect` directly. Derive values during render; use `useMountEffect` / `useMountLayoutEffect` (`src/hooks`) for mount-only work.
 - Reuse the shared pieces instead of rebuilding them: `TextLink` / `ExternalTextLink` for text links, `buttonClassName` for buttons, `PageHeading` for page titles, `StatusPage` for status screens, `pageMetadata` for page metadata.
@@ -79,7 +81,7 @@ Never comment what the code already says. Comments are always in English.
 
 - `cacheComponents` is on and every localized page must be fully static. `pnpm verify` fails when a page is missing from the prerender or still renders a part on each request (for example, request data inside `Suspense`).
 - Never read `cookies()`, `headers()` or the clock (`new Date()`, `Date.now()`) while rendering layouts, pages, metadata, sitemap, robots or manifest. It turns the page dynamic or breaks the build.
-- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). There is no locale cookie; browser language only decides an outside arrival at `/` (`src/proxy.ts`).
+- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). The `NEXT_LOCALE` cookie is written only when the visitor switches language or closes the language suggestion, never by opening a link. The saved language, then the browser's, only decides an outside arrival at `/` (`src/proxy.ts`).
 - Server Components by default. A Client Component only receives the messages listed in `getClientMessages` (`src/i18n/messages.ts`); add new client-side keys there.
 - The theme preference lives in `localStorage` and is applied by the inline script in `src/theme/script.ts` before paint. That script must stay plain ES5 with no imports. The server never reads the theme.
 
@@ -100,6 +102,13 @@ Never comment what the code already says. Comments are always in English.
 
 - The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference; tokens and `type-*` styles mirror its variables and text styles.
 - Check UI changes rendered in the browser, in both themes and both locales, before calling them done.
+
+## Motion
+
+- The grid (lines, dividers, ruler, band) stays still; content moves over it. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
+- A page change cascades (`src/motion/page-enter.ts`), a language switch crossfades in place, an interaction moves lines and fills.
+- Link to another language with `LocaleLink`, which keeps the reading position. Give each section of a page with several a unique `swapName`, so it crossfades on its own; `InternalShell` already does it for single-section pages.
+- Curve and durations come from the `--motion-*` tokens in `src/styles/motion.css`.
 
 ## Git
 

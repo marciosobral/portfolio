@@ -7,7 +7,8 @@ import { Experience } from '@/components/home/experience';
 import { Intro } from '@/components/home/intro';
 import { LinksStrip } from '@/components/home/links-strip';
 import { Services } from '@/components/home/services';
-import { Signature } from '@/components/home/signature';
+// Signature is off for now; restore it together with <Footer closesPage={false} /> below.
+// import { Signature } from '@/components/home/signature';
 import { Tools } from '@/components/home/tools';
 import { Footer } from '@/components/layout/footer';
 import { pageMetadata } from '@/lib/metadata';
@@ -29,8 +30,8 @@ export default function HomePage() {
         <Experience />
         <Contact />
       </main>
-      <Footer closesPage={false} />
-      <Signature />
+      <Footer />
+      {/* <Signature /> */}
     </>
   );
 }
