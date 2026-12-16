@@ -38,8 +38,8 @@ function TimelineRuler({ items }: TimelineProps) {
       aria-hidden
       className='absolute inset-x-0 top-0 hidden [--stop-x:calc((100%+var(--stop-gap))/3*var(--stop))] md:block'
     >
-      <span className='absolute inset-x-0 top-0 h-px bg-line-soft' />
-      <span className='absolute inset-x-0 top-px h-1.5 bg-ticks-x' />
+      <span className='absolute top-0 -right-8 left-0 h-px bg-line-soft' />
+      <span className='absolute top-px -right-8 left-0 h-1.5 bg-ticks-x' />
       <span className='absolute inset-x-0 top-px h-6 bg-ticks-x mask-ruler-wave' />
       <div className='absolute inset-x-0 top-px grid grid-cols-3 gap-x-(--stop-gap)'>
         {items.map((item) => (
