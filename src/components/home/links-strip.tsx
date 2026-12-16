@@ -15,14 +15,18 @@ export function LinksStrip() {
   ];
 
   return (
-    <Section as='div' gutter={false} className='grid grid-cols-3'>
+    <Section
+      as='div'
+      gutter={false}
+      className='grid grid-cols-3 max-[19rem]:grid-cols-1'
+    >
       {links.map((link) => (
         <a
           key={link.href}
           href={link.href}
           target='_blank'
           rel='noopener noreferrer'
-          className='group flex h-14 items-center justify-center px-2 not-first:border-l not-first:border-line-soft md:px-4'
+          className='group flex h-14 items-center justify-center px-2 not-first:border-l not-first:border-line-soft max-[19rem]:not-first:border-t max-[19rem]:not-first:border-l-0 md:px-4'
         >
           <span className={textLinkClassName('small')}>
             <TextLinkContent size='small' arrow='↗'>

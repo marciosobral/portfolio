@@ -59,7 +59,7 @@ export function Band({ mode, titleId }: BandProps) {
           canvasRef={canvasRef}
           pairs={mode === 'home'}
         />
-        <div className='absolute inset-x-0 top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 md:pl-7'>
+        <div className='absolute inset-x-0 top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 max-[12rem]:px-0 md:pl-7'>
           <Link
             href='/'
             className='invisible translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 transition-[opacity,translate,visibility] duration-200 focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100'
