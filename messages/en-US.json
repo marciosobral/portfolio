@@ -23,7 +23,9 @@
     "star": "Star on GitHub",
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode",
-    "language": "Language"
+    "language": "Language",
+    "expandBand": "Expand the band",
+    "collapseBand": "Collapse the band"
   },
   "languageSuggestion": {
     "text": "Also available in English",

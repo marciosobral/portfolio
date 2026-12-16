@@ -23,7 +23,9 @@
     "star": "Deixe uma estrela no GitHub",
     "themeToDark": "Mudar para o modo escuro",
     "themeToLight": "Mudar para o modo claro",
-    "language": "Idioma"
+    "language": "Idioma",
+    "expandBand": "Expandir a faixa",
+    "collapseBand": "Recolher a faixa"
   },
   "languageSuggestion": {
     "text": "Também em português",

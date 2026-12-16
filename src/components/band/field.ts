@@ -74,6 +74,7 @@ type View = {
   fy: number;
   cols: number;
   rows: number;
+  originX: number;
 };
 type PairState = {
   p: Pair;
@@ -235,6 +236,7 @@ export function createField(
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
     const cell = CELL / dpr;
+    const bleed = getComputedStyle(panel).getPropertyValue('--band-bleed');
     return {
       w: rect.width,
       h: rect.height,
@@ -243,17 +245,21 @@ export function createField(
       fy: FYP * cell,
       cols: Math.ceil(canvas.width / CELL),
       rows: Math.ceil(canvas.height / CELL),
+      // Keeps the terrain in place while the panel grows to the left.
+      originX: -(Number.parseFloat(bleed) || 0) * FXP,
     };
   }
 
   let view = measure();
+
+  const terrainX = (t: number): number => t * DRIFT + view.originX;
 
   function updateActivity() {
     activity = activityAt(brasiliaHours(new Date()));
   }
 
   function raw(i: number, j: number, t: number): number {
-    const x = i * view.fx + t * DRIFT;
+    const x = i * view.fx + terrainX(t);
     const y = j * view.fy;
     const big = vnoise(x * 0.45 + 70, y * 0.45 + t * MORPH * 0.5 + 5);
     const mid = vnoise(x, y + t * MORPH);
@@ -301,7 +307,7 @@ export function createField(
     if (pairs.length >= PAIR.maxActive) return;
     const [m1, m2] = findMasses();
     const toTerrain = (m: Point): Point => ({
-      x: m.x * FXP + ft * DRIFT,
+      x: m.x * FXP + terrainX(ft),
       y: m.y * FYP,
     });
     const a = toTerrain(m1);
@@ -366,7 +372,7 @@ export function createField(
     pairClear = 0;
     pairTint = 0;
     if (!states.length) return;
-    const tx = i * view.fx + t * DRIFT;
+    const tx = i * view.fx + terrainX(t);
     const ty = j * view.fy;
     for (const s of states) {
       const { p, ca, cb } = s;
@@ -412,7 +418,7 @@ export function createField(
   function order(i: number, j: number, t: number, states: PairState[]): number {
     let best = 0;
     pointerLift = 0;
-    const tx = i * view.fx + t * DRIFT;
+    const tx = i * view.fx + terrainX(t);
     const ty = j * view.fy;
     for (const s of sources) {
       const age = t - s.t;
@@ -645,7 +651,7 @@ export function createField(
     const pace = Math.min(1, speed / 120);
     sources.push({
       ...ORDER_POINTER,
-      x: i * view.fx + ft * DRIFT,
+      x: i * view.fx + terrainX(ft),
       y: j * view.fy,
       t: ft,
       r: 28 + pace * 24 + Math.random() * 6,
