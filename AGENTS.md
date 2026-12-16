@@ -18,7 +18,7 @@ src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, LocaleSwap, StatusPage
 src/components/band/       Band, BandField, field engine, LanguageTheme, bandGeometry, followScroll, releaseEntrance
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
-src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline, Contact, Signature (ink particles in ink/), SectionTitle
+src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (RulerArea, ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)

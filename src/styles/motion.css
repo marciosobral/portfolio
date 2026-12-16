@@ -186,3 +186,29 @@ header[data-entering] [data-band-panel] {
 @utility fill-hover {
   @apply relative isolate transition-colors duration-(--motion-quick) ease-out before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:transition-transform before:duration-(--motion-quick) before:ease-out motion-reduce:before:transition-none;
 }
+
+@property --stop {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ruler-wave {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+[data-ruler] {
+  transition: --stop var(--motion-enter) ease-in-out;
+}
+
+/* Shows a taller copy of the ticks around the marker, so the wave travels with it. */
+@utility mask-ruler-wave {
+  mask-image: radial-gradient(
+    ellipse calc(var(--ruler-wave) * 5rem) calc(var(--ruler-wave) * 1.5rem) at
+      var(--stop-x) 0,
+    #000 35%,
+    transparent
+  );
+}
