@@ -212,3 +212,47 @@ header[data-entering] [data-band-panel] {
     transparent
   );
 }
+
+@keyframes notice-open {
+  from {
+    clip-path: inset(calc(100% - 1px) 100% 0 0);
+  }
+  45% {
+    clip-path: inset(calc(100% - 1px) 0 0 0);
+  }
+}
+
+@keyframes notice-close {
+  55% {
+    clip-path: inset(calc(100% - 1px) 0 0 0);
+  }
+  to {
+    clip-path: inset(calc(100% - 1px) 100% 0 0);
+  }
+}
+
+@keyframes notice-text {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-theme-reveal]) [data-notice] {
+    view-transition-name: notice;
+  }
+
+  [data-notice='open'] {
+    clip-path: inset(0);
+    animation: notice-open var(--motion-enter) ease-in-out 1200ms backwards;
+  }
+
+  [data-notice='open'] > * {
+    animation: notice-text var(--motion-quick) ease-out 1550ms backwards;
+  }
+
+  [data-notice='closing'] {
+    clip-path: inset(0);
+    animation: notice-close 250ms ease-in-out forwards;
+  }
+}

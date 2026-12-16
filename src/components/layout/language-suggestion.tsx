@@ -2,7 +2,7 @@
 
 import { XIcon } from 'lucide-react';
 import { useLocale } from 'next-intl';
-import { useId, useState } from 'react';
+import { type AnimationEvent, useId, useState } from 'react';
 
 import { LocaleLink } from '@/components/ui/locale-link';
 import { useMountLayoutEffect } from '@/hooks/use-mount-effect';
@@ -13,6 +13,7 @@ import {
 } from '@/i18n/locale-choice';
 import type { Catalog } from '@/i18n/messages';
 import type { AppLocale } from '@/i18n/routing';
+import { prefersReducedMotion } from '@/motion/reduced-motion';
 
 type Suggestion = Catalog['languageSuggestion'];
 
@@ -33,16 +34,12 @@ export function LanguageSuggestion({ suggestions }: LanguageSuggestionProps) {
 
   if (!suggested) return null;
 
-  const close = () => {
-    saveLocaleChoice(current);
-    setSuggested(null);
-  };
-
   return (
     <SuggestionBar
       locale={suggested}
       suggestion={suggestions[suggested]}
-      onClose={close}
+      onClose={() => saveLocaleChoice(current)}
+      onClosed={() => setSuggested(null)}
     />
   );
 }
@@ -51,16 +48,38 @@ type SuggestionBarProps = {
   locale: AppLocale;
   suggestion: Suggestion;
   onClose: () => void;
+  onClosed: () => void;
 };
 
-function SuggestionBar({ locale, suggestion, onClose }: SuggestionBarProps) {
+function SuggestionBar({
+  locale,
+  suggestion,
+  onClose,
+  onClosed,
+}: SuggestionBarProps) {
   const textId = useId();
+  const [closing, setClosing] = useState(false);
+
+  const close = () => {
+    onClose();
+    if (prefersReducedMotion()) {
+      onClosed();
+      return;
+    }
+    setClosing(true);
+  };
+
+  const finish = (event: AnimationEvent<HTMLElement>) => {
+    if (closing && event.target === event.currentTarget) onClosed();
+  };
 
   return (
     <aside
       lang={locale}
+      data-notice={closing ? 'closing' : 'open'}
+      onAnimationEnd={finish}
       aria-labelledby={textId}
-      className='fixed inset-x-0 bottom-4 z-30 mx-auto flex min-h-10 w-fit max-w-[calc(100%-2rem)] flex-wrap items-center border border-band bg-band pl-3.5 text-on-band motion-safe:animate-[page-enter_500ms_cubic-bezier(0.22,1,0.36,1)_1200ms_both] md:bottom-6 dark:border-tick'
+      className='fixed inset-x-0 bottom-4 z-30 mx-auto flex min-h-10 w-fit max-w-[calc(100%-2rem)] flex-wrap items-center border border-band bg-band pl-3.5 text-on-band md:bottom-6 dark:border-tick'
     >
       <p id={textId} className='mr-3 py-2 type-body-sm'>
         {suggestion.text}
@@ -74,7 +93,7 @@ function SuggestionBar({ locale, suggestion, onClose }: SuggestionBarProps) {
         </LocaleLink>
         <button
           type='button'
-          onClick={onClose}
+          onClick={close}
           aria-label={suggestion.close}
           className='inline-flex size-9.5 items-center justify-center focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-on-band'
         >
