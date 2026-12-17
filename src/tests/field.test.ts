@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   activityAt,
   brasiliaHours,
+  nthLargest,
   smooth,
   vnoise,
 } from '@/components/band/field';
@@ -34,6 +35,22 @@ describe('vnoise', () => {
         expect(value).toBeGreaterThanOrEqual(0);
         expect(value).toBeLessThanOrEqual(1);
       }
+    }
+  });
+});
+
+describe('nthLargest', () => {
+  it.each([
+    ['distinct values', [3, 9, 1, 7, 5]],
+    ['repeated values', [2, 2, 5, 2, 5, 1, 2]],
+    ['sorted values', [1, 2, 3, 4, 5, 6]],
+    ['equal values', [4, 4, 4, 4]],
+    ['one value', [8]],
+  ])('matches a full sort with %s', (_, values) => {
+    const sorted = values.toSorted((a, b) => b - a);
+    for (const [index, value] of sorted.entries()) {
+      const buffer = Float64Array.from([...values, 100]);
+      expect(nthLargest(buffer, values.length, index)).toBe(value);
     }
   });
 });

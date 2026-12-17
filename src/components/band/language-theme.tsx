@@ -30,7 +30,7 @@ export function LanguageTheme() {
             <LocaleLink
               key={locale}
               locale={locale}
-              aria-label={localeInfo[locale].label}
+              aria-label={`${localeInfo[locale].short}, ${localeInfo[locale].label}`}
               lang={locale}
               className='fill-hover px-1.5 type-caption-chip text-on-band before:bg-on-band hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
             >
