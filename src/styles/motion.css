@@ -164,6 +164,24 @@ header[data-expanded] {
   }
 }
 
+/* See top-tint.ts. Safari reads the background color; clipped to a text that does not exist, it paints nothing. Only where the band fills the width. */
+[data-top-tint] {
+  display: none;
+}
+
+@media (width < 48rem) {
+  [data-top-tint] {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--band-min);
+    background-color: var(--band);
+    background-clip: text;
+    pointer-events: none;
+  }
+}
+
 /* 100vw includes the scrollbar, which would add a horizontal scroll to the expanded band. */
 html:has(header[data-band='home']) {
   overflow-x: clip;

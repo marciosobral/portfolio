@@ -15,6 +15,7 @@ import { ExpandToggle } from './expand-toggle';
 import { followScroll } from './follow-scroll';
 import { growFromCompact } from './grow';
 import { LanguageTheme } from './language-theme';
+import { keepTopTint } from './top-tint';
 
 type BandProps = {
   mode: 'home' | 'compact';
@@ -27,6 +28,7 @@ export function Band({ mode, titleId }: BandProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useMountLayoutEffect(markPageEnter);
+  useMountEffect(keepTopTint);
 
   useMountEffect(() => {
     const header = headerRef.current;
