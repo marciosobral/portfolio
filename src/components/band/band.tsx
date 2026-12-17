@@ -15,6 +15,7 @@ import { ExpandToggle } from './expand-toggle';
 import { followScroll } from './follow-scroll';
 import { growFromCompact } from './grow';
 import { LanguageTheme } from './language-theme';
+import { keepTopTint } from './top-tint';
 
 type BandProps = {
   mode: 'home' | 'compact';
@@ -27,6 +28,7 @@ export function Band({ mode, titleId }: BandProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useMountLayoutEffect(markPageEnter);
+  useMountEffect(keepTopTint);
 
   useMountEffect(() => {
     const header = headerRef.current;
@@ -67,32 +69,35 @@ export function Band({ mode, titleId }: BandProps) {
 
   return (
     <>
-      <LocaleSwap name='band' live>
-        <header
-          ref={headerRef}
-          data-band={mode}
-          data-brand={mode === 'compact' ? 'on' : 'off'}
-          className='group sticky top-0 z-40 -mx-(--band-bleed) w-[calc(100%+var(--band-bleed)*2)] overflow-hidden bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
-        >
-          <BandField
-            panelRef={panelRef}
-            canvasRef={canvasRef}
-            pairs={mode === 'home'}
-          />
-          <div className='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 max-[12rem]:px-0 md:pl-7'>
-            <div className='relative flex items-center'>
-              <Link
-                href='/'
-                className='invisible translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 transition-[opacity,translate,visibility] duration-200 focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100'
-              >
-                {site.author}
-              </Link>
-              {mode === 'home' && <ExpandToggle onToggle={toggle} />}
+      <header
+        ref={headerRef}
+        data-band={mode}
+        data-brand={mode === 'compact' ? 'on' : 'off'}
+        className='group sticky top-0 z-40 -mx-(--band-bleed) w-[calc(100%+var(--band-bleed)*2)] bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
+      >
+        {/* Inside the header: WebKit misplaces the live image of a sticky element once the page is scrolled. */}
+        <LocaleSwap name='band' live>
+          <div className='absolute inset-0 overflow-hidden bg-band'>
+            <BandField
+              panelRef={panelRef}
+              canvasRef={canvasRef}
+              pairs={mode === 'home'}
+            />
+            <div className='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 max-[12rem]:px-0 md:pl-7'>
+              <div className='relative flex items-center'>
+                <Link
+                  href='/'
+                  className='invisible translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 transition-[opacity,translate,visibility] duration-200 focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100'
+                >
+                  {site.author}
+                </Link>
+                {mode === 'home' && <ExpandToggle onToggle={toggle} />}
+              </div>
+              <LanguageTheme />
             </div>
-            <LanguageTheme />
           </div>
-        </header>
-      </LocaleSwap>
+        </LocaleSwap>
+      </header>
       <div
         aria-hidden
         className={
