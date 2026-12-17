@@ -94,6 +94,17 @@
   initial-value: 0px;
 }
 
+/* On :root because WebKit skips the transitions of an element that uses dvh when the window resizes, as when the iPhone toolbar shrinks on scroll. */
+@property --window-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root {
+  --window-height: 100dvh;
+}
+
 /* Repeats follow-scroll.ts in CSS: a reload paints the restored scroll before any script runs. Plain numbers only: Firefox does not interpolate var() in keyframes. */
 @keyframes band-collapse {
   from {
@@ -122,7 +133,7 @@ header[data-band] {
   --band-shown: calc(
     var(--band-height) +
     var(--band-open) *
-    (100dvh - var(--band-height))
+    (var(--window-height) - var(--band-height))
   );
   height: var(--band-shown);
   margin-bottom: calc(var(--band-shown) * -1);
@@ -132,7 +143,7 @@ header[data-band] [data-band-panel] {
   height: calc(
     var(--band-full) +
     var(--band-open) *
-    (100dvh - var(--band-full))
+    (var(--window-height) - var(--band-full))
   );
   translate: 0
     calc((1 - var(--band-open)) * (var(--band-height) - var(--band-full)) / 2);
