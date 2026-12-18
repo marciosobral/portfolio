@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl';
 import createMiddleware from 'next-intl/middleware';
 
 import { localizedPathname } from '@/i18n/paths';
-import { routing } from '@/i18n/routing';
+import { pathnames, routing } from '@/i18n/routing';
 
 // The saved or browser language only decides an arrival at the root; elsewhere the URL decides.
 const detectLocale = createMiddleware(routing);
@@ -40,7 +40,8 @@ export default function proxy(request: NextRequest) {
   const [, locale = '', ...rest] = new URL(rewrite).pathname.split('/');
   if (!hasLocale(routing.locales, locale)) return response;
 
-  const onMaintenancePage = `/${rest.join('/')}` === '/maintenance';
+  const pathname = `/${rest.join('/')}`;
+  const onMaintenancePage = pathname === '/maintenance';
   const maintenance = process.env.MAINTENANCE === 'true';
 
   if (maintenance && !onMaintenancePage) {
@@ -53,6 +54,14 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(
       new URL(localizedPathname('/', locale), request.url),
     );
+  }
+
+  // Next reloads the whole document when a client navigation gets a 404, so it gets the same screen with a 200.
+  const isClientFetch = request.headers.get('sec-fetch-dest') === 'empty';
+  if (isClientFetch && !Object.hasOwn(pathnames, pathname)) {
+    const notFound = new URL(rewrite);
+    notFound.pathname = `/${locale}/not-found`;
+    return NextResponse.rewrite(notFound);
   }
 
   return response;
