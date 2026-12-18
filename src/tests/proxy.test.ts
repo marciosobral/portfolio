@@ -72,6 +72,24 @@ describe('proxy routing', () => {
     );
   });
 
+  it.each([
+    ['/nada', '/en-US/not-found'],
+    ['/br/nada', '/pt-BR/not-found'],
+    ['/br/privacidade', '/pt-BR/privacy'],
+    ['/br', '/pt-BR'],
+  ])('answers a client navigation to %s from %s', (path, expected) => {
+    const navigation = request(path);
+    navigation.headers.set('sec-fetch-dest', 'empty');
+    expect(rewrittenPath(proxy(navigation))).toBe(expected);
+  });
+
+  it('keeps the native 404 for documents', () => {
+    const navigation = request('/br/nada');
+    navigation.headers.set('sec-fetch-dest', 'document');
+    expect(rewrittenPath(proxy(navigation))).toBe('/pt-BR/nada');
+    expect(rewrittenPath(proxy(request('/br/nada')))).toBe('/pt-BR/nada');
+  });
+
   it('maps localized pathnames to internal routes', () => {
     expect(rewrittenPath(proxy(request('/br/privacidade')))).toBe(
       '/pt-BR/privacy',

@@ -33,10 +33,28 @@ function orderSections(): void {
 let lastPath: string | null = null;
 let enterPath: string | null = null;
 
+// The iPhone swipe already showed this page sliding in, so entering again would flash.
+let swipedPath: string | null = null;
+
+// On capture because React renders the page between this listener and the one from Next.
+if (typeof window !== 'undefined') {
+  window.addEventListener(
+    'popstate',
+    (event) => {
+      swipedPath = event.hasUAVisualTransition
+        ? window.location.pathname
+        : null;
+    },
+    { capture: true },
+  );
+}
+
 export function markPageEnter(): () => void {
   const path = window.location.pathname;
   const switchedLocale = restoreReadingPosition();
-  if (!switchedLocale && lastPath !== null && lastPath !== path) {
+  const swiped = swipedPath === path;
+  swipedPath = null;
+  if (!switchedLocale && !swiped && lastPath !== null && lastPath !== path) {
     enterPath = path;
   }
   lastPath = path;
