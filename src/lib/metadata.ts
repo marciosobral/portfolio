@@ -51,13 +51,15 @@ export function buildPageMetadata({
       description,
       url: canonical,
       locale: localeInfo[locale].ogLocale,
-      images: [{ url: '/og/opengraph.png', width: 1200, height: 630 }],
+      images: [
+        { url: `/og/opengraph-${locale}.png`, width: 1200, height: 630 },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: '/og/twitter.png', width: 1200, height: 675 }],
+      images: [{ url: `/og/twitter-${locale}.png`, width: 1200, height: 675 }],
     },
     ...(noindex && { robots: { index: false, follow: false } }),
   };

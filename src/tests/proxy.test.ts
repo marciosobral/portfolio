@@ -177,7 +177,7 @@ describe('matcher', () => {
 
   it.each([
     '/foto.png',
-    '/og/opengraph.png',
+    '/og/opengraph-pt-BR.png',
     '/web-app-manifest-192x192.png',
     '/sitemap.xml',
     '/robots.txt',
