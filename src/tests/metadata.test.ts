@@ -28,7 +28,13 @@ describe('buildPageMetadata', () => {
     expect(metadata.openGraph).toMatchObject({
       locale: 'pt_BR',
       url: '/br/privacidade',
-      images: [{ url: '/og/opengraph.png', width: 1200, height: 630 }],
+      images: [{ url: '/og/opengraph-pt-BR.png', width: 1200, height: 630 }],
+    });
+  });
+
+  it('uses the Twitter image of the page language', () => {
+    expect(metadata.twitter).toMatchObject({
+      images: [{ url: '/og/twitter-pt-BR.png', width: 1200, height: 675 }],
     });
   });
 
