@@ -29,6 +29,11 @@ const metadataKeys = {
   '/error': 'error',
 } satisfies Record<AppPathname, PageMetadataKey>;
 
+// Pages with their own images in public/og; the others use the ones of the home.
+const sharePrefix: Partial<Record<AppPathname, string>> = {
+  '/links': 'links-',
+};
+
 export const indexedPages: AppPathname[] = ['/', '/privacy'];
 
 export function buildPageMetadata({
@@ -40,6 +45,7 @@ export function buildPageMetadata({
   noindex = false,
 }: PageMetadataInput): Metadata {
   const canonical = localizedPathname(href, locale);
+  const image = `${sharePrefix[href] ?? ''}${locale}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -52,15 +58,13 @@ export function buildPageMetadata({
       description,
       url: canonical,
       locale: localeInfo[locale].ogLocale,
-      images: [
-        { url: `/og/opengraph-${locale}.png`, width: 1200, height: 630 },
-      ],
+      images: [{ url: `/og/opengraph-${image}.png`, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: `/og/twitter-${locale}.png`, width: 1200, height: 675 }],
+      images: [{ url: `/og/twitter-${image}.png`, width: 1200, height: 675 }],
     },
     ...(noindex && { robots: { index: false, follow: false } }),
   };
