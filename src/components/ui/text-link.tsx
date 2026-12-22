@@ -46,7 +46,7 @@ export function TextLinkContent({
       <span
         aria-hidden
         className={cx(
-          'block h-px w-full origin-right scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 motion-reduce:transition-none',
+          'block h-px w-full origin-right scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-data-active:origin-left group-data-active:scale-x-100 motion-reduce:transition-none',
           style.underline,
         )}
       />

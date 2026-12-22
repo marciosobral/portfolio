@@ -2,6 +2,7 @@ import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { site } from '@/config/site';
 import { localeCookie, localePrefixes } from '@/i18n/routing';
 import proxy, { config } from '@/proxy';
 
@@ -133,6 +134,45 @@ describe('proxy routing', () => {
     const response = proxy(request(path, 'en-US', undefined, cookie));
     expect(response.headers.get('set-cookie')).toBeNull();
   });
+});
+
+describe('links subdomain', () => {
+  const visit = (path: string, acceptLanguage: string, cookie?: string) =>
+    proxy(
+      new NextRequest(`http://localhost:3000${path}`, {
+        headers: {
+          host: 'links.marciosobral.com',
+          'x-forwarded-host': 'links.marciosobral.com',
+          'accept-language': acceptLanguage,
+          ...(cookie ? { cookie } : {}),
+        },
+      }),
+    );
+
+  it.each([
+    ['/', 'en-US,en;q=0.9', undefined, '/links'],
+    ['/', 'pt-BR,pt;q=0.9', undefined, '/br/links'],
+    ['/', 'pt-BR,pt;q=0.9', `${localeCookie.name}=en-US`, '/links'],
+    ['/', 'en-US,en;q=0.9', `${localeCookie.name}=pt-BR`, '/br/links'],
+    ['/nada', 'en-US,en;q=0.9', undefined, '/links'],
+    [
+      '/?utm_source=bio',
+      'pt-BR,pt;q=0.9',
+      undefined,
+      '/br/links?utm_source=bio',
+    ],
+    ['/br/privacidade', 'pt-BR,pt;q=0.9', undefined, '/br/links'],
+  ])(
+    'sends %s (%s, cookie: %s) to %s on the main domain',
+    (path, language, cookie, expected) => {
+      const response = visit(path, language, cookie);
+      expect(response.status).toBe(307);
+      expect(response.headers.get('location')).toBe(
+        new URL(expected, site.url).href,
+      );
+      expect(response.headers.get('set-cookie')).toBeNull();
+    },
+  );
 });
 
 describe('maintenance mode', () => {

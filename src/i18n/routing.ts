@@ -18,6 +18,7 @@ export const localeCookie = {
 
 export const pathnames = {
   '/': '/',
+  '/links': '/links',
   '/privacy': {
     'en-US': '/privacy',
     'pt-BR': '/privacidade',

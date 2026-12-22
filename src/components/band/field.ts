@@ -1,3 +1,15 @@
+import {
+  drawShape,
+  type Glyph,
+  hasLeft,
+  poseShape,
+  rasterize,
+  type Shape,
+  type ShapeCell,
+  type Tint,
+} from './glyph';
+import { hash, smooth } from './math';
+
 const CELL = 14;
 const FXP = 0.0085;
 const FYP = 0.008;
@@ -38,13 +50,14 @@ const TINTS = {
   2: [255, 107, 94],
 } as const satisfies Record<1 | 2, readonly [number, number, number]>;
 const WHITE_STEPS = 8;
+const TEXT_GAP = 34;
+const SHAPE_FIT = { height: 0.76, width: 0.62 } as const;
 const FRAME_MS = 1000 / 30;
 
 type Range = readonly [number, number];
 type Point = { x: number; y: number };
 type Half = { rx: number; ry: number };
 type Reach = { core: number; wide: number };
-type Tint = 0 | 1 | 2;
 type Source = {
   grow: number;
   hold: number;
@@ -83,6 +96,7 @@ type View = {
   cols: number;
   rows: number;
   originX: number;
+  heightAboveText: number;
 };
 type PairState = {
   p: Pair;
@@ -99,22 +113,21 @@ type PairState = {
 type Layer = { wicks: number[]; bodies: Map<string, number[]> };
 type Run = { level: number; color: string; layer: Layer; start: number };
 
-type FieldHandle = { destroy(): void };
+export type FieldHandle = {
+  show(glyph: Glyph | null): void;
+  destroy(): void;
+};
 
 type Snapshot = {
   ft: number;
   nextPair: number;
   pairs: Pair[];
   sources: Source[];
+  shapes: Shape[];
 };
 
 // Each page mounts its own band; the next field resumes from here.
 let snapshot: Snapshot | null = null;
-
-const hash = (i: number, j: number): number => {
-  const s = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453;
-  return s - Math.floor(s);
-};
 
 const PERM = (() => {
   const p = Array.from({ length: 256 }, (_, i) => i);
@@ -144,11 +157,6 @@ export function vnoise(x: number, y: number): number {
   const c = lattice(xi, yi + 1);
   const d = lattice(xi + 1, yi + 1);
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-}
-
-export function smooth(e0: number, e1: number, x: number): number {
-  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
-  return t * t * (3 - 2 * t);
 }
 
 const between = ([a, b]: Range): number => a + Math.random() * (b - a);
@@ -244,7 +252,7 @@ export function createField(
   options: { pairs: boolean },
 ): FieldHandle {
   const context = canvas.getContext('2d');
-  if (!context) return { destroy() {} };
+  if (!context) return { show() {}, destroy() {} };
   const ctx = context;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -273,6 +281,10 @@ export function createField(
   let pairCall = 0;
   let pairClear = 0;
   let pairTint: Tint = 0;
+  const shapes: Shape[] = resume?.shapes ?? [];
+  const shapeCell: ShapeCell = { level: -1, tint: 0, order: 0, clear: 0 };
+  let shapePresence = 0;
+  const text = panel.parentElement?.querySelector('[data-band-text]');
   let lastMark: { i: number; j: number; t: number } | null = null;
 
   function measure(): View {
@@ -281,6 +293,9 @@ export function createField(
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
     const cell = CELL / dpr;
+    const textTop = text
+      ? text.getBoundingClientRect().top - rect.top
+      : Infinity;
     const bleed = getComputedStyle(panel).getPropertyValue('--band-bleed');
     return {
       w: rect.width,
@@ -290,6 +305,7 @@ export function createField(
       fy: FYP * cell,
       cols: Math.ceil(canvas.width / CELL),
       rows: Math.ceil(canvas.height / CELL),
+      heightAboveText: Math.min(rect.height, textTop - TEXT_GAP),
       // Keeps the terrain in place while the panel grows to the left.
       originX: -(Number.parseFloat(bleed) || 0) * FXP,
     };
@@ -322,7 +338,7 @@ export function createField(
     const spots: Array<Point & { h: number }> = [];
     for (let n = 0; n < 70; n++) {
       const x = view.w * (0.25 + Math.random() * 0.7);
-      const y = view.h * (0.08 + Math.random() * 0.84);
+      const y = view.heightAboveText * (0.08 + Math.random() * 0.84);
       spots.push({ x, y, h: raw(x / view.cell, y / view.cell, ft) });
     }
     spots.sort((a, b) => b.h - a.h);
@@ -340,7 +356,7 @@ export function createField(
     const angle = Math.random() * Math.PI;
     const d = between(PAIR.gap) / 2;
     const cx = view.w * (0.45 + Math.random() * 0.35);
-    const cy = view.h * (0.2 + Math.random() * 0.6);
+    const cy = view.heightAboveText * (0.2 + Math.random() * 0.6);
     return [
       { x: cx - Math.cos(angle) * d, y: cy - Math.sin(angle) * d },
       { x: cx + Math.cos(angle) * d, y: cy + Math.sin(angle) * d },
@@ -508,12 +524,15 @@ export function createField(
 
   function heightAt(i: number, j: number, t: number, o: number): number {
     const quiet = THRESHOLDS[0] + balance - 0.12;
+    const alone = 1 - shapePresence;
+    const clear = pairClear * alone;
     let r =
-      raw(i, j, t) * (1 - pairClear) +
-      quiet * pairClear +
+      raw(i, j, t) * (1 - clear) +
+      quiet * clear +
       pointerLift +
-      pairAdd;
-    if (pairCall > 0.5) r = Math.max(r, THRESHOLDS[1] + balance + 0.01);
+      pairAdd * alone;
+    if (pairCall > 0.5 && shapePresence < 0.3)
+      r = Math.max(r, THRESHOLDS[1] + balance + 0.01);
     if (o <= 0) return r;
     const tidy = r > THRESHOLDS[0] + balance - 0.02 ? ORDER_ON : r - 0.08;
     return r + (tidy - r) * o;
@@ -549,6 +568,13 @@ export function createField(
 
   function draw(t: number) {
     const { cols, rows } = view;
+    const clock = performance.now() / 1000;
+    for (let n = shapes.length - 1; n >= 0; n--) {
+      const shape = shapes[n];
+      if (shape && hasLeft(shape, clock)) shapes.splice(n, 1);
+    }
+    const poses = shapes.map((shape) => poseShape(shape, clock));
+    shapePresence = Math.max(0, ...poses.map((pose) => pose.presence));
     const current = pairStates(t);
     const glows = glowsAt(t);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -615,9 +641,16 @@ export function createField(
           const k = j * cols + i;
           o = orders[k] ?? 0;
           tint = toTint(tints[k] ?? 0);
+          shapeCell.level = -1;
+          shapeCell.clear = 0;
+          for (const pose of poses) drawShape(pose, i, j, shapeCell);
+          if (shapePresence > 0.5) tint = 0;
           const now = heights[k] ?? 0;
           const e =
-            now + (hash(i, j) - 0.5) * 0.03 * (1 - o) - balance * (1 - o);
+            now +
+            (hash(i, j) - 0.5) * 0.03 * (1 - o) -
+            balance * (1 - o) -
+            shapeCell.clear * 0.4;
           for (let l = THRESHOLDS.length - 1; l >= 0; l--) {
             if (e >= (THRESHOLDS[l] ?? 1)) {
               level = l;
@@ -630,6 +663,12 @@ export function createField(
               before === undefined || now >= before || o > 0.5 || tint
                 ? fresh
                 : faded;
+          }
+          if (shapeCell.level >= 0) {
+            level = shapeCell.level;
+            tint = shapeCell.tint;
+            o = shapeCell.order;
+            layer = fresh;
           }
         }
         if (layer && wickStart < 0) {
@@ -733,15 +772,37 @@ export function createField(
     if (sources.length > 80) sources.splice(0, sources.length - 80);
   }
 
-  const onMotionChange = () => wake();
+  const onMotionChange = () => {
+    if (reduceMotion.matches) shapes.length = 0;
+    wake();
+  };
+
+  function placeGlyph(glyph: Glyph): Pick<Shape, 'cover' | 'center'> | null {
+    const rows = view.heightAboveText / view.cell;
+    const fitting = Math.min(
+      rows * SHAPE_FIT.height,
+      view.cols * SHAPE_FIT.width,
+    );
+    const size = 2 * Math.round(fitting / 2);
+    if (size <= 0) return null;
+    return {
+      cover: rasterize(glyph, size),
+      center: { col: view.cols / 2, row: rows / 2 },
+    };
+  }
+
+  const currentShape = () => shapes.find((shape) => shape.gone === null);
 
   // Resizing clears the canvas, so redraw before the next paint.
   const resizeObserver = new ResizeObserver(() => {
     view = measure();
+    const shape = currentShape();
+    if (shape) Object.assign(shape, placeGlyph(shape.glyph));
     draw(ft);
     wake();
   });
   resizeObserver.observe(panel);
+  if (text) resizeObserver.observe(text);
 
   const intersectionObserver = new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? true;
@@ -760,12 +821,27 @@ export function createField(
   wake();
 
   return {
+    show(glyph) {
+      if (reduceMotion.matches) return;
+      const now = performance.now() / 1000;
+      const current = currentShape();
+      if (current?.glyph === glyph) return;
+      if (current) current.gone = now;
+      if (!glyph) return;
+      const place = placeGlyph(glyph);
+      if (!place) return;
+      shapes.push({ glyph, ...place, born: now, gone: null });
+      wake();
+    },
     destroy() {
+      const shape = currentShape();
+      if (shape) shape.gone = performance.now() / 1000;
       snapshot = {
         ft,
         nextPair,
         pairs: options.pairs ? pairs : (resume?.pairs ?? []),
         sources,
+        shapes,
       };
       cancelAnimationFrame(frame);
       frame = 0;

@@ -87,6 +87,25 @@
   initial-value: 0;
 }
 
+/* What the band shows on screen. Typed so a new band can start from the values of the previous one (continuity.ts). */
+@property --band-shown {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --band-shift {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --band-fade {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 /* How far the expanded band reaches past the column on each side. */
 @property --band-bleed {
   syntax: '<length>';
@@ -135,6 +154,12 @@ header[data-band] {
     var(--band-open) *
     (var(--window-height) - var(--band-height))
   );
+  --band-shift: calc(
+    (1 - var(--band-open)) *
+    (var(--band-height) - var(--band-full)) /
+    2
+  );
+  --band-fade: calc(var(--band-progress) * (1 - var(--band-open)));
   height: var(--band-shown);
   margin-bottom: calc(var(--band-shown) * -1);
 }
@@ -145,8 +170,19 @@ header[data-band] [data-band-panel] {
     var(--band-open) *
     (var(--window-height) - var(--band-full))
   );
-  translate: 0
-    calc((1 - var(--band-open)) * (var(--band-height) - var(--band-full)) / 2);
+  min-height: calc(var(--band-shown) - var(--band-shift));
+  translate: 0 var(--band-shift);
+}
+
+/* Fills the size container around it instead of having a height of its own. */
+header[data-band='fill'] {
+  --band-shown: 100cqh;
+  --band-shift: 0px;
+  margin-bottom: 0;
+}
+
+header[data-band='fill'] [data-band-panel] {
+  height: 100cqh;
 }
 
 header[data-expanded] {
@@ -155,7 +191,7 @@ header[data-expanded] {
 }
 
 @media (width >= 48rem) {
-  header[data-band='home'] {
+  header[data-band] {
     /* The extra pixel covers the column border. */
     --band-bleed: calc(
       var(--band-wide) *
@@ -183,7 +219,7 @@ header[data-expanded] {
 }
 
 /* 100vw includes the scrollbar, which would add a horizontal scroll to the expanded band. */
-html:has(header[data-band='home']) {
+html:has(header[data-band]) {
   overflow-x: clip;
 }
 
@@ -218,8 +254,9 @@ html:has(header[data-band='home']) {
 
   [data-page-enter]
     :is(
-      :is(main > *, footer) > :not([aria-hidden], [data-static]),
-      main > * > [data-static] > :not([aria-hidden])
+      main > * > :not([aria-hidden], [data-static]),
+      main > * > [data-static] > :not([aria-hidden]),
+      [data-band-text]
     ) {
     animation: page-enter var(--motion-enter) var(--motion-ease) both;
     animation-delay: calc(
@@ -287,6 +324,28 @@ html:has(header[data-band='home']) {
 
 [data-ruler] {
   transition: --stop var(--motion-enter) ease-in-out;
+}
+
+/* Fades the band out toward a text in its bottom left corner, from above and from the right. */
+@utility mask-band-corner {
+  --corner-width: 15rem;
+  --corner-height: 6rem;
+  mask-image:
+    linear-gradient(
+      to top,
+      transparent var(--corner-height),
+      #000 calc(var(--corner-height) + 4rem)
+    ),
+    linear-gradient(
+      to right,
+      transparent var(--corner-width),
+      #000 calc(var(--corner-width) + 10rem)
+    );
+
+  @variant md {
+    --corner-width: 20rem;
+    --corner-height: 7.5rem;
+  }
 }
 
 /* Shows a taller copy of the ticks around the marker, so the wave travels with it. */

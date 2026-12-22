@@ -1,11 +1,12 @@
-import { type NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { hasLocale } from 'next-intl';
 import createMiddleware from 'next-intl/middleware';
 
+import { site } from '@/config/site';
 import { localizedPathname } from '@/i18n/paths';
 import { pathnames, routing } from '@/i18n/routing';
 
-// The saved or browser language only decides an arrival at the root; elsewhere the URL decides.
+// The saved or browser language only decides an arrival at the root or at the links host; elsewhere the URL decides.
 const detectLocale = createMiddleware(routing);
 // No cookie here: next-intl would save the language of any link opened as if the visitor had picked it.
 const routeByUrl = createMiddleware({
@@ -30,7 +31,21 @@ function handlerFor(request: NextRequest) {
   return routeByUrl;
 }
 
+// links.<domain> is a short address for the links page, in the language the root would pick for the visitor.
+function redirectToLinks(request: NextRequest) {
+  const links = new URL('/links', site.url);
+  links.search = request.nextUrl.search;
+  const detected = detectLocale(
+    new NextRequest(links, { headers: request.headers }),
+  );
+  return NextResponse.redirect(detected.headers.get('location') ?? links);
+}
+
 export default function proxy(request: NextRequest) {
+  if (request.headers.get('host')?.startsWith('links.')) {
+    return redirectToLinks(request);
+  }
+
   const response = handlerFor(request)(request);
 
   // next-intl rewrites localized URLs to /<locale>/<internal path>; redirects pass through.

@@ -4,6 +4,10 @@
       "title": "Márcio Sobral · Integrations and Applied AI",
       "description": "I build fast, secure websites and apps connected to payments, customer service, operations and logistics, ready to be found on Google."
     },
+    "links": {
+      "title": "Links · Márcio Sobral",
+      "description": "My portfolio, email, LinkedIn and GitHub in one place."
+    },
     "privacy": {
       "title": "Privacy Policy",
       "description": "Which data this site uses, what for, and what your rights are."
@@ -121,6 +125,9 @@
         }
       }
     }
+  },
+  "links": {
+    "portfolio": "Portfolio"
   },
   "contact": {
     "headline": "Let's talk<dot>.</dot>",
