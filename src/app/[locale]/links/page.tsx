@@ -9,7 +9,7 @@ import { email, profiles } from '@/config/social';
 import { pageMetadata } from '@/lib/metadata';
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('/links');
+  return pageMetadata('/links', { absoluteTitle: true });
 }
 
 export default function LinksPage() {
