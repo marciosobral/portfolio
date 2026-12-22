@@ -12,7 +12,7 @@ public/og/                 Open Graph and Twitter images, declared in src/lib/me
 scripts/assert-static.mjs  fails `pnpm verify` when a localized page is not fully static
 scripts/assert-css.mjs     fails `pnpm verify` when the built CSS loses the theme reveal timing
 scripts/canonicalize-classes.mjs  rewrites Tailwind classes to their canonical form in `pnpm format`; fails `pnpm lint` when one is not canonical
-src/proxy.ts               next-intl routing and the maintenance redirect
+src/proxy.ts               next-intl routing, the maintenance redirect and the links.<domain> short address
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, LocaleSwap, StatusPage

@@ -40,7 +40,8 @@ pnpm verify     # check + build + static rendering and CSS assertions
 
 ## Structure
 
-- Locale comes only from the URL (`next/root-params`); English at `/`, Portuguese at `/br`. A saved choice (`NEXT_LOCALE` cookie), then the browser language, decides only an outside arrival at `/`.
+- Locale comes only from the URL (`next/root-params`); English at `/`, Portuguese at `/br`. A saved choice (`NEXT_LOCALE` cookie), then the browser language, decides only an outside arrival at `/` or at `links.<domain>`.
+- `links.<domain>` redirects to `/links`. The host needs its own DNS record and domain entry on Vercel.
 - Theme (light/dark) is applied by an inline script before paint and stored in `localStorage`; the server never reads it.
 - Pages are prerendered for both locales; `pnpm verify` fails if one is not.
 
