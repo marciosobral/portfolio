@@ -23,6 +23,7 @@ type PageMetadataKey = keyof Catalog['metadata'];
 
 const metadataKeys = {
   '/': 'home',
+  '/links': 'links',
   '/privacy': 'privacy',
   '/maintenance': 'maintenance',
   '/error': 'error',

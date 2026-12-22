@@ -4,18 +4,15 @@ import { useRef } from 'react';
 
 import { LocaleSwap } from '@/components/layout/locale-swap';
 import { site } from '@/config/site';
-import { useMountEffect, useMountLayoutEffect } from '@/hooks/use-mount-effect';
+import { useMountLayoutEffect } from '@/hooks/use-mount-effect';
 import { Link } from '@/i18n/navigation';
-import { markPageEnter } from '@/motion/page-enter';
 
 import { BandField } from './band-field';
-import { releaseEntrance } from './entrance';
-import { collapseOnLeave, finishCollapse, toggleExpanded } from './expand';
+import { collapseOnLeave, toggleExpanded } from './expand';
 import { ExpandToggle } from './expand-toggle';
 import { followScroll } from './follow-scroll';
-import { growFromCompact } from './grow';
 import { LanguageTheme } from './language-theme';
-import { keepTopTint } from './top-tint';
+import { useBandMount } from './use-band-mount';
 
 type BandProps = {
   mode: 'home' | 'compact';
@@ -27,31 +24,12 @@ export function Band({ mode, titleId }: BandProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useMountLayoutEffect(markPageEnter);
-  useMountEffect(keepTopTint);
-
-  useMountEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    return releaseEntrance(header);
-  });
+  useBandMount(headerRef);
 
   useMountLayoutEffect(() => {
     const header = headerRef.current;
     if (mode !== 'home' || !header) return;
     return collapseOnLeave(header);
-  });
-
-  useMountLayoutEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    return finishCollapse(header, mode);
-  });
-
-  useMountLayoutEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    return growFromCompact(header, mode);
   });
 
   useMountLayoutEffect(() => {

@@ -4,6 +4,10 @@
       "title": "Márcio Sobral · Integrações e IA aplicada",
       "description": "Desenvolvo sites e aplicativos rápidos e seguros, ligados a pagamento, atendimento, gestão e logística, e preparados para aparecer nas buscas do Google."
     },
+    "links": {
+      "title": "Links",
+      "description": "Portfólio, e-mail, LinkedIn e GitHub."
+    },
     "privacy": {
       "title": "Política de Privacidade",
       "description": "Quais dados este site usa, para quê, e quais são os seus direitos."
@@ -121,6 +125,9 @@
         }
       }
     }
+  },
+  "links": {
+    "portfolio": "Portfólio"
   },
   "contact": {
     "headline": "Me chama<dot>.</dot>",

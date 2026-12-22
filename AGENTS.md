@@ -16,9 +16,10 @@ src/proxy.ts               next-intl routing and the maintenance redirect
 src/app/[locale]/          root layout and pages (there is no app/layout.tsx on purpose)
 src/app/                   manifest, robots, sitemap, icons, globals.css
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion, LocaleSwap, StatusPage
-src/components/band/       Band, BandField, field engine, LanguageTheme, bandProgress, followScroll, releaseEntrance, ExpandToggle (home only)
+src/components/band/       Band, BandField, field engine, glyph (icons drawn in the band), LanguageTheme, bandProgress, followScroll, releaseEntrance, continueFromPrevious, useBandMount, ExpandToggle (home only)
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
 src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (RulerArea, ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
+src/components/links/      LinkHub, LinkBand, LinkCell, useLinkIcon, link drawings for the band, tour (shows each link once on touch screens)
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)
@@ -81,7 +82,7 @@ Never comment what the code already says. Comments are always in English.
 
 - `cacheComponents` is on and every localized page must be fully static. `pnpm verify` fails when a page is missing from the prerender or still renders a part on each request (for example, request data inside `Suspense`).
 - Never read `cookies()`, `headers()` or the clock (`new Date()`, `Date.now()`) while rendering layouts, pages, metadata, sitemap, robots or manifest. It turns the page dynamic or breaks the build.
-- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). The `NEXT_LOCALE` cookie is written only when the visitor switches language or closes the language suggestion, never by opening a link. The saved language, then the browser's, only decides an outside arrival at `/` (`src/proxy.ts`).
+- The locale comes only from the URL (`next/root-params` in `src/i18n/request.ts`). The `NEXT_LOCALE` cookie is written only when the visitor switches language or closes the language suggestion, never by opening a link. The saved language, then the browser's, only decides an outside arrival at `/` or at `links.<domain>` (`src/proxy.ts`).
 - An unknown URL has two answers: documents get `[...rest]` with a real 404, client navigations get the static `not-found` page with a 200 (`src/proxy.ts`), because Next reloads the document on an error status.
 - Server Components by default. A Client Component only receives the messages listed in `getClientMessages` (`src/i18n/messages.ts`); add new client-side keys there.
 - The theme preference lives in `localStorage` and is applied by the inline script in `src/theme/script.ts` before paint. That script must stay plain ES5 with no imports. The server never reads the theme.
@@ -89,14 +90,14 @@ Never comment what the code already says. Comments are always in English.
 ## Adding a page
 
 1. Add the localized pathname to `src/i18n/routing.ts`.
-2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band, `<main>` and footer). The column comes from the layout; only the home renders its own footer, so the signature can sit below it.
+2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band, `<main>` and footer). The column comes from the layout; the home and `/links` skip the shell and render their own footer: the signature sits below it on the home, and the band of `/links` fills the screen and draws the icon of each link.
 3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
 4. Export `generateMetadata` with `pageMetadata(href)` and add the path's catalog key to `metadataKeys` in `src/lib/metadata.ts`.
 5. If it should be indexed, add it to `indexedPages` in `src/lib/metadata.ts`; the sitemap and `noindex` both read it. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.
 
 ## SEO
 
-- Open Graph and Twitter images stay in `public/og/` and are declared in `src/lib/metadata.ts`. The file convention does not work here: a child page's `openGraph` replaces the layout's, image included.
+- Open Graph and Twitter images stay in `public/og/` and are declared in `src/lib/metadata.ts`; a page with its own images goes in `sharePrefix`. The file convention does not work here: a child page's `openGraph` replaces the layout's, image included.
 - `NEXT_PUBLIC_SITE_URL` drives canonical, hreflang, Open Graph URLs and the sitemap.
 
 ## Design
@@ -106,8 +107,9 @@ Never comment what the code already says. Comments are always in English.
 
 ## Motion
 
-- The grid (lines, dividers, ruler, band) stays still; content moves over it. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
+- The grid (lines, dividers, ruler, band) and the footer stay still; content moves over them. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
 - A page change cascades (`src/motion/page-enter.ts`), a language switch crossfades in place, an interaction moves lines and fills.
+- A new band starts looking like the one of the previous page and settles into its own size (`src/components/band/continuity.ts`). It is automatic for any header with `data-band` and `useBandMount`; never animate a pair of pages by hand.
 - Link to another language with `LocaleLink`, which keeps the reading position. Give each section of a page with several a unique `swapName`, so it crossfades on its own; `InternalShell` already does it for single-section pages.
 - Curve and durations come from the `--motion-*` tokens in `src/styles/motion.css`.
 
