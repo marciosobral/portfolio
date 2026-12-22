@@ -4,9 +4,9 @@ import {
   activityAt,
   brasiliaHours,
   nthLargest,
-  smooth,
   vnoise,
 } from '@/components/band/field';
+import { smooth } from '@/components/band/math';
 
 describe('smooth', () => {
   it('clamps below and above the edges', () => {

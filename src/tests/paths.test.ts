@@ -6,6 +6,8 @@ describe('localizedPathname', () => {
   it.each([
     ['/', 'en-US', '/'],
     ['/', 'pt-BR', '/br'],
+    ['/links', 'en-US', '/links'],
+    ['/links', 'pt-BR', '/br/links'],
     ['/privacy', 'en-US', '/privacy'],
     ['/privacy', 'pt-BR', '/br/privacidade'],
     ['/maintenance', 'en-US', '/maintenance'],

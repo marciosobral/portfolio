@@ -35,6 +35,7 @@ let enterPath: string | null = null;
 
 // The iPhone swipe already showed this page sliding in, so entering again would flash.
 let swipedPath: string | null = null;
+let swiped = false;
 
 // On capture because React renders the page between this listener and the one from Next.
 if (typeof window !== 'undefined') {
@@ -49,10 +50,12 @@ if (typeof window !== 'undefined') {
   );
 }
 
+export const arrivedBySwipe = (): boolean => swiped;
+
 export function markPageEnter(): () => void {
   const path = window.location.pathname;
   const switchedLocale = restoreReadingPosition();
-  const swiped = swipedPath === path;
+  swiped = swipedPath === path;
   swipedPath = null;
   if (!switchedLocale && !swiped && lastPath !== null && lastPath !== path) {
     enterPath = path;

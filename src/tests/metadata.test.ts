@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { buildSitemap } from '@/app/sitemap';
 import { site } from '@/config/site';
-import { buildPageMetadata } from '@/lib/metadata';
+import { buildPageMetadata, indexedPages } from '@/lib/metadata';
 
 describe('buildPageMetadata', () => {
   const metadata = buildPageMetadata({
@@ -38,6 +38,21 @@ describe('buildPageMetadata', () => {
     });
   });
 
+  it('gives the links page its own images', () => {
+    const page = buildPageMetadata({
+      locale: 'en-US',
+      href: '/links',
+      title: 'Links',
+      description: 'x',
+    });
+    expect(page.openGraph).toMatchObject({
+      images: [{ url: '/og/opengraph-links-en-US.png' }],
+    });
+    expect(page.twitter).toMatchObject({
+      images: [{ url: '/og/twitter-links-en-US.png' }],
+    });
+  });
+
   it('marks noindex pages', () => {
     const page = buildPageMetadata({
       locale: 'en-US',
@@ -47,6 +62,12 @@ describe('buildPageMetadata', () => {
       noindex: true,
     });
     expect(page.robots).toEqual({ index: false, follow: false });
+  });
+});
+
+describe('indexedPages', () => {
+  it('keeps the links page out of search', () => {
+    expect(indexedPages).not.toContain('/links');
   });
 });
 

@@ -12,8 +12,13 @@ export const profiles = {
     label: 'LinkedIn',
     url: 'https://www.linkedin.com/in/marciosobral',
     display: 'linkedin.com/in/marciosobral',
+    handle: 'in/marciosobral',
   },
-  github: { label: 'GitHub', url: 'https://github.com/marciosobral' },
+  github: {
+    label: 'GitHub',
+    url: 'https://github.com/marciosobral',
+    handle: '@marciosobral',
+  },
   repository: {
     label: 'Portfolio',
     url: 'https://github.com/marciosobral/portfolio',
