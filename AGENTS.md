@@ -113,6 +113,7 @@ Never comment what the code already says. Comments are always in English.
 ## Design
 
 - The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference for v1 and v2, which look the same (`v1/` in its component and variable names is the design, not the release); tokens and `type-*` styles mirror its variables and text styles.
+- `/links` has its own Figma file, `suBbBilvxZmnuvB1TDfNWX`. The "v2" in its name is the version of that file, not the release of the site.
 - Check UI changes rendered in the browser, in both themes and both locales, before calling them done.
 
 ## Motion
