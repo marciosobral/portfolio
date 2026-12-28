@@ -59,3 +59,15 @@ test('a page enters, except after the swipe that already showed it', async ({
   expect(await entering).toBe(false);
   await expect(page).toHaveURL('/');
 });
+
+test('the keyboard starts at the top after a link of the footer', async ({
+  page,
+}) => {
+  await skipFirstVisit(page);
+  await page.goto('/');
+  await page.locator('footer a[href="/privacy"]').press('Enter');
+  await expect(page).toHaveURL('/privacy');
+
+  await page.keyboard.press('Tab');
+  await expect(page.locator('header[data-band] :focus')).toBeVisible();
+});

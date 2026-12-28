@@ -22,6 +22,11 @@ class FakeElement {
       this.children.push(child);
     }
   }
+  contains(other: FakeElement | null): boolean {
+    return (
+      other === this || this.children.some((child) => child.contains(other))
+    );
+  }
   remove() {
     const siblings = this.parentElement?.children;
     siblings?.splice(siblings.indexOf(this), 1);
@@ -49,6 +54,7 @@ function page(lang: string, names: string[], hasFooter = true) {
     documentElement: { lang },
     column,
     footer,
+    activeElement: null,
     querySelector: (selector: string) =>
       selector === 'footer' && hasFooter ? footer : null,
   };
