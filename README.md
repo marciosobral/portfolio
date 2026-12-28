@@ -2,6 +2,34 @@
 
 Portfolio built with Astro and Tailwind CSS, served by a Cloudflare Worker.
 
+## Pages
+
+| Page        | English        | Portuguese        |
+| ----------- | -------------- | ----------------- |
+| Home        | `/`            | `/br`             |
+| Links       | `/links`       | `/br/links`       |
+| Privacy     | `/privacy`     | `/br/privacidade` |
+| Maintenance | `/maintenance` | `/br/manutencao`  |
+
+`/links` gathers the portfolio, email, LinkedIn and GitHub in one screen, to share in a bio or a message. The band at the top draws the icon of the link under the mouse. The page stays out of search results, and `links.<domain>` is its short address.
+
+## Versions
+
+| Version                                                             | Built with                        |
+| ------------------------------------------------------------------- | --------------------------------- |
+| v2 (this one)                                                       | Astro 7 on Cloudflare Workers     |
+| [v1](https://github.com/marciosobral/portfolio/releases/tag/v1.0.0) | Next.js 16 (App Router) on Vercel |
+
+Both have the same design and motion. Every page is a static file, so v2 dropped the framework code that v1 sent to the browser and kept only the scripts of the animations. The home, in a local test that simulates a slow phone:
+
+| Home           | v1     | v2     |
+| -------------- | ------ | ------ |
+| JavaScript     | 181 KB | 21 KB  |
+| Total download | 271 KB | 132 KB |
+| First paint    | 584 ms | 388 ms |
+
+In a version like `v2.1.0`, the first number changes when the site is rebuilt or redesigned, and the second when visitors get something new. Fixes go out without a version.
+
 ## Requirements
 
 - Node.js 22 (22.23.4 or newer)

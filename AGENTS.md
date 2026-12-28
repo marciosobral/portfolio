@@ -112,7 +112,7 @@ Never comment what the code already says. Comments are always in English.
 
 ## Design
 
-- The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference; tokens and `type-*` styles mirror its variables and text styles.
+- The Figma file `xpimWtwhinowmHQRuBtaes` is the visual reference for v1 and v2, which look the same (`v1/` in its component and variable names is the design, not the release); tokens and `type-*` styles mirror its variables and text styles.
 - Check UI changes rendered in the browser, in both themes and both locales, before calling them done.
 
 ## Motion
@@ -129,4 +129,5 @@ Never comment what the code already says. Comments are always in English.
 
 - Conventional commits, one line: `feat: add projects page`.
 - Work on a `MM-DD/description` branch from `preview` and open the pull request against `preview` using the template. `main` and `preview` are protected: no direct pushes, force pushes or deletion, and the CI `checks` job must pass before merge.
-- Push and open the pull request once the work is ready and `pnpm verify` passes. Never merge, force-push or create tags.
+- Push and open the pull request once the work is ready and `pnpm verify` passes. Never merge or force-push, and only create a tag or release when asked.
+- Versions are GitHub releases named `v2.0.0`, on `main`, with the same number in `package.json`: major when the site is rebuilt or redesigned, minor when visitors get something new. Fixes and text changes get no version.
