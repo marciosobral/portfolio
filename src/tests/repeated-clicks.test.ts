@@ -29,8 +29,8 @@ describe('watchRepeatedClicks', () => {
   let page = new EventTarget();
   const scrollTo = vi.fn();
 
-  function click(link: URL): boolean {
-    const event = new Event('click', { cancelable: true });
+  function click(link: URL, keys = {}): boolean {
+    const event = Object.assign(new Event('click', { cancelable: true }), keys);
     Object.defineProperty(event, 'target', { value: new FakeElement(link) });
     page.dispatchEvent(event);
     return event.defaultPrevented;
@@ -62,6 +62,16 @@ describe('watchRepeatedClicks', () => {
     expect(click(home)).toBe(true);
     expect(scrollTo).toHaveBeenCalledWith({ top: 0 });
   });
+
+  it.each(['metaKey', 'ctrlKey', 'shiftKey', 'altKey'])(
+    'leaves a click with %s to the browser',
+    (key) => {
+      expect(click(home, { [key]: true })).toBe(false);
+      startLoading(privacy);
+      expect(click(privacy, { [key]: true })).toBe(false);
+      expect(scrollTo).not.toHaveBeenCalled();
+    },
+  );
 
   it('lets a page that is still loading arrive', () => {
     expect(click(privacy)).toBe(false);

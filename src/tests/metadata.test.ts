@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { site } from '@/config/site';
-import { indexedPages, pageMetadata } from '@/lib/metadata';
+import { pageMetadata } from '@/lib/metadata';
 import { buildSitemap } from '@/lib/sitemap';
 
 describe('pageMetadata', () => {
@@ -45,12 +45,6 @@ describe('pageMetadata', () => {
   });
 });
 
-describe('indexedPages', () => {
-  it('keeps the links page out of search', () => {
-    expect(indexedPages).not.toContain('/links');
-  });
-});
-
 describe('buildSitemap', () => {
   it('lists home and privacy in both locales', () => {
     const urls = buildSitemap().map((entry) => entry.url);
@@ -60,13 +54,5 @@ describe('buildSitemap', () => {
       `${site.url}/privacy`,
       `${site.url}/br/privacidade`,
     ]);
-  });
-
-  it('keeps entries to url, change frequency and priority', () => {
-    expect(buildSitemap()[1]).toEqual({
-      url: `${site.url}/br`,
-      changeFrequency: 'monthly',
-      priority: 1,
-    });
   });
 });

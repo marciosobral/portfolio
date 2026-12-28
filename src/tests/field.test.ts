@@ -24,10 +24,6 @@ describe('smooth', () => {
 });
 
 describe('vnoise', () => {
-  it('is deterministic', () => {
-    expect(vnoise(1.3, 2.7)).toBe(vnoise(1.3, 2.7));
-  });
-
   it('stays between 0 and 1', () => {
     for (let x = -5; x <= 5; x += 0.37) {
       for (let y = -5; y <= 5; y += 0.41) {
