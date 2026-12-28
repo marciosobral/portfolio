@@ -1,0 +1,34 @@
+---
+import InternalShell from '@/components/layout/internal-shell.astro';
+import Section from '@/components/layout/section.astro';
+import PageHeading from '@/components/ui/page-heading.astro';
+import { getPage } from '@/i18n/page';
+
+const { privacy } = getPage(Astro.url).messages;
+const { email, browser, analytics, hosting } = privacy.sections;
+---
+
+<InternalShell>
+  <Section as='div' swapName='content' class='py-10 md:py-12'>
+    <article class='flex flex-col gap-14 md:gap-18'>
+      <PageHeading
+        as='header'
+        label={privacy.lastUpdated}
+        title={privacy.title}
+        description={privacy.intro}
+      />
+      <div class='flex flex-col gap-6 md:gap-8'>
+        {
+          [email, browser, analytics, hosting].map((section) => (
+            <section class='flex flex-col gap-1.5 md:grid md:grid-cols-[12rem_1fr] md:gap-x-8'>
+              <h2 class='type-heading-item text-foreground'>
+                {section.heading}
+              </h2>
+              <p class='type-body-base text-soft'>{section.body}</p>
+            </section>
+          ))
+        }
+      </div>
+    </article>
+  </Section>
+</InternalShell>

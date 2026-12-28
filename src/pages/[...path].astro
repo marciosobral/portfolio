@@ -1,0 +1,41 @@
+---
+import { localizedPathname, withPrefix } from '@/i18n/paths';
+import { defaultLocale, locales, pages } from '@/i18n/routing';
+import Home from '@/views/home.astro';
+import Links from '@/views/links.astro';
+import Maintenance from '@/views/maintenance.astro';
+import NotFound from '@/views/not-found.astro';
+import Privacy from '@/views/privacy.astro';
+
+const views = {
+  '/': Home,
+  '/links': Links,
+  '/privacy': Privacy,
+  '/maintenance': Maintenance,
+};
+
+export function getStaticPaths() {
+  const toParam = (pathname: string) => pathname.slice(1) || undefined;
+
+  const localized = pages.flatMap((page) =>
+    locales.map((locale) => ({
+      params: { path: toParam(localizedPathname(page, locale)) },
+      props: { page },
+    })),
+  );
+  // Cloudflare answers an unknown URL with the closest 404.html; the one of the default locale is 404.astro.
+  const notFound = locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => ({
+      params: { path: toParam(withPrefix('/404', locale)) },
+      props: { page: null },
+    }));
+
+  return [...localized, ...notFound];
+}
+
+const { page } = Astro.props;
+const View = page ? views[page] : NotFound;
+---
+
+<View />

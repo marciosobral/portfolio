@@ -1,67 +1,47 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSitemap } from '@/app/sitemap';
 import { site } from '@/config/site';
-import { buildPageMetadata, indexedPages } from '@/lib/metadata';
+import { indexedPages, pageMetadata } from '@/lib/metadata';
+import { buildSitemap } from '@/lib/sitemap';
 
-describe('buildPageMetadata', () => {
-  const metadata = buildPageMetadata({
-    locale: 'pt-BR',
-    href: '/privacy',
-    title: 'Política de Privacidade',
-    description: 'Descrição',
-  });
+describe('pageMetadata', () => {
+  const metadata = pageMetadata('/privacy', 'pt-BR');
 
   it('points the canonical to the localized URL', () => {
-    expect(metadata.alternates?.canonical).toBe('/br/privacidade');
+    expect(metadata.canonical).toBe(`${site.url}/br/privacidade`);
   });
 
   it('lists every language and x-default', () => {
-    expect(metadata.alternates?.languages).toEqual({
-      'en-US': '/privacy',
-      'pt-BR': '/br/privacidade',
-      'x-default': '/privacy',
+    expect(metadata.alternates).toEqual({
+      'en-US': `${site.url}/privacy`,
+      'pt-BR': `${site.url}/br/privacidade`,
+      'x-default': `${site.url}/privacy`,
     });
   });
 
-  it('keeps the Open Graph image and locale', () => {
-    expect(metadata.openGraph).toMatchObject({
-      locale: 'pt_BR',
-      url: '/br/privacidade',
-      images: [{ url: '/og/opengraph-pt-BR.png', width: 1200, height: 630 }],
-    });
+  it('adds the author only to titles that do not have it', () => {
+    expect(metadata.title).toBe('Política de Privacidade · Márcio Sobral');
+    expect(pageMetadata('/links', 'pt-BR').title).toBe('Links · Márcio Sobral');
   });
 
-  it('uses the Twitter image of the page language', () => {
-    expect(metadata.twitter).toMatchObject({
-      images: [{ url: '/og/twitter-pt-BR.png', width: 1200, height: 675 }],
+  it('uses the share images and the locale of the page language', () => {
+    expect(metadata).toMatchObject({
+      ogLocale: 'pt_BR',
+      ogImage: { url: `${site.url}/og/opengraph-pt-BR.png`, height: 630 },
+      twitterImage: { url: `${site.url}/og/twitter-pt-BR.png`, height: 675 },
     });
   });
 
   it('gives the links page its own images', () => {
-    const page = buildPageMetadata({
-      locale: 'en-US',
-      href: '/links',
-      title: 'Links',
-      description: 'x',
-    });
-    expect(page.openGraph).toMatchObject({
-      images: [{ url: '/og/opengraph-links-en-US.png' }],
-    });
-    expect(page.twitter).toMatchObject({
-      images: [{ url: '/og/twitter-links-en-US.png' }],
+    expect(pageMetadata('/links', 'en-US')).toMatchObject({
+      ogImage: { url: `${site.url}/og/opengraph-links-en-US.png` },
+      twitterImage: { url: `${site.url}/og/twitter-links-en-US.png` },
     });
   });
 
   it('marks noindex pages', () => {
-    const page = buildPageMetadata({
-      locale: 'en-US',
-      href: '/maintenance',
-      title: 'Under maintenance',
-      description: 'x',
-      noindex: true,
-    });
-    expect(page.robots).toEqual({ index: false, follow: false });
+    expect(metadata.noindex).toBe(false);
+    expect(pageMetadata('/maintenance', 'en-US').noindex).toBe(true);
   });
 });
 

@@ -1,0 +1,28 @@
+---
+import Section from '@/components/layout/section.astro';
+import { getPage } from '@/i18n/page';
+
+import SectionTitle from './section-title.astro';
+
+const { services } = getPage(Astro.url).messages.home;
+const { ai, seo, integrations, payments, product } = services.items;
+---
+
+<Section
+  swapName='services'
+  class='flex flex-col gap-8 py-12 md:gap-10 md:py-16'
+>
+  <SectionTitle title={services.title} />
+  <ul>
+    {
+      [ai, seo, integrations, payments, product].map((service) => (
+        <li class='flex flex-col gap-1.5 py-3 md:flex-row md:gap-8 md:py-4'>
+          <h3 class='type-heading-item text-foreground md:w-48 md:shrink-0'>
+            {service.name}
+          </h3>
+          <p class='type-body-base text-soft'>{service.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

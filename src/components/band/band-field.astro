@@ -1,0 +1,17 @@
+---
+interface Props {
+  mask?: string;
+}
+
+const {
+  mask = 'mask-[linear-gradient(to_right,rgb(0_0_0/calc(1-var(--band-fade)))_0_10rem,#000_20rem)]',
+} = Astro.props;
+---
+
+<div
+  aria-hidden='true'
+  data-band-panel
+  class='absolute inset-x-0 top-0 will-change-transform'
+>
+  <canvas class:list={['absolute inset-0 size-full', mask]}></canvas>
+</div>

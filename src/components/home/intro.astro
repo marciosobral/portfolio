@@ -1,0 +1,34 @@
+---
+import Section from '@/components/layout/section.astro';
+import { buttonClassName } from '@/components/ui/button';
+import { site } from '@/config/site';
+import { getPage } from '@/i18n/page';
+
+interface Props {
+  titleId: string;
+  contactId: string;
+}
+
+const { titleId, contactId } = Astro.props;
+const { home } = getPage(Astro.url).messages;
+---
+
+<Section
+  swapName='intro'
+  class='flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12'
+>
+  <div data-name-travel class='relative flex flex-col gap-2'>
+    <h1
+      id={titleId}
+      class='-ml-1 type-display-name-mobile text-foreground md:type-display-name'
+    >
+      {site.author}
+    </h1>
+    <p class='-ml-0.5 type-body-lead-mobile text-soft md:type-body-lead'>
+      {home.role}
+    </p>
+  </div>
+  <a href={`#${contactId}`} class:list={[buttonClassName, 'md:min-w-40']}>
+    {home.contact}
+  </a>
+</Section>

@@ -17,3 +17,16 @@ export function moveMarker(ruler: HTMLElement, stop: number): void {
     { duration: enterTiming().duration },
   );
 }
+
+export function mountRuler(): void {
+  const ruler = document.querySelector<HTMLElement>('[data-ruler]');
+  if (!ruler) return;
+  const stops = Number(ruler.dataset.ruler);
+
+  ruler.addEventListener('pointermove', ({ pointerType, clientX }) => {
+    if (pointerType !== 'mouse') return;
+    const { left, width } = ruler.getBoundingClientRect();
+    moveMarker(ruler, nearestStop(clientX - left, width, stops));
+  });
+  ruler.addEventListener('pointerleave', () => moveMarker(ruler, 0));
+}

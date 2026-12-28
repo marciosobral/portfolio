@@ -1,0 +1,31 @@
+---
+import { textLinkClassName } from '@/components/ui/text-link';
+import TextLinkContent from '@/components/ui/text-link-content.astro';
+
+import type { LinkId } from './glyphs';
+
+interface Props {
+  id: LinkId;
+  label: string;
+  detail: string;
+  href: string;
+}
+
+const { id, label, detail, href } = Astro.props;
+const external = href.startsWith('https:') && {
+  target: '_blank',
+  rel: 'noopener noreferrer',
+};
+---
+
+<a
+  href={href}
+  data-link={id}
+  {...external}
+  class='group flex h-full flex-col items-start justify-center gap-2 pl-6 outline-accent focus-visible:outline-2 focus-visible:-outline-offset-4 md:pl-8'
+>
+  <span class={textLinkClassName('base')}>
+    <TextLinkContent label={label} arrow='↗' />
+  </span>
+  <span class='wrap-anywhere type-body-sm text-soft'>{detail}</span>
+</a>

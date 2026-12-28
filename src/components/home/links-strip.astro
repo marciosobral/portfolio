@@ -1,0 +1,46 @@
+---
+import Section from '@/components/layout/section.astro';
+import { textLinkClassName } from '@/components/ui/text-link';
+import TextLinkContent from '@/components/ui/text-link-content.astro';
+import { profiles, resume } from '@/config/social';
+import { getPage } from '@/i18n/page';
+
+const { locale, messages } = getPage(Astro.url);
+
+const links = [
+  { label: messages.home.links.resume, href: resume[locale] },
+  { label: profiles.linkedin.label, href: profiles.linkedin.url },
+  { label: profiles.github.label, href: profiles.github.url },
+];
+---
+
+<Section
+  as='div'
+  swapName='links'
+  gutter={false}
+  class='grid grid-cols-3 max-[19rem]:grid-cols-1'
+>
+  {
+    links.map((link, index) => (
+      <div
+        data-static
+        class:list={[
+          index > 0 &&
+            'border-l border-line-soft max-[19rem]:border-t max-[19rem]:border-l-0',
+        ]}
+      >
+        <a
+          href={link.href}
+          target='_blank'
+          rel='noopener noreferrer'
+          data-astro-prefetch='false'
+          class='group flex h-14 items-center justify-center px-2 md:px-4'
+        >
+          <span class={textLinkClassName('small')}>
+            <TextLinkContent label={link.label} size='small' arrow='↗' />
+          </span>
+        </a>
+      </div>
+    ))
+  }
+</Section>

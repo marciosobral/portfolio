@@ -1,0 +1,18 @@
+---
+import Section from '@/components/layout/section.astro';
+import { getPage } from '@/i18n/page';
+
+import SectionTitle from './section-title.astro';
+import Timeline from './timeline.astro';
+
+const { experience } = getPage(Astro.url).messages.home;
+const { now, before, start } = experience.items;
+---
+
+<Section
+  swapName='experience'
+  class='flex flex-col gap-8 py-12 md:gap-10 md:py-16'
+>
+  <SectionTitle title={experience.title} />
+  <Timeline items={[now, before, start]} />
+</Section>

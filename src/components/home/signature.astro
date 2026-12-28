@@ -1,0 +1,35 @@
+---
+import Section from '@/components/layout/section.astro';
+import { site } from '@/config/site';
+---
+
+<Section as='div' class='pt-6 pb-6.25 md:py-8.75'>
+  <p
+    data-ink
+    aria-hidden='true'
+    class='ml-optical whitespace-nowrap type-display-signature-mobile text-foreground md:type-display-signature'
+  >
+    {site.author}
+  </p>
+  <canvas
+    data-ink-canvas
+    aria-hidden='true'
+    class='absolute inset-0 size-full touch-pan-y'></canvas>
+</Section>
+
+<script>
+  import { createInk, type InkHandle } from './ink';
+
+  let ink: InkHandle | null = null;
+
+  document.addEventListener('astro:page-load', () => {
+    const text = document.querySelector<HTMLElement>('[data-ink]');
+    const canvas =
+      document.querySelector<HTMLCanvasElement>('[data-ink-canvas]');
+    if (text && canvas) ink = createInk(canvas, text);
+  });
+  document.addEventListener('astro:before-swap', () => {
+    ink?.destroy();
+    ink = null;
+  });
+</script>

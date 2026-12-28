@@ -1,0 +1,48 @@
+---
+import { X } from '@lucide/astro';
+
+import LocaleLink from '@/components/ui/locale-link.astro';
+import { getCatalog } from '@/i18n/messages';
+import { getPage } from '@/i18n/page';
+import { locales } from '@/i18n/routing';
+
+const { locale: current } = getPage(Astro.url);
+const others = locales
+  .filter((locale) => locale !== current)
+  .map((locale) => ({ locale, text: getCatalog(locale).languageSuggestion }));
+
+// Persisted per language: an open notice stays through the pages and leaves with the language.
+---
+
+<div data-notices transition:persist={`notices-${current}`}>
+  {
+    others.map(({ locale, text }) => (
+      <template data-notice-for={locale}>
+        <aside
+          lang={locale}
+          data-notice='open'
+          aria-labelledby='language-suggestion'
+          class='fixed inset-x-0 bottom-4 z-30 mx-auto flex min-h-10 w-fit max-w-[calc(100%-2rem)] flex-wrap items-center border border-band bg-band pl-3.5 text-on-band selection:bg-on-band selection:text-band md:bottom-6 dark:border-tick'
+        >
+          <p id='language-suggestion' class='mr-3 py-2 type-body-sm'>
+            {text.text}
+          </p>
+          <div class='ml-auto flex items-center'>
+            <LocaleLink
+              locale={locale}
+              label={text.switch}
+              class='fill-hover border border-on-band bg-on-band px-1.5 type-caption-chip text-band before:bg-band after:absolute after:inset-x-0 after:-inset-y-2.5 hover:text-on-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band focus-visible:outline-offset-2'
+            />
+            <button
+              type='button'
+              aria-label={text.close}
+              class='inline-flex size-9.5 items-center justify-center focus-visible:outline focus-visible:-outline-offset-4 focus-visible:outline-on-band'
+            >
+              <X aria-hidden='true' stroke-width={1.5} class='size-3.5' />
+            </button>
+          </div>
+        </aside>
+      </template>
+    ))
+  }
+</div>

@@ -31,8 +31,10 @@ export function currentMode(): Mode {
   return isMode(value) ? value : 'light';
 }
 
-export function applyMode(mode: Mode): void {
-  const root = document.documentElement;
+export function applyMode(
+  mode: Mode,
+  root: HTMLElement = document.documentElement,
+): void {
   root.setAttribute('data-mode', mode);
   root.style.colorScheme = mode;
 }

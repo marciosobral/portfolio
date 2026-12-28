@@ -1,0 +1,41 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+
+import { getPage } from '@/i18n/page';
+import { cx } from '@/lib/cx';
+
+const { shell } = getPage(Astro.url).messages;
+
+const icon =
+  'size-3.5 transition-[rotate,scale,opacity] duration-(--motion-enter) ease-(--motion-ease) motion-reduce:transition-none';
+---
+
+<button
+  type='button'
+  data-theme-toggle
+  class='group/theme -m-2 inline-flex items-center justify-center p-2 text-on-band focus-visible:outline focus-visible:outline-on-band'
+>
+  <span
+    class='fill-hover inline-flex size-5 items-center justify-center before:bg-on-band group-hover/theme:text-band group-hover/theme:before:origin-top group-hover/theme:before:scale-y-100'
+  >
+    <span class='sr-only dark:hidden'>{shell.themeToDark}</span>
+    <span class='sr-only hidden dark:inline'>{shell.themeToLight}</span>
+    <span
+      class='grid transition-[rotate] duration-(--motion-enter) ease-(--motion-ease) *:col-start-1 *:row-start-1 group-hover/theme:-rotate-15 motion-reduce:transition-none dark:group-hover/theme:rotate-45'
+    >
+      <Sun
+        aria-hidden='true'
+        stroke-width={1.5}
+        class={cx(
+          icon,
+          '-rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100',
+        )}
+      />
+      <Moon
+        aria-hidden='true'
+        stroke-width={1.5}
+        class={cx(icon, 'dark:rotate-90 dark:scale-0 dark:opacity-0')}
+      />
+    </span>
+  </span>
+</button>

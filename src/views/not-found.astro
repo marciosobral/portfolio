@@ -1,0 +1,18 @@
+---
+import InternalShell from '@/components/layout/internal-shell.astro';
+import StatusPage from '@/components/layout/status-page.astro';
+import { buttonClassName } from '@/components/ui/button';
+import { getPage } from '@/i18n/page';
+import { localizedPathname } from '@/i18n/paths';
+
+const { locale, messages } = getPage(Astro.url);
+const { notFound } = messages.status;
+---
+
+<InternalShell>
+  <StatusPage title={notFound.title} description={notFound.description}>
+    <a href={localizedPathname('/', locale)} class={buttonClassName}>
+      {notFound.action}
+    </a>
+  </StatusPage>
+</InternalShell>

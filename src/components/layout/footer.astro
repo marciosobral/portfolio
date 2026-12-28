@@ -1,0 +1,44 @@
+---
+import ExternalTextLink from '@/components/ui/external-text-link.astro';
+import TextLink from '@/components/ui/text-link.astro';
+import { site } from '@/config/site';
+import { profiles } from '@/config/social';
+import { getPage } from '@/i18n/page';
+import { localizedPathname } from '@/i18n/paths';
+
+import EdgeTicks from './edge-ticks.astro';
+import Section from './section.astro';
+
+const { locale, messages } = getPage(Astro.url);
+const { shell } = messages;
+
+// 25px on top: the footer's line is part of its layout in Figma (legal text sits at y 25).
+---
+
+<Section
+  as='footer'
+  swapName='footer'
+  class='flex flex-wrap items-center gap-x-6 gap-y-4 pt-6.25 pb-6 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-line-soft md:gap-x-1.5'
+>
+  <EdgeTicks position='bottom' />
+  <p
+    class='order-last w-full type-caption-base text-soft md:order-0 md:w-auto'
+  >
+    © {site.copyrightYear} · {shell.rights}<span class='hidden md:inline'>
+      {' ·'}
+    </span>
+  </p>
+  <TextLink
+    href={localizedPathname('/privacy', locale)}
+    label={shell.privacy}
+    size='footer'
+    arrow
+  />
+  <div class='flex md:ms-auto'>
+    <ExternalTextLink
+      href={profiles.repository.url}
+      label={shell.star}
+      size='footer'
+    />
+  </div>
+</Section>

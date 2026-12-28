@@ -15,10 +15,6 @@
     "maintenance": {
       "title": "Em manutenção",
       "description": "Meu portfólio está sendo atualizado no momento."
-    },
-    "error": {
-      "title": "Página de erro",
-      "description": "Página para testar a tela de erro."
     }
   },
   "shell": {
@@ -139,11 +135,6 @@
       "description": "A página que você procura não existe ou foi movida.",
       "action": "Ir para o início"
     },
-    "error": {
-      "title": "Algo deu errado.",
-      "description": "Ocorreu um erro inesperado. Por favor, tente novamente.",
-      "action": "Tentar novamente"
-    },
     "maintenance": {
       "title": "Em manutenção.",
       "description": "Meu portfólio está sendo atualizado no momento. Volte em breve.",
@@ -151,7 +142,7 @@
     }
   },
   "privacy": {
-    "lastUpdated": "Última atualização: 16 de dezembro de 2026",
+    "lastUpdated": "Última atualização: 28 de dezembro de 2026",
     "title": "Política de Privacidade",
     "intro": "O que este site guarda e como pedir para apagar.",
     "sections": {
@@ -165,11 +156,11 @@
       },
       "analytics": {
         "heading": "Estatísticas",
-        "body": "Uso Vercel Analytics e Speed Insights para contar visitas e medir a velocidade das páginas, sem cookies e sem identificar você."
+        "body": "Uso o Cloudflare Web Analytics para contar visitas e medir a velocidade das páginas, sem cookies e sem identificar você."
       },
       "hosting": {
         "heading": "Hospedagem",
-        "body": "O site fica na Vercel, que registra dados técnicos das visitas, como o endereço IP, para manter o serviço no ar e seguro."
+        "body": "O site fica na Cloudflare, que registra dados técnicos das visitas, como o endereço IP, para manter o serviço no ar e seguro."
       }
     }
   }

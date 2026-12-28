@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './typography.css';
+@import './motion.css';
+
+@layer base {
+  html {
+    background-color: var(--background);
+    scrollbar-color: var(--text-faint) var(--background);
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased selection:bg-accent selection:text-on-accent;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}

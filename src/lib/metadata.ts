@@ -1,91 +1,75 @@
-import type { Metadata } from 'next';
-import { getLocale, getTranslations } from 'next-intl/server';
-
 import { site } from '@/config/site';
 import { localeInfo } from '@/i18n/locales';
-import type { Catalog } from '@/i18n/messages';
+import { type Catalog, getCatalog } from '@/i18n/messages';
 import { localizedAlternates, localizedPathname } from '@/i18n/paths';
 import type { AppLocale, AppPathname } from '@/i18n/routing';
 
-type PageMetadataOptions = {
-  absoluteTitle?: boolean;
-};
+type ShareImage = { url: string; width: number; height: number };
 
-type PageMetadataInput = PageMetadataOptions & {
-  noindex?: boolean;
-  locale: AppLocale;
-  href: AppPathname;
+export type PageMetadata = {
   title: string;
+  shareTitle: string;
   description: string;
+  canonical: string;
+  alternates: Record<string, string>;
+  ogLocale: string;
+  ogImage: ShareImage;
+  twitterImage: ShareImage;
+  noindex: boolean;
 };
-
-type PageMetadataKey = keyof Catalog['metadata'];
 
 const metadataKeys = {
   '/': 'home',
   '/links': 'links',
   '/privacy': 'privacy',
   '/maintenance': 'maintenance',
-  '/error': 'error',
-} satisfies Record<AppPathname, PageMetadataKey>;
+} satisfies Record<AppPathname, keyof Catalog['metadata']>;
+
+const titlesWithAuthor: readonly AppPathname[] = ['/', '/links'];
 
 // Pages with their own images in public/og; the others use the ones of the home.
 const sharePrefix: Partial<Record<AppPathname, string>> = {
   '/links': 'links-',
 };
 
-export const indexedPages: AppPathname[] = ['/', '/privacy'];
+export const indexedPages: readonly AppPathname[] = ['/', '/privacy'];
 
-export function buildPageMetadata({
-  locale,
-  href,
-  title,
-  description,
-  absoluteTitle = false,
-  noindex = false,
-}: PageMetadataInput): Metadata {
-  const canonical = localizedPathname(href, locale);
+export function absoluteUrl(path: string): string {
+  return new URL(path, site.url).href;
+}
+
+export function pageMetadata(
+  href: AppPathname,
+  locale: AppLocale,
+): PageMetadata {
+  const { title, description } =
+    getCatalog(locale).metadata[metadataKeys[href]];
   const image = `${sharePrefix[href] ?? ''}${locale}`;
 
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: titlesWithAuthor.includes(href)
+      ? title
+      : `${title} · ${site.author}`,
+    shareTitle: title,
     description,
-    alternates: { canonical, languages: localizedAlternates(href) },
-    openGraph: {
-      type: 'website',
-      siteName: site.author,
-      title,
-      description,
-      url: canonical,
-      locale: localeInfo[locale].ogLocale,
-      images: [{ url: `/og/opengraph-${image}.png`, width: 1200, height: 630 }],
+    canonical: absoluteUrl(localizedPathname(href, locale)),
+    alternates: Object.fromEntries(
+      Object.entries(localizedAlternates(href)).map(([language, path]) => [
+        language,
+        absoluteUrl(path),
+      ]),
+    ),
+    ogLocale: localeInfo[locale].ogLocale,
+    ogImage: {
+      url: absoluteUrl(`/og/opengraph-${image}.png`),
+      width: 1200,
+      height: 630,
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [{ url: `/og/twitter-${image}.png`, width: 1200, height: 675 }],
+    twitterImage: {
+      url: absoluteUrl(`/og/twitter-${image}.png`),
+      width: 1200,
+      height: 675,
     },
-    ...(noindex && { robots: { index: false, follow: false } }),
-  };
-}
-
-export async function pageMetadata(
-  href: AppPathname,
-  options: PageMetadataOptions = {},
-): Promise<Metadata> {
-  const key = metadataKeys[href];
-  const [locale, t] = await Promise.all([
-    getLocale(),
-    getTranslations('metadata'),
-  ]);
-
-  return buildPageMetadata({
-    locale,
-    href,
-    title: t(`${key}.title`),
-    description: t(`${key}.description`),
     noindex: !indexedPages.includes(href),
-    ...options,
-  });
+  };
 }
