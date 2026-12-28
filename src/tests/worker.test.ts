@@ -182,6 +182,37 @@ describe('fetch', () => {
   });
 });
 
+describe('missing address', () => {
+  const forAYear = 'public, max-age=31536000, immutable';
+  const ASSETS = {
+    fetch: async ({ url }: Request) => {
+      const { pathname } = new URL(url);
+      return pathname.endsWith('/404')
+        ? new Response(pathname, { headers: { 'cache-control': 'max-age=60' } })
+        : new Response(null, {
+            status: 404,
+            headers: { 'cache-control': forAYear },
+          });
+    },
+  };
+
+  it.each([
+    ['/nope', '/404'],
+    ['/br/nope', '/br/404'],
+    ['/_astro/old.js', '/404'],
+  ])(
+    'answers %s with the page %s, kept only for a minute',
+    async (path, page) => {
+      const response = await worker.fetch(new Request(`${origin}${path}`), {
+        ASSETS,
+      });
+      expect(response.status).toBe(404);
+      expect(await response.text()).toBe(page);
+      expect(response.headers.get('cache-control')).toBe('max-age=60');
+    },
+  );
+});
+
 describe('address without www', () => {
   it('sends every path to the main address', () => {
     const host = 'https://marciosobral.com';

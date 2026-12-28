@@ -1,6 +1,11 @@
 import { site } from '@/config/site';
 import { matchLocale, savedLocale } from '@/i18n/locale-choice';
-import { canonicalPath, localizedPathname, parsePath } from '@/i18n/paths';
+import {
+  canonicalPath,
+  localizedPathname,
+  parsePath,
+  withPrefix,
+} from '@/i18n/paths';
 import { type AppLocale, defaultLocale } from '@/i18n/routing';
 
 type Env = {
@@ -87,11 +92,19 @@ export function redirectFor(
   return null;
 }
 
+// Cloudflare's own 404 keeps the headers of the missing path, so a script missed in the middle of a deploy would stay missing in the browser for a year.
+async function notFound({ url }: Request, env: Env): Promise<Response> {
+  const { locale } = parsePath(new URL(url).pathname);
+  const page = new URL(withPrefix('/404', locale), url);
+  const { body, headers } = await env.ASSETS.fetch(new Request(page));
+  return new Response(body, { status: 404, headers });
+}
+
 export default {
-  fetch(request: Request, env: Env): Response | Promise<Response> {
-    return (
-      redirectFor(request, env.MAINTENANCE === 'true') ??
-      env.ASSETS.fetch(request)
-    );
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const redirected = redirectFor(request, env.MAINTENANCE === 'true');
+    if (redirected) return redirected;
+    const response = await env.ASSETS.fetch(request);
+    return response.status === 404 ? notFound(request, env) : response;
   },
 };

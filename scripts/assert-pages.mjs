@@ -5,6 +5,18 @@ const origin = 'https://www.marciosobral.com';
 
 const errors = [];
 
+const config = readFileSync(
+  new URL('../wrangler.jsonc', import.meta.url),
+  'utf8',
+);
+const { assets } = JSON.parse(config.replace(/^\s*\/\/.*$/gm, ''));
+
+function runsWorker(path) {
+  return assets.run_worker_first.some((rule) =>
+    rule.endsWith('*') ? path.startsWith(rule.slice(0, -1)) : path === rule,
+  );
+}
+
 function toFile(url) {
   const path = url.replace(origin, '').replace(/^\//, '');
   return new URL(`${path || 'index'}.html`, dist);
@@ -33,6 +45,9 @@ for (const file of files) {
   }
   if (!canonical || toFile(canonical).href !== new URL(file, dist).href) {
     errors.push(`${file}: the canonical points to ${canonical}`);
+  }
+  if (canonical && !runsWorker(new URL(canonical).pathname)) {
+    errors.push(`${file}: missing from run_worker_first in wrangler.jsonc`);
   }
   if (!alternates.includes(canonical)) {
     errors.push(`${file}: missing from its own hreflang`);

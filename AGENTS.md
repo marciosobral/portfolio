@@ -86,10 +86,10 @@ Never comment what the code already says. Comments are always in English.
 
 ## Rendering and navigation
 
-- Every page is a static file. The Worker (`src/worker.ts`) only redirects or hands the request to the files; it never renders. Files with an extension skip it (`run_worker_first` in `wrangler.jsonc`), so only page views count against the request quota.
+- Every page is a static file. The Worker (`src/worker.ts`) only redirects or hands the request to the files; it never renders. It runs first only for the pages listed in `run_worker_first` (`wrangler.jsonc`), so files do not count against the request quota.
 - `astro dev` does not run the Worker. Check redirects, headers and maintenance with `pnpm build && pnpm start`.
 - The locale comes only from the URL (`getPage(Astro.url)`). The `NEXT_LOCALE` cookie is written only when the visitor switches language or closes the language suggestion, never by opening a link. The saved language, then the browser's, only decides an outside arrival at `/` or at `links.<domain>`.
-- An unknown URL gets the closest `404.html`, with a real 404 status, so there is one per locale.
+- An unknown URL gets the 404 page of its locale from the Worker, with a real 404 status. A missing file has to reach the Worker too, or its 404 is cached for a year: do not use `not_found_handling` or a `!` rule in `run_worker_first`.
 - Links between pages go through Astro's `ClientRouter`: the script stays loaded and the page around the footer is replaced (`src/motion/keep-footer.ts`), or the whole `<body>` on a language switch. `src/client.ts` undoes the behavior of the old page in `astro:before-swap` and mounts the new one in `astro:after-swap`, before the first paint. Module variables survive a page change; elements and `<html>` attributes do not.
 - New behavior gets a `mount*` function that returns how to undo whatever outlives the page (window listeners, timers, observers). Listeners for the whole document go in a `watch*` function, called once.
 - Links in view are prefetched, and pages are cached for a minute (`public/_headers`) so that the click uses what was prefetched. Give a link to a file `data-astro-prefetch='false'`.
@@ -98,11 +98,11 @@ Never comment what the code already says. Comments are always in English.
 
 ## Adding a page
 
-1. Add the page and its localized pathnames to `src/i18n/routing.ts`.
+1. Add the page and its localized pathnames to `src/i18n/routing.ts`, and its English path to `run_worker_first` in `wrangler.jsonc`.
 2. Create it in `src/views/`, wrapped in `InternalShell` (compact band, `<main>` and footer), and list it in `src/pages/[...path].astro`. The home and `/links` skip the shell and use `Base` with their own band and footer.
 3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
 4. Add the path's catalog key to `metadataKeys` in `src/lib/metadata.ts`.
-5. If it should be indexed, add it to `indexedPages` in `src/lib/metadata.ts`; the sitemap and `noindex` both read it. `pnpm verify` finds the new page on its own and checks its canonical and hreflang.
+5. If it should be indexed, add it to `indexedPages` in `src/lib/metadata.ts`; the sitemap and `noindex` both read it. `pnpm verify` finds the new page on its own and checks its canonical, hreflang and `run_worker_first`.
 
 ## SEO
 
