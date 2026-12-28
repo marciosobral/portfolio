@@ -1,17 +1,16 @@
 # marciosobral.com
 
-Portfolio built with Next.js (App Router, Cache Components), next-intl and Tailwind CSS.
+Portfolio built with Astro and Tailwind CSS, served by a Cloudflare Worker.
 
 ## Requirements
 
-- Node.js 22 (22.12 or newer)
+- Node.js 22 (22.23.4 or newer)
 - pnpm 10.15 or newer
 
 ## Getting started
 
 ```bash
 pnpm install
-cp .env.example .env.local
 pnpm dev
 ```
 
@@ -20,30 +19,27 @@ pnpm dev
 ```bash
 pnpm dev        # development server
 pnpm build      # production build
-pnpm start      # serve the production build
+pnpm start      # serve the production build with the Worker, as in production
 pnpm lint       # Biome: lint, format and import order check, plus canonical Tailwind classes
 pnpm format     # Biome: apply formatting, import order and safe fixes, plus canonical Tailwind classes
-pnpm typecheck  # route types + TypeScript
+pnpm typecheck  # astro check
 pnpm test       # Vitest, single run
 pnpm check      # lint + typecheck + test
-pnpm verify     # check + build + static rendering and CSS assertions
+pnpm verify     # check + build + page and CSS assertions
 ```
 
-## Environment variables
+## Deployment
 
-| Variable               | Purpose                                                                     |
-| ---------------------- | --------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Public URL for canonical links, sitemap and Open Graph (required on Vercel) |
-| `MAINTENANCE`          | `true` redirects every page to the maintenance page                         |
+`pnpm build && pnpm exec wrangler deploy` publishes `dist/` and the Worker (`wrangler.jsonc`). The build needs no environment variables, and addresses on `workers.dev` answer with `noindex`.
 
-`MAINTENANCE` is read on every request, so with `pnpm start` a restart is enough. On Vercel, environment variable changes only reach new deployments: after changing it, redeploy (no code change needed).
+`MAINTENANCE` set to `true` in the Worker's variables redirects every page to the maintenance page. It is read on every request, and a deploy keeps its value. To try it locally: `pnpm start --var MAINTENANCE:true`.
 
 ## Structure
 
-- Locale comes only from the URL (`next/root-params`); English at `/`, Portuguese at `/br`. A saved choice (`NEXT_LOCALE` cookie), then the browser language, decides only an outside arrival at `/` or at `links.<domain>`.
-- `links.<domain>` redirects to `/links`. The host needs its own DNS record and domain entry on Vercel.
+- Locale comes only from the URL; English at `/`, Portuguese at `/br`. A saved choice (`NEXT_LOCALE` cookie), then the browser language, decides only an outside arrival at `/` or at `links.<domain>`.
+- `links.<domain>` redirects to `/links`, and the domain without `www` to the one with it. Each host has to be added to the Worker as a custom domain.
 - Theme (light/dark) is applied by an inline script before paint and stored in `localStorage`; the server never reads it.
-- Pages are prerendered for both locales; `pnpm verify` fails if one is not.
+- Every page is a static file in both locales; `pnpm verify` checks their canonical and hreflang.
 
 ## License
 
