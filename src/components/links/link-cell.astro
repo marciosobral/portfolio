@@ -12,7 +12,8 @@ interface Props {
 }
 
 const { id, label, detail, href } = Astro.props;
-const external = href.startsWith('https:') && {
+const newTab = href.startsWith('https:');
+const external = newTab && {
   target: '_blank',
   rel: 'noopener noreferrer',
 };
@@ -25,7 +26,7 @@ const external = href.startsWith('https:') && {
   class='group flex h-full flex-col items-start justify-center gap-2 pl-6 outline-accent focus-visible:outline-2 focus-visible:-outline-offset-4 md:pl-8'
 >
   <span class={textLinkClassName('base')}>
-    <TextLinkContent label={label} arrow='↗' />
+    <TextLinkContent label={label} arrow='↗' newTab={newTab} />
   </span>
   <span class='wrap-anywhere type-body-sm text-soft'>{detail}</span>
 </a>
