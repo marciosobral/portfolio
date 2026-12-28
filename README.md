@@ -61,14 +61,14 @@ pnpm verify        # check + build + page and CSS assertions + browser tests
 
 ## Deployment
 
-`wrangler.jsonc` describes two Workers, both serving `dist/`:
+`wrangler.jsonc` describes two Workers, both serving `dist/`. Cloudflare builds and publishes each one when its branch receives a merge:
 
-| Worker              | Branch    | Addresses                                                            | Publish with                                            |
+| Worker              | Branch    | Addresses                                                            | Publish by hand                                         |
 | ------------------- | --------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
 | `portfolio`         | `main`    | `www.marciosobral.com`, `marciosobral.com`, `links.marciosobral.com` | `pnpm build && pnpm exec wrangler deploy --env=""`      |
 | `portfolio-preview` | `preview` | `preview.marciosobral.com`                                           | `pnpm build && pnpm exec wrangler deploy --env preview` |
 
-The build needs no environment variables. The preview and the `workers.dev` address answer with `noindex`.
+The build needs no environment variables; in Cloudflare, `NODE_VERSION` keeps the Node version of `package.json`. The preview and the `workers.dev` address answer with `noindex`.
 
 `MAINTENANCE` set to `true` in the Worker's variables redirects every page to the maintenance page. It is read on every request, and a deploy keeps its value. To try it locally: `pnpm start --var MAINTENANCE:true`.
 
