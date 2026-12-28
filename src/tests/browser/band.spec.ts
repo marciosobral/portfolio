@@ -19,11 +19,16 @@ test('opens over the whole window only on the first visit', async ({
     document.addEventListener('transitionrun', (event) => {
       moved.push(event.propertyName);
     });
-    const sample = () => {
+    const measure = () => {
       const band = document.querySelector('header[data-band]');
       if (band) heights.push(band.getBoundingClientRect().height);
+    };
+    const sample = () => {
+      measure();
       requestAnimationFrame(sample);
     };
+    // A busy WebKit can draw no frame at all while the band is open.
+    document.addEventListener('readystatechange', measure);
     requestAnimationFrame(sample);
   });
   const tallest = () =>
