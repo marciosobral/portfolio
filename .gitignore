@@ -3,10 +3,11 @@
 .pnp.*
 
 /coverage
+/test-results/
 
-/.next/
-/out/
-/build
+/dist/
+/.astro/
+/.wrangler/
 
 .DS_Store
 *.pem
@@ -17,9 +18,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 .env*
-!.env.example
-
-.vercel
+.dev.vars*
 
 *.tsbuildinfo
-next-env.d.ts

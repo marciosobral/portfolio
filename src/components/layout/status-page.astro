@@ -1,0 +1,20 @@
+---
+import PageHeading from '@/components/ui/page-heading.astro';
+
+import Section from './section.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Section
+  swapName='content'
+  class='flex flex-1 flex-col justify-center gap-12 py-16 md:py-24'
+>
+  <PageHeading title={title} description={description} />
+  <div class='flex flex-col items-start gap-4'><slot /></div>
+</Section>

@@ -1,0 +1,70 @@
+---
+import Footer from '@/components/layout/footer.astro';
+import Section from '@/components/layout/section.astro';
+import LinkBand from '@/components/links/link-band.astro';
+import LinkCell from '@/components/links/link-cell.astro';
+import { site } from '@/config/site';
+import { email, profiles } from '@/config/social';
+import { getPage } from '@/i18n/page';
+import { localizedPathname } from '@/i18n/paths';
+import Base from '@/layouts/base.astro';
+
+const { locale, messages } = getPage(Astro.url);
+const { linkedin, github } = profiles;
+
+const links = [
+  {
+    id: 'portfolio',
+    label: messages.links.portfolio,
+    detail: site.domain,
+    href: localizedPathname('/', locale),
+  },
+  {
+    id: 'email',
+    label: messages.contact.email,
+    detail: email,
+    href: `mailto:${email}`,
+  },
+  {
+    id: 'linkedin',
+    label: linkedin.label,
+    detail: linkedin.handle,
+    href: linkedin.url,
+  },
+  {
+    id: 'github',
+    label: github.label,
+    detail: github.handle,
+    href: github.url,
+  },
+] as const;
+---
+
+<Base>
+  <LinkBand />
+  <main>
+    <Section
+      as='div'
+      swapName='links'
+      gutter={false}
+      class='grid auto-rows-20 grid-cols-2 max-[22rem]:grid-cols-1 md:auto-rows-26'
+    >
+      {
+        links.map((link, index) => (
+          <div
+            data-static
+            class:list={[
+              'border-line-soft',
+              index % 2 === 1 &&
+                'border-l max-[22rem]:border-t max-[22rem]:border-l-0',
+              index > 1 && 'border-t',
+            ]}
+          >
+            <LinkCell {...link} />
+          </div>
+        ))
+      }
+    </Section>
+  </main>
+  <Footer />
+</Base>

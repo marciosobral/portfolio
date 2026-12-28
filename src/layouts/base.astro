@@ -1,0 +1,80 @@
+---
+import '@/styles/globals.css';
+
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+
+import Column from '@/components/layout/column.astro';
+import LanguageSuggestion from '@/components/layout/language-suggestion.astro';
+import { personJsonLd, webSiteJsonLd } from '@/components/seo/json-ld';
+import JsonLd from '@/components/seo/json-ld.astro';
+import PageMetadata from '@/components/seo/page-metadata.astro';
+import { site } from '@/config/site';
+import { localeInfo } from '@/i18n/locales';
+import { getPage } from '@/i18n/page';
+import { pageMetadata } from '@/lib/metadata';
+import { themeColors } from '@/theme/config';
+import { themeScript } from '@/theme/script';
+
+const { locale, page, messages } = getPage(Astro.url);
+const { home } = messages.metadata;
+const { notFound } = messages.status;
+---
+
+<!doctype html>
+<html lang={locale} dir={localeInfo[locale].dir}>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <script is:inline set:html={themeScript} />
+    <Font cssVariable='--font-geist' preload />
+    <meta
+      name='theme-color'
+      content={themeColors.light}
+      media='(prefers-color-scheme: light)'
+    />
+    <meta
+      name='theme-color'
+      content={themeColors.dark}
+      media='(prefers-color-scheme: dark)'
+    />
+    {
+      page ? (
+        <PageMetadata metadata={pageMetadata(page, locale)} />
+      ) : (
+        <>
+          <title>{`${notFound.title.replace(/\.$/, '')} · ${site.author}`}</title>
+          <meta name='robots' content='noindex, nofollow' />
+        </>
+      )
+    }
+    <meta name='application-name' content={site.author} />
+    <link rel='author' href={site.url} />
+    <meta name='author' content={site.author} />
+    <meta name='creator' content={site.author} />
+    <link rel='manifest' href='/manifest.webmanifest' />
+    <link rel='icon' href='/favicon.ico' sizes='32x32' type='image/x-icon' />
+    <link rel='icon' href='/icon0.svg' sizes='any' type='image/svg+xml' />
+    <link rel='icon' href='/icon1.png' sizes='96x96' type='image/png' />
+    <link
+      rel='apple-touch-icon'
+      href='/apple-icon.png'
+      sizes='180x180'
+      type='image/png'
+    />
+    <JsonLd data={personJsonLd(messages.home.role, home.description)} />
+    <JsonLd data={webSiteJsonLd(locale)} />
+    <ClientRouter fallback='swap' />
+    <script>
+      import '@/client';
+    </script>
+  </head>
+  <body>
+    <Column><slot /></Column>
+    <LanguageSuggestion />
+    {
+      /* iPhone Safari paints the status bar with the color of the fixed or sticky element at the top. Every page brings its own band, and Safari shows the page background until it reads the new one. This element stays through the change. */
+    }
+    <div data-top-tint aria-hidden='true' transition:persist='top-tint'></div>
+  </body>
+</html>

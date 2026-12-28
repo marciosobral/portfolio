@@ -1,0 +1,45 @@
+---
+import BandField from './band-field.astro';
+import BandName from './band-name.astro';
+import ExpandToggle from './expand-toggle.astro';
+import LanguageTheme from './language-theme.astro';
+
+interface Props {
+  mode: 'home' | 'compact';
+}
+
+const { mode } = Astro.props;
+
+// data-swap sits inside the header: WebKit misplaces the live image of a sticky element once the page is scrolled.
+---
+
+<header
+  data-band={mode}
+  data-brand={mode === 'compact' ? 'on' : undefined}
+  class='group sticky top-0 z-(--z-band) -mx-(--band-bleed) w-[calc(100%+var(--band-bleed)*2)] bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
+>
+  <div
+    data-swap='band'
+    data-swap-live
+    class='absolute inset-0 overflow-hidden bg-band'
+  >
+    <BandField />
+    <div
+      class='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 max-[12rem]:px-0 md:pl-7'
+    >
+      <div class='relative flex items-center'>
+        <BandName />
+        {mode === 'home' && <ExpandToggle />}
+      </div>
+      <LanguageTheme />
+    </div>
+  </div>
+</header>
+<div
+  aria-hidden='true'
+  class:list={[
+    'shrink-0',
+    mode === 'compact' ? 'h-(--band-min)' : 'h-(--band-full)',
+  ]}
+>
+</div>

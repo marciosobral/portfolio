@@ -1,0 +1,54 @@
+---
+import { getPage } from '@/i18n/page';
+
+const { shell } = getPage(Astro.url).messages;
+
+const arrow =
+  'origin-center rotate-[calc(var(--band-wide)*180deg)] transition-[translate] duration-(--motion-quick) ease-out transform-fill motion-reduce:transition-none';
+
+// The icon is Lucide's maximize-2. Each arrow turned half way draws minimize-2, so it turns along with the band.
+---
+
+<div
+  data-band-enter
+  data-band-expand
+  class='invisible absolute -left-1 flex bg-band p-1 opacity-0 group-data-brand-moved:duration-(--motion-quick) group-data-brand-moved:transition-[opacity,visibility] group-data-[brand=off]:visible group-data-[brand=off]:opacity-100'
+>
+  <button
+    type='button'
+    data-band-toggle
+    class='group/expand -m-2 inline-flex items-center justify-center p-2 text-on-band focus-visible:outline focus-visible:outline-on-band'
+  >
+    <span
+      class='fill-hover inline-flex size-5 items-center justify-center before:bg-on-band group-hover/expand:text-band group-hover/expand:before:origin-top group-hover/expand:before:scale-y-100'
+    >
+      <span class='sr-only group-data-expanded:hidden'>{shell.expandBand}</span>
+      <span class='sr-only hidden group-data-expanded:inline'>
+        {shell.collapseBand}
+      </span>
+      <svg
+        aria-hidden='true'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='1.5'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+        class='size-3.5 overflow-visible'
+      >
+        <path
+          d='M15 3h6v6M21 3l-7 7'
+          class:list={[
+            arrow,
+            'group-hover/expand:translate-x-px group-hover/expand:-translate-y-px group-data-expanded:group-hover/expand:translate-0',
+          ]}></path>
+        <path
+          d='M9 21H3v-6M3 21l7-7'
+          class:list={[
+            arrow,
+            'group-hover/expand:-translate-x-px group-hover/expand:translate-y-px group-data-expanded:group-hover/expand:translate-0',
+          ]}></path>
+      </svg>
+    </span>
+  </button>
+</div>

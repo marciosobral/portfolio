@@ -1,0 +1,21 @@
+---
+import { type TextLinkSize, textLinkClassName } from './text-link';
+import TextLinkContent from './text-link-content.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  size?: TextLinkSize;
+  arrow?: boolean;
+}
+
+const { href, label, size = 'base', arrow = false } = Astro.props;
+---
+
+<a href={href} class={textLinkClassName(size)}>
+  <TextLinkContent
+    label={label}
+    size={size}
+    arrow={arrow ? '→' : undefined}
+  />
+</a>

@@ -1,0 +1,27 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=63072000
+  Cache-Control: public, max-age=60
+
+# The Worker picks the language here, so a copy kept by the browser must not outlive a change of the saved one.
+/
+  Vary: Cookie
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Test addresses stay out of search; only the real domain is indexed.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://preview.marciosobral.com/*
+  X-Robots-Tag: noindex, nofollow
+
+/resume-marcio-sobral.pdf
+  X-Robots-Tag: noindex
+
+/curriculo-marcio-sobral.pdf
+  X-Robots-Tag: noindex

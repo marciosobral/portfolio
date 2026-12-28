@@ -1,0 +1,42 @@
+---
+import LocaleLink from '@/components/ui/locale-link.astro';
+import { localeInfo } from '@/i18n/locales';
+import { getPage } from '@/i18n/page';
+import type { AppLocale } from '@/i18n/routing';
+import ThemeToggle from '@/theme/theme-toggle.astro';
+
+const order = ['pt-BR', 'en-US'] as const satisfies readonly AppLocale[];
+
+const { locale: current, messages } = getPage(Astro.url);
+---
+
+<div class='flex items-center gap-2'>
+  <nav aria-label={messages.shell.language} class='flex bg-band p-1'>
+    {
+      order.map((locale) => {
+        const { short, label } = localeInfo[locale];
+        if (locale === current) {
+          return (
+            <span
+              lang={locale}
+              aria-current='true'
+              class='bg-on-band px-1.5 type-caption-chip text-band'
+            >
+              {short}
+            </span>
+          );
+        }
+        return (
+          <LocaleLink
+            locale={locale}
+            label={short}
+            aria-label={`${short}, ${label}`}
+            lang={locale}
+            class='fill-hover px-1.5 type-caption-chip text-on-band before:bg-on-band after:absolute after:inset-x-0 after:-inset-y-2 hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
+          />
+        );
+      })
+    }
+  </nav>
+  <div class='flex bg-band p-1'><ThemeToggle /></div>
+</div>
