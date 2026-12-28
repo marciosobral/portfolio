@@ -163,7 +163,11 @@
       },
       "hosting": {
         "heading": "Hosting",
-        "body": "The site runs on Cloudflare, which logs technical data about visits, such as your IP address, to keep the service up and secure."
+        "body": "The site runs on Cloudflare, which logs technical data about visits, such as your IP address, to keep the service up and secure. This data may be processed outside Brazil."
+      },
+      "rights": {
+        "heading": "Your rights",
+        "body": "You can ask what data of yours I have, correct it or ask me to delete it. Just write to me@marciosobral.com."
       }
     }
   }

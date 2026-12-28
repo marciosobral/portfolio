@@ -5,7 +5,7 @@ import PageHeading from '@/components/ui/page-heading.astro';
 import { getPage } from '@/i18n/page';
 
 const { privacy } = getPage(Astro.url).messages;
-const { email, browser, analytics, hosting } = privacy.sections;
+const { email, browser, analytics, hosting, rights } = privacy.sections;
 ---
 
 <InternalShell>
@@ -19,7 +19,7 @@ const { email, browser, analytics, hosting } = privacy.sections;
       />
       <div class='flex flex-col gap-6 md:gap-8'>
         {
-          [email, browser, analytics, hosting].map((section) => (
+          [email, browser, analytics, hosting, rights].map((section) => (
             <section class='flex flex-col gap-1.5 md:grid md:grid-cols-[12rem_1fr] md:gap-x-8'>
               <h2 class='type-heading-item text-foreground'>
                 {section.heading}

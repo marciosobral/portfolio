@@ -163,7 +163,11 @@
       },
       "hosting": {
         "heading": "Hospedagem",
-        "body": "O site fica na Cloudflare, que registra dados técnicos das visitas, como o endereço IP, para manter o serviço no ar e seguro."
+        "body": "O site fica na Cloudflare, que registra dados técnicos das visitas, como o endereço IP, para manter o serviço no ar e seguro. Esses dados podem ser processados fora do Brasil."
+      },
+      "rights": {
+        "heading": "Seus direitos",
+        "body": "Você pode perguntar quais dados seus eu tenho, corrigir ou pedir para apagar. É só escrever para me@marciosobral.com."
       }
     }
   }
