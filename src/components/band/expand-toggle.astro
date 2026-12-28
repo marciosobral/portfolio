@@ -11,7 +11,8 @@ const arrow =
 
 <div
   data-band-enter
-  class='absolute -left-1 flex bg-band p-1 transition-[opacity,visibility] duration-(--motion-quick) group-data-[brand=on]:invisible group-data-[brand=on]:opacity-0'
+  data-band-expand
+  class='invisible absolute -left-1 flex bg-band p-1 opacity-0 group-data-brand-moved:duration-(--motion-quick) group-data-brand-moved:transition-[opacity,visibility] group-data-[brand=off]:visible group-data-[brand=off]:opacity-100'
 >
   <button
     type='button'

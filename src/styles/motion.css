@@ -1,5 +1,6 @@
 :root {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-leave: 100ms;
   --motion-quick: 200ms;
   --motion-swap: 240ms;
   --motion-enter: 500ms;
@@ -142,6 +143,46 @@
     animation-fill-mode: both;
     animation-timeline: scroll(root);
     animation-range: 0 calc(var(--band-full) - var(--band-min));
+  }
+}
+
+@keyframes brand-on {
+  to {
+    visibility: visible;
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes brand-off {
+  from {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* For the same reason, the title decides between the name and the expand button until follow-scroll.ts sets data-brand. */
+@supports (timeline-scope: --title) {
+  body {
+    timeline-scope: --title;
+  }
+
+  [data-band-title] {
+    view-timeline: --title;
+    view-timeline-inset: var(--band-min) 0;
+  }
+
+  header[data-band='home']:not([data-brand])
+    :is([data-band-name], [data-band-expand]) {
+    animation-name: brand-on;
+    animation-timing-function: step-end;
+    animation-fill-mode: both;
+    animation-timeline: --title;
+    animation-range: exit 0% exit 100%;
+  }
+
+  header[data-band='home']:not([data-brand]) [data-band-expand] {
+    animation-name: brand-off;
   }
 }
 
@@ -299,6 +340,18 @@ html:has(header[data-band]) {
   }
 }
 
+/* Ends in the hidden state that the name already has. */
+@keyframes name-leave {
+  from {
+    visibility: visible;
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
 @keyframes name-travel {
   from,
   to {
@@ -377,6 +430,17 @@ html:has(header[data-band]) {
 
   [data-page-enter] header[data-brand='on'][data-brand-kept] [data-band-enter] {
     animation: none;
+  }
+
+  [data-page-enter]
+    header[data-brand-kept]:not([data-brand='on'])
+    [data-band-name] {
+    animation: name-leave var(--motion-leave) ease-out;
+  }
+
+  /* Its background would cover the name before it is gone. */
+  [data-page-enter] header[data-brand-kept] [data-band-expand] {
+    animation-delay: var(--motion-leave);
   }
 
   [data-page-enter] [data-traveling] {

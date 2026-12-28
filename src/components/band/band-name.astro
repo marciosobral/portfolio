@@ -1,0 +1,18 @@
+---
+import { site } from '@/config/site';
+import { getPage } from '@/i18n/page';
+import { localizedPathname } from '@/i18n/paths';
+
+const { locale } = getPage(Astro.url);
+
+// Every band has it, even one that never shows it: the name of the previous page fades out from here (motion.css).
+---
+
+<a
+  href={localizedPathname('/', locale)}
+  data-band-enter
+  data-band-name
+  class='invisible translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 group-data-brand-moved:duration-200 group-data-brand-moved:transition-[opacity,translate,visibility] focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100'
+>
+  {site.author}
+</a>

@@ -20,7 +20,7 @@ src/pages/                 [...path] (every page in every locale), 404, manifest
 src/views/                 the content of each page
 src/layouts/base.astro     <html>, <head>, column and language notice
 src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion (language-notice.ts opens it), StatusPage
-src/components/band/       Band, BandField, field engine, glyph (icons drawn in the band), LanguageTheme, ExpandToggle (home only); mount.ts puts the behavior together
+src/components/band/       Band, BandField, BandName, field engine, glyph (icons drawn in the band), LanguageTheme, ExpandToggle (home only); mount.ts puts the behavior together
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
 src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
 src/components/links/      LinkBand, LinkCell, link drawings for the band, link-icon (draws the picked link), tour (shows each link once on touch screens)
@@ -119,7 +119,7 @@ Never comment what the code already says. Comments are always in English.
 - The footer stays still when the previous page already showed it, and enters otherwise (`src/motion/footer-enter.ts`). It is the same element across pages: a new one, or one moved by `transition:persist`, would replay the hover of the link that was clicked.
 - A page change cascades (`src/motion/page-enter.ts`), a language switch crossfades in place, an interaction moves lines and fills.
 - A new band starts looking like the one of the previous page and settles into its own size (`src/components/band/continuity.ts`). It is automatic for any header with `data-band`; never animate a pair of pages by hand.
-- The author name moves between two pages that show it large: mark its block with `data-name-travel` (`src/motion/name-travel.ts`). What appears on the band itself enters with `data-band-enter`, and the small name stays still when the previous band already had it.
+- The author name moves between two pages that show it large: mark its block with `data-name-travel` (`src/motion/name-travel.ts`). What appears on the band itself enters with `data-band-enter`, and the small name stays still when the previous band already had it, or fades out fast (`--motion-leave`) when the new one does not show it. A page with a band of its own puts `BandName` in it. On a page with the large band, mark the title that hands over to the small name with `data-band-title`.
 - Link to another language with `LocaleLink`, which keeps the reading position. Give each `Section` a unique `swapName`, so it crossfades on its own (`src/motion/locale-swap.ts`).
 - Curve and durations come from the `--motion-*` tokens in `src/styles/motion.css`.
 

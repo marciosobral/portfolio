@@ -12,14 +12,13 @@ import Tools from '@/components/home/tools.astro';
 import Footer from '@/components/layout/footer.astro';
 import Base from '@/layouts/base.astro';
 
-const titleId = 'home-title';
 const contactId = 'contact';
 ---
 
 <Base>
-  <Band mode='home' titleId={titleId} />
+  <Band mode='home' />
   <main class='flex flex-1 flex-col'>
-    <Intro titleId={titleId} contactId={contactId} />
+    <Intro contactId={contactId} />
     <LinksStrip />
     <About />
     <Services />

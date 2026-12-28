@@ -17,8 +17,7 @@ function mountHome(header: HTMLElement): Array<() => void> {
     .querySelector('[data-band-toggle]')
     ?.addEventListener('click', () => toggleExpanded(header));
 
-  const titleId = header.dataset.bandTitle;
-  const title = titleId ? document.getElementById(titleId) : null;
+  const title = document.querySelector<HTMLElement>('[data-band-title]');
   return [collapseOnLeave(header), followScroll({ header, title })];
 }
 

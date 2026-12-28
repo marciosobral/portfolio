@@ -5,11 +5,10 @@ import { site } from '@/config/site';
 import { getPage } from '@/i18n/page';
 
 interface Props {
-  titleId: string;
   contactId: string;
 }
 
-const { titleId, contactId } = Astro.props;
+const { contactId } = Astro.props;
 const { home } = getPage(Astro.url).messages;
 ---
 
@@ -19,7 +18,7 @@ const { home } = getPage(Astro.url).messages;
 >
   <div data-name-travel class='relative flex flex-col gap-2'>
     <h1
-      id={titleId}
+      data-band-title
       class='-ml-1 type-display-name-mobile text-foreground md:type-display-name'
     >
       {site.author}

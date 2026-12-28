@@ -1,5 +1,6 @@
 ---
 import BandField from '@/components/band/band-field.astro';
+import BandName from '@/components/band/band-name.astro';
 import LanguageTheme from '@/components/band/language-theme.astro';
 import { site } from '@/config/site';
 import { getPage } from '@/i18n/page';
@@ -22,8 +23,9 @@ const { home } = getPage(Astro.url).messages;
       >
         <div class='absolute inset-0 overflow-hidden'><BandField mask='mask-band-corner' /></div>
         <div
-          class='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-end pr-6'
+          class='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 md:pl-7'
         >
+          <BandName />
           <LanguageTheme />
         </div>
         <div

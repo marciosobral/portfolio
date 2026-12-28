@@ -24,7 +24,11 @@ export function followScroll({ header, title }: BandParts): () => void {
       '--band-progress',
       `${bandProgress(window.scrollY, full, min)}`,
     );
-    if (header.dataset.brand !== brand) header.dataset.brand = brand;
+    const { dataset } = header;
+    if (dataset.brand === brand) return;
+    // A page can open already scrolled, so only a later change moves.
+    if (dataset.brand) dataset.brandMoved = '';
+    dataset.brand = brand;
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(apply);
