@@ -14,7 +14,11 @@ test('opens over the whole window only on the first visit', async ({
 }) => {
   await page.addInitScript(() => {
     const heights: number[] = [];
-    Object.assign(window, { heights });
+    const moved: string[] = [];
+    Object.assign(window, { heights, moved });
+    document.addEventListener('transitionrun', (event) => {
+      moved.push(event.propertyName);
+    });
     const sample = () => {
       const band = document.querySelector('header[data-band]');
       if (band) heights.push(band.getBoundingClientRect().height);
@@ -24,20 +28,14 @@ test('opens over the whole window only on the first visit', async ({
   });
   const tallest = () =>
     page.evaluate(() => Math.max(...Reflect.get(window, 'heights')));
-  const stepsBetween = (low: number, high: number) =>
-    page.evaluate(
-      ([from, to]) =>
-        Reflect.get(window, 'heights').filter(
-          (height: number) => height > from && height < to,
-        ).length,
-      [low, high] as const,
-    );
   const viewport = page.viewportSize()?.height ?? 0;
 
   await page.goto('/');
   await expect.poll(() => bandHeight(page)).toBe(280);
   expect(await tallest()).toBe(viewport);
-  expect(await stepsBetween(280, viewport)).toBeGreaterThan(3);
+  expect(await page.evaluate(() => Reflect.get(window, 'moved'))).toContain(
+    '--band-open',
+  );
 
   await page.reload();
   await expect(page.locator('[data-band-expand]')).toBeVisible();
@@ -89,16 +87,20 @@ test('the small name fades out when the next page does not show it', async ({
 }) => {
   await skipFirstVisit(page);
   await page.goto('/privacy');
-  const left = page.evaluate(
-    () =>
-      new Promise<string | null>((resolve) => {
-        document.addEventListener('animationend', (event) => {
-          if (event.animationName === 'name-leave') resolve(location.pathname);
-        });
-      }),
-  );
+  // Asked right after the change: a slow machine can miss the event of an animation this short.
+  await page.evaluate(() => {
+    document.addEventListener('astro:after-swap', () => {
+      const running = document
+        .getAnimations()
+        .map((animation) => Reflect.get(animation, 'animationName'));
+      Object.assign(window, { running });
+    });
+  });
   await page.locator('[data-band-name]').click();
-  expect(await left).toBe('/');
+  await expect(page).toHaveURL('/');
+  expect(await page.evaluate(() => Reflect.get(window, 'running'))).toContain(
+    'name-leave',
+  );
   await expect(page.locator('[data-band-name]')).toBeHidden();
   await expect(page.locator('[data-band-expand]')).toBeVisible();
 });

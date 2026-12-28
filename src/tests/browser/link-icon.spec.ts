@@ -32,6 +32,7 @@ test('the icon of a followed link leaves the band', async ({ page }) => {
 
   await link.click();
   await expect(page).toHaveURL('/');
+  // The new band starts empty, so an icon that stays only shows up later.
   await expect(page.locator('html')).not.toHaveAttribute('data-page-enter');
-  expect(await iconPixels(page)).toBe(0);
+  await expect.poll(() => iconPixels(page)).toBe(0);
 });
