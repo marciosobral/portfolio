@@ -246,6 +246,56 @@ html:has(header[data-band]) {
   }
 }
 
+@keyframes draw-across {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes draw-down {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Opens only the 1px of the top and left borders, so the text inside is never cut. */
+@keyframes draw-cell {
+  from {
+    clip-path: polygon(
+      0 0,
+      0 0,
+      0 1px,
+      100% 1px,
+      100% 100%,
+      1px 100%,
+      1px 0,
+      0 0
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 1px,
+      100% 1px,
+      100% 100%,
+      1px 100%,
+      1px 100%,
+      0 100%
+    );
+  }
+}
+
+/* The margin keeps the end of the ruler, which hangs outside its box. */
+@keyframes draw-ruler {
+  from {
+    clip-path: inset(-2rem 100% 100% -2rem);
+  }
+  to {
+    clip-path: inset(-2rem);
+  }
+}
+
 @keyframes name-travel {
   from,
   to {
@@ -278,10 +328,44 @@ html:has(header[data-band]) {
     :where(
       main > * > :not([aria-hidden], [data-static]),
       main > * > [data-static] > :not([aria-hidden]),
+      footer[data-arriving] > :not([aria-hidden]),
       [data-band-text],
       [data-band-enter]
     ) {
     animation: page-enter var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(
+      (var(--enter-step, 0) + var(--enter-child, 0)) *
+      50ms
+    );
+  }
+
+  /* Each page has its dividers at other heights, so they are drawn instead of jumping. */
+  [data-page-enter] :where(main > *, footer[data-arriving])::before,
+  [data-page-enter] :where(footer[data-arriving])::after,
+  [data-page-enter]
+    :where(main, footer[data-arriving])
+    :where([data-draw='across']) {
+    animation: draw-across var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(var(--enter-step, 0) * 50ms);
+  }
+
+  [data-page-enter]
+    :where(main, footer[data-arriving])
+    :where([data-draw='down']) {
+    animation: draw-down var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(var(--enter-step, 0) * 50ms);
+  }
+
+  [data-page-enter] :where(main > * > [data-static]:not([data-ruler])) {
+    animation: draw-cell var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(
+      (var(--enter-step, 0) + var(--enter-child, 0)) *
+      50ms
+    );
+  }
+
+  [data-page-enter] :where([data-ruler] > [aria-hidden]) {
+    animation: draw-ruler var(--motion-enter) var(--motion-ease) both;
     animation-delay: calc(
       (var(--enter-step, 0) + var(--enter-child, 0)) *
       50ms

@@ -15,7 +15,7 @@ export function Footer() {
     <Section
       as='footer'
       swapName='footer'
-      className='flex flex-wrap items-center gap-x-6 gap-y-4 pt-6.25 pb-6 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-line-soft md:gap-x-1.5'
+      className='flex flex-wrap items-center gap-x-6 gap-y-4 pt-6.25 pb-6 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-line-soft md:gap-x-1.5'
     >
       <EdgeTicks position='bottom' />
       <p className='order-last w-full type-caption-base text-soft md:order-0 md:w-auto'>

@@ -27,7 +27,7 @@ export function Section({
     <Element
       id={id}
       className={cx(
-        'relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-soft',
+        'relative before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:bg-line-soft',
         gutter && 'px-6 md:px-8',
         className,
       )}

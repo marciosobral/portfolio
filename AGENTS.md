@@ -107,7 +107,8 @@ Never comment what the code already says. Comments are always in English.
 
 ## Motion
 
-- The grid (lines, dividers, ruler, band) and the footer stay still; content moves over them. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
+- On a page change the grid (dividers, edge ticks, ruler) is drawn in place, never moved, along with the entrance of its section. Mark a block whose own borders are part of the grid with `data-static`: its borders are drawn and its children enter instead.
+- The footer stays still when the previous page already showed it, and enters otherwise (`src/motion/footer-enter.ts`).
 - A page change cascades (`src/motion/page-enter.ts`), a language switch crossfades in place, an interaction moves lines and fills.
 - A new band starts looking like the one of the previous page and settles into its own size (`src/components/band/continuity.ts`). It is automatic for any header with `data-band` and `useBandMount`; never animate a pair of pages by hand.
 - The author name moves between two pages that show it large: mark its block with `data-name-travel` (`src/motion/name-travel.ts`). What appears on the band itself enters with `data-band-enter`, and the small name stays still when the previous band already had it.
