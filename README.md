@@ -61,7 +61,14 @@ pnpm verify        # check + build + page and CSS assertions + browser tests
 
 ## Deployment
 
-`pnpm build && pnpm exec wrangler deploy` publishes `dist/` and the Worker (`wrangler.jsonc`). The build needs no environment variables, and addresses on `workers.dev` answer with `noindex`.
+`wrangler.jsonc` describes two Workers, both serving `dist/`:
+
+| Worker              | Branch    | Addresses                                                            | Publish with                                            |
+| ------------------- | --------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
+| `portfolio`         | `main`    | `www.marciosobral.com`, `marciosobral.com`, `links.marciosobral.com` | `pnpm build && pnpm exec wrangler deploy --env=""`      |
+| `portfolio-preview` | `preview` | `preview.marciosobral.com`                                           | `pnpm build && pnpm exec wrangler deploy --env preview` |
+
+The build needs no environment variables. The preview and the `workers.dev` address answer with `noindex`.
 
 `MAINTENANCE` set to `true` in the Worker's variables redirects every page to the maintenance page. It is read on every request, and a deploy keeps its value. To try it locally: `pnpm start --var MAINTENANCE:true`.
 

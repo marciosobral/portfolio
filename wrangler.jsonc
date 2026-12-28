@@ -18,5 +18,19 @@
       "/br",
       "/br/*"
     ]
+  },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.marciosobral.com", "custom_domain": true },
+    { "pattern": "marciosobral.com", "custom_domain": true },
+    { "pattern": "links.marciosobral.com", "custom_domain": true }
+  ],
+  "env": {
+    "preview": {
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "preview.marciosobral.com", "custom_domain": true }
+      ]
+    }
   }
 }
