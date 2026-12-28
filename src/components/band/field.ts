@@ -284,7 +284,7 @@ export function createField(
   const shapes: Shape[] = resume?.shapes ?? [];
   const shapeCell: ShapeCell = { level: -1, tint: 0, order: 0, clear: 0 };
   let shapePresence = 0;
-  const text = panel.parentElement?.querySelector('[data-band-text]');
+  const text = panel.closest('header')?.querySelector('[data-band-text]');
   let lastMark: { i: number; j: number; t: number } | null = null;
 
   function measure(): View {

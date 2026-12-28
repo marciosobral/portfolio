@@ -38,6 +38,7 @@
 }
 
 :root {
+  --z-band: 40;
   --band-full: 10rem;
   --band-min: 3.5rem;
 }

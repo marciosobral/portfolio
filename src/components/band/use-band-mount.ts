@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 
 import { useMountEffect, useMountLayoutEffect } from '@/hooks/use-mount-effect';
+import { carryName } from '@/motion/name-travel';
 import { markPageEnter } from '@/motion/page-enter';
 
 import { continueFromPrevious } from './continuity';
@@ -14,6 +15,12 @@ export function useBandMount(headerRef: RefObject<HTMLElement | null>): void {
     const header = headerRef.current;
     if (!header) return;
     return continueFromPrevious(header);
+  });
+
+  useMountLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    return carryName(header);
   });
 
   useMountEffect(keepTopTint);

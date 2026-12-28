@@ -246,17 +246,40 @@ html:has(header[data-band]) {
   }
 }
 
+@keyframes name-travel {
+  from,
+  to {
+    z-index: calc(var(--z-band) + 1);
+  }
+}
+
+/* Typed so the clear space of mask-band-corner can animate. */
+@property --corner-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Past the 4rem fade of mask-band-corner, so nothing stays masked. */
+@keyframes corner-close {
+  to {
+    --corner-height: -4rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Not while a page enters: going back would scroll all the way down from the top. */
   html:not([data-page-enter]) {
     scroll-behavior: smooth;
   }
 
+  /* :where() so that the exceptions below win without a longer selector. */
   [data-page-enter]
-    :is(
+    :where(
       main > * > :not([aria-hidden], [data-static]),
       main > * > [data-static] > :not([aria-hidden]),
-      [data-band-text]
+      [data-band-text],
+      [data-band-enter]
     ) {
     animation: page-enter var(--motion-enter) var(--motion-ease) both;
     animation-delay: calc(
@@ -265,11 +288,28 @@ html:has(header[data-band]) {
     );
   }
 
+  [data-page-enter] header[data-brand='on'][data-brand-kept] [data-band-enter] {
+    animation: none;
+  }
+
+  [data-page-enter] [data-traveling] {
+    animation: name-travel var(--motion-enter) both;
+  }
+
+  [data-page-enter] header:has(~ main [data-traveling]) [data-band-panel] {
+    @apply mask-band-corner;
+    animation: corner-close var(--motion-enter) var(--motion-ease) both;
+  }
+
   main > * > :nth-child(3) {
     --enter-child: 1;
   }
   main > * > :nth-child(n + 4) {
     --enter-child: 2;
+  }
+  /* Waits for the name, which on a phone passes over it. */
+  main > * > [data-traveling] + * {
+    --enter-child: 4;
   }
 }
 

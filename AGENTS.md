@@ -23,7 +23,7 @@ src/components/links/      LinkHub, LinkBand, LinkCell, useLinkIcon, link drawin
 src/components/seo/        JSON-LD
 src/config/                site (author, url, isProduction) and social (email, profiles, résumé paths)
 src/i18n/                  routing, paths, messages, request config, navigation, locale info, locale choice (cookie and suggestion)
-src/motion/                page entrance, reading position across a language switch, timing and reduced-motion helpers
+src/motion/                page entrance, name travel between pages, reading position across a language switch, timing and reduced-motion helpers
 src/theme/                 config, inline script and ThemeScript, DOM helpers, ThemeSync, ThemeToggle, transitions, radial reveal
 src/styles/                tokens.css, typography.css, motion.css (imported by app/globals.css)
 src/lib/                   cx, fonts, metadata
@@ -90,7 +90,7 @@ Never comment what the code already says. Comments are always in English.
 ## Adding a page
 
 1. Add the localized pathname to `src/i18n/routing.ts`.
-2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band, `<main>` and footer). The column comes from the layout; the home and `/links` skip the shell and render their own footer: the signature sits below it on the home, and the band of `/links` fills the screen and draws the icon of each link.
+2. Create the page under `src/app/[locale]/`, wrapped in `InternalShell` (compact band and `<main>`). The column and the footer come from the layout; the home and `/links` skip the shell: the home has its own band, and the band of `/links` fills the screen and draws the icon of each link.
 3. Add its text and `metadata.<key>` (title, description) to both catalogs; the messages test fails if a key is missing in one of them.
 4. Export `generateMetadata` with `pageMetadata(href)` and add the path's catalog key to `metadataKeys` in `src/lib/metadata.ts`.
 5. If it should be indexed, add it to `indexedPages` in `src/lib/metadata.ts`; the sitemap and `noindex` both read it. `pnpm verify` finds the new page on its own and checks that it is fully static in every locale.
@@ -110,6 +110,8 @@ Never comment what the code already says. Comments are always in English.
 - The grid (lines, dividers, ruler, band) and the footer stay still; content moves over them. Mark a block whose own borders are part of the grid with `data-static`: its children enter instead.
 - A page change cascades (`src/motion/page-enter.ts`), a language switch crossfades in place, an interaction moves lines and fills.
 - A new band starts looking like the one of the previous page and settles into its own size (`src/components/band/continuity.ts`). It is automatic for any header with `data-band` and `useBandMount`; never animate a pair of pages by hand.
+- The author name moves between two pages that show it large: mark its block with `data-name-travel` (`src/motion/name-travel.ts`). What appears on the band itself enters with `data-band-enter`, and the small name stays still when the previous band already had it.
+- The footer lives in the layout so it stays mounted: a new one would replay the hover of the link that was clicked.
 - Link to another language with `LocaleLink`, which keeps the reading position. Give each section of a page with several a unique `swapName`, so it crossfades on its own; `InternalShell` already does it for single-section pages.
 - Curve and durations come from the `--motion-*` tokens in `src/styles/motion.css`.
 

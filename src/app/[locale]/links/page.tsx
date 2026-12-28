@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 
-import { Footer } from '@/components/layout/footer';
 import type { HubLink } from '@/components/links/link-cell';
 import { LinkHub } from '@/components/links/link-hub';
 import { site } from '@/config/site';
@@ -42,10 +41,5 @@ export default function LinksPage() {
     },
   ];
 
-  return (
-    <>
-      <LinkHub role={t('home.role')} links={links} />
-      <Footer />
-    </>
-  );
+  return <LinkHub role={t('home.role')} links={links} />;
 }

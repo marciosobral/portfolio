@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { Column } from '@/components/layout/column';
+import { Footer } from '@/components/layout/footer';
 import { LanguageSuggestion } from '@/components/layout/language-suggestion';
 import { JsonLd, personJsonLd, webSiteJsonLd } from '@/components/seo/json-ld';
 import { isProduction, site } from '@/config/site';
@@ -67,7 +68,11 @@ export default async function LocaleLayout({
         />
         <JsonLd data={webSiteJsonLd(locale)} />
         <NextIntlClientProvider messages={getClientMessages(locale)}>
-          <Column>{children}</Column>
+          <Column>
+            {children}
+            {/* Stays mounted between pages: a new footer would replay the hover of the clicked link. */}
+            <Footer />
+          </Column>
           <LanguageSuggestion
             key={locale}
             suggestions={getLanguageSuggestions()}
