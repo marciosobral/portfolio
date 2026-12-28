@@ -136,7 +136,10 @@
 
 @supports (animation-timeline: scroll()) {
   header[data-band='home'] {
-    animation: band-collapse linear both;
+    /* Longhands on purpose: the minifier merges the timeline into the shorthand, which browsers reject. */
+    animation-name: band-collapse;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(root);
     animation-range: 0 calc(var(--band-full) - var(--band-min));
   }

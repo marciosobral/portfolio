@@ -15,7 +15,6 @@ class FakeHeader {
 }
 
 let reduced = false;
-let paint = () => {};
 
 async function mount(look: Look, brand?: string) {
   const { continueFromPrevious } = await import('@/components/band/continuity');
@@ -36,16 +35,6 @@ beforeEach(() => {
   vi.stubGlobal('getComputedStyle', ({ look }: FakeHeader) => ({
     getPropertyValue: (name: string) => look[name] ?? '0',
   }));
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      constructor(onResize: () => void) {
-        paint = onResize;
-      }
-      observe() {}
-      disconnect() {}
-    },
-  );
 });
 
 afterEach(() => {
@@ -63,7 +52,6 @@ describe('continueFromPrevious', () => {
     ['taller', compact, home],
   ])('starts a %s band as the previous one looked', async (_, from, to) => {
     const { leave } = await mount(from);
-    paint();
     leave();
     const { animate } = await mount(to);
     expect(animate).toHaveBeenCalledWith(
@@ -74,7 +62,6 @@ describe('continueFromPrevious', () => {
 
   it('does not move when the visitor asked for less motion', async () => {
     const { leave } = await mount(home);
-    paint();
     leave();
     reduced = true;
     const { animate } = await mount(compact);
@@ -87,7 +74,6 @@ describe('continueFromPrevious', () => {
     ['lets in', undefined, false],
   ])('%s the brand when the previous one was %s', async (_, brand, kept) => {
     const { leave } = await mount(home, brand);
-    paint();
     leave();
     const { toggleAttribute } = await mount(compact, 'on');
     expect(toggleAttribute).toHaveBeenCalledWith('data-brand-kept', kept);

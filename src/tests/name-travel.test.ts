@@ -9,31 +9,25 @@ const underBand = { left: 192, top: -200 };
 class FakeName {
   color = 'white';
   animate = vi.fn(() => ({
-    playState,
     cancel: () => {
       this.color = 'white';
     },
   }));
   parentElement = { dataset: {} };
   constructor(readonly place: Place) {}
-  getClientRects = () => [this.place];
   getBoundingClientRect = () => this.place;
 }
 
 let shown: FakeName[] = [];
 let pageEnter = true;
 let reduced = false;
-let playState = 'finished';
-let paint = () => {};
 
 async function visit(place?: Place, colorOnScreen = 'white') {
   const { carryName } = await import('@/motion/name-travel');
   const name = place && new FakeName(place);
   shown = name ? [name] : [];
-  // @ts-expect-error a DOM is not worth it: the header is only observed
-  const leave = carryName({});
+  const leave = carryName();
   if (name) name.color = colorOnScreen;
-  paint();
   leave();
   return name?.animate;
 }
@@ -41,7 +35,6 @@ async function visit(place?: Place, colorOnScreen = 'white') {
 beforeEach(() => {
   pageEnter = true;
   reduced = false;
-  playState = 'finished';
   vi.resetModules();
   vi.stubGlobal('document', {
     documentElement: {
@@ -53,26 +46,12 @@ beforeEach(() => {
   });
   vi.stubGlobal('window', {
     innerHeight: 800,
-    addEventListener() {},
-    removeEventListener() {},
     matchMedia: () => ({ matches: reduced }),
   });
   vi.stubGlobal('getComputedStyle', ({ color }: { color?: string }) => ({
     color,
     getPropertyValue: (name: string) => (name === '--band-min' ? '64px' : ''),
   }));
-  vi.stubGlobal('requestAnimationFrame', (travel: () => void) => travel());
-  vi.stubGlobal('cancelAnimationFrame', () => {});
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      constructor(onResize: () => void) {
-        paint = onResize;
-      }
-      observe() {}
-      disconnect() {}
-    },
-  );
 });
 
 afterEach(() => {
@@ -91,7 +70,6 @@ describe('carryName', () => {
 
   it('continues from the color on screen when it leaves halfway', async () => {
     await visit(onLinks);
-    playState = 'running';
     await visit(onHome, 'gray');
     const animate = await visit(onLinks);
     expect(animate).toHaveBeenCalledWith(
