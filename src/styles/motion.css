@@ -246,17 +246,91 @@ html:has(header[data-band]) {
   }
 }
 
+@keyframes draw-across {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes draw-down {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Opens only the 1px of the top and left borders, so the text inside is never cut. */
+@keyframes draw-cell {
+  from {
+    clip-path: polygon(
+      0 0,
+      0 0,
+      0 1px,
+      100% 1px,
+      100% 100%,
+      1px 100%,
+      1px 0,
+      0 0
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 1px,
+      100% 1px,
+      100% 100%,
+      1px 100%,
+      1px 100%,
+      0 100%
+    );
+  }
+}
+
+/* The margin keeps the end of the ruler, which hangs outside its box. */
+@keyframes draw-ruler {
+  from {
+    clip-path: inset(-2rem 100% 100% -2rem);
+  }
+  to {
+    clip-path: inset(-2rem);
+  }
+}
+
+@keyframes name-travel {
+  from,
+  to {
+    z-index: calc(var(--z-band) + 1);
+  }
+}
+
+/* Typed so the clear space of mask-band-corner can animate. */
+@property --corner-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Past the 4rem fade of mask-band-corner, so nothing stays masked. */
+@keyframes corner-close {
+  to {
+    --corner-height: -4rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Not while a page enters: going back would scroll all the way down from the top. */
   html:not([data-page-enter]) {
     scroll-behavior: smooth;
   }
 
+  /* :where() so that the exceptions below win without a longer selector. */
   [data-page-enter]
-    :is(
+    :where(
       main > * > :not([aria-hidden], [data-static]),
       main > * > [data-static] > :not([aria-hidden]),
-      [data-band-text]
+      footer[data-arriving] > :not([aria-hidden]),
+      [data-band-text],
+      [data-band-enter]
     ) {
     animation: page-enter var(--motion-enter) var(--motion-ease) both;
     animation-delay: calc(
@@ -265,11 +339,61 @@ html:has(header[data-band]) {
     );
   }
 
+  /* Each page has its dividers at other heights, so they are drawn instead of jumping. */
+  [data-page-enter] :where(main > *, footer[data-arriving])::before,
+  [data-page-enter] :where(footer[data-arriving])::after,
+  [data-page-enter]
+    :where(main, footer[data-arriving])
+    :where([data-draw='across']) {
+    animation: draw-across var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(var(--enter-step, 0) * 50ms);
+  }
+
+  [data-page-enter]
+    :where(main, footer[data-arriving])
+    :where([data-draw='down']) {
+    animation: draw-down var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(var(--enter-step, 0) * 50ms);
+  }
+
+  [data-page-enter] :where(main > * > [data-static]:not([data-ruler])) {
+    animation: draw-cell var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(
+      (var(--enter-step, 0) + var(--enter-child, 0)) *
+      50ms
+    );
+  }
+
+  [data-page-enter] :where([data-ruler] > [aria-hidden]) {
+    animation: draw-ruler var(--motion-enter) var(--motion-ease) both;
+    animation-delay: calc(
+      (var(--enter-step, 0) + var(--enter-child, 0)) *
+      50ms
+    );
+  }
+
+  [data-page-enter] header[data-brand='on'][data-brand-kept] [data-band-enter] {
+    animation: none;
+  }
+
+  [data-page-enter] [data-traveling] {
+    animation: name-travel var(--motion-enter) both;
+  }
+
+  [data-page-enter] header:has(~ main [data-traveling]) [data-band-panel] {
+    @apply mask-band-corner;
+    animation: corner-close var(--motion-enter) var(--motion-ease) both;
+  }
+
   main > * > :nth-child(3) {
     --enter-child: 1;
   }
   main > * > :nth-child(n + 4) {
     --enter-child: 2;
+  }
+  /* Waits for the name, which on a phone passes over it. */
+  main > * > [data-traveling] + * {
+    --enter-child: 4;
   }
 }
 

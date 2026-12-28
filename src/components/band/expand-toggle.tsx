@@ -46,7 +46,10 @@ export function ExpandToggle({ onToggle }: ExpandToggleProps) {
   const t = useTranslations('shell');
 
   return (
-    <div className='absolute -left-1 flex bg-band p-1 transition-[opacity,visibility] duration-(--motion-quick) group-data-[brand=on]:invisible group-data-[brand=on]:opacity-0'>
+    <div
+      data-band-enter
+      className='absolute -left-1 flex bg-band p-1 transition-[opacity,visibility] duration-(--motion-quick) group-data-[brand=on]:invisible group-data-[brand=on]:opacity-0'
+    >
       <button
         type='button'
         onClick={onToggle}

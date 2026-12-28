@@ -36,7 +36,7 @@ function TimelineRuler({ items }: TimelineProps) {
   return (
     <div
       aria-hidden
-      className='absolute inset-x-0 top-0 hidden [--stop-x:calc((100%+var(--stop-gap))/3*var(--stop))] md:block'
+      className='absolute inset-x-0 top-0 hidden h-6.25 [--stop-x:calc((100%+var(--stop-gap))/3*var(--stop))] md:block'
     >
       <span className='absolute top-0 -right-8 left-0 h-px bg-line-soft' />
       <span className='absolute top-px -right-8 left-0 h-1.5 bg-ticks-x' />

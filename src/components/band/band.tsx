@@ -51,7 +51,7 @@ export function Band({ mode, titleId }: BandProps) {
         ref={headerRef}
         data-band={mode}
         data-brand={mode === 'compact' ? 'on' : 'off'}
-        className='group sticky top-0 z-40 -mx-(--band-bleed) w-[calc(100%+var(--band-bleed)*2)] bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
+        className='group sticky top-0 z-(--z-band) -mx-(--band-bleed) w-[calc(100%+var(--band-bleed)*2)] bg-band selection:bg-on-band selection:text-band data-[band=compact]:[--band-progress:1]'
       >
         {/* Inside the header: WebKit misplaces the live image of a sticky element once the page is scrolled. */}
         <LocaleSwap name='band' live>
@@ -65,6 +65,7 @@ export function Band({ mode, titleId }: BandProps) {
               <div className='relative flex items-center'>
                 <Link
                   href='/'
+                  data-band-enter
                   className='invisible translate-y-1 bg-band p-1 type-label-base text-on-band opacity-0 transition-[opacity,translate,visibility] duration-200 focus-visible:outline focus-visible:outline-on-band group-data-[brand=on]:visible group-data-[brand=on]:translate-y-0 group-data-[brand=on]:opacity-100'
                 >
                   {site.author}
