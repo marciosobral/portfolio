@@ -3,6 +3,7 @@
 .pnp.*
 
 /coverage
+/test-results/
 
 /dist/
 /.astro/

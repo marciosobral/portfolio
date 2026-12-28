@@ -31,29 +31,31 @@ src/motion/                page entrance, name travel and footer across pages, l
 src/theme/                 config, inline script, DOM helpers, ThemeToggle, transitions, radial reveal
 src/styles/                globals.css, which imports tokens.css, typography.css and motion.css
 src/lib/                   cx, fonts, metadata, sitemap
-src/tests/                 Vitest specs
+src/tests/                 Vitest specs, and Playwright ones in browser/
 ```
 
 ## Commands
 
-| Task                            | Command          |
-| ------------------------------- | ---------------- |
-| Install                         | `pnpm install`   |
-| Dev                             | `pnpm dev`       |
-| Lint (Biome, Tailwind classes)  | `pnpm lint`      |
-| Format, fixes, Tailwind classes | `pnpm format`    |
-| Typecheck (astro check)         | `pnpm typecheck` |
-| Test                            | `pnpm test`      |
-| Build                           | `pnpm build`     |
-| Serve the build with the Worker | `pnpm start`     |
-| Everything above + build checks | `pnpm verify`    |
+| Task                            | Command             |
+| ------------------------------- | ------------------- |
+| Install                         | `pnpm install`      |
+| Dev                             | `pnpm dev`          |
+| Lint (Biome, Tailwind classes)  | `pnpm lint`         |
+| Format, fixes, Tailwind classes | `pnpm format`       |
+| Typecheck (astro check)         | `pnpm typecheck`    |
+| Test                            | `pnpm test`         |
+| Build                           | `pnpm build`        |
+| Browser tests, on the build     | `pnpm test:browser` |
+| Serve the build with the Worker | `pnpm start`        |
+| Everything above + build checks | `pnpm verify`       |
 
 Before calling work done, run `pnpm verify`. It must pass.
 
 ### Running tests
 
 - Always single-run (`pnpm test` / `vitest run`), never watch mode.
-- Timeouts live in `vitest.config.ts`; keep them. Also bound the command itself so a hung process cannot block the session.
+- What only shows in a real browser (page changes, reloads, saved choices, the scroll animation of the band) goes in `src/tests/browser/`; everything else is a Vitest spec. The browser tests need `pnpm exec playwright install chromium webkit` once.
+- Timeouts live in `vitest.config.ts` and `playwright.config.ts`; keep them. Also bound the command itself so a hung process cannot block the session.
 
 ## Language
 
