@@ -4,6 +4,10 @@
   X-Frame-Options: DENY
   Cache-Control: public, max-age=60
 
+# The Worker picks the language here, so a copy kept by the browser must not outlive a change of the saved one.
+/
+  Vary: Cookie
+
 /_astro/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
