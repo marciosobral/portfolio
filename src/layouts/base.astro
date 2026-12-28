@@ -18,6 +18,7 @@ import { themeScript } from '@/theme/script';
 
 const { locale, page, messages } = getPage(Astro.url);
 const { home } = messages.metadata;
+const { notFound } = messages.status;
 ---
 
 <!doctype html>
@@ -42,7 +43,7 @@ const { home } = messages.metadata;
         <PageMetadata metadata={pageMetadata(page, locale)} />
       ) : (
         <>
-          <title>{home.title}</title>
+          <title>{`${notFound.title.replace(/\.$/, '')} · ${site.author}`}</title>
           <meta name='robots' content='noindex, nofollow' />
         </>
       )

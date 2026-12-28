@@ -32,7 +32,7 @@ const { locale: current, messages } = getPage(Astro.url);
             label={short}
             aria-label={`${short}, ${label}`}
             lang={locale}
-            class='fill-hover px-1.5 type-caption-chip text-on-band before:bg-on-band hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
+            class='fill-hover px-1.5 type-caption-chip text-on-band before:bg-on-band after:absolute after:inset-x-0 after:-inset-y-2 hover:text-band hover:before:origin-top hover:before:scale-y-100 focus-visible:outline focus-visible:outline-on-band'
           />
         );
       })
