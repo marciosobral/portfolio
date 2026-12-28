@@ -39,6 +39,14 @@ for (const file of files) {
     ...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g),
   ].map(([, href]) => href);
 
+  for (const [, url] of html.matchAll(
+    /<meta (?:property|name)="(?:og|twitter):image" content="([^"]+)"/g,
+  )) {
+    if (!existsSync(new URL(`.${new URL(url).pathname}`, dist))) {
+      errors.push(`${file}: no image at ${url}`);
+    }
+  }
+
   if (isNotFound) {
     if (!html.includes('content="noindex')) errors.push(`${file}: indexable`);
     continue;

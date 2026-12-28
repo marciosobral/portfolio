@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { site } from '@/config/site';
+import { getCatalog } from '@/i18n/messages';
 import { pageMetadata } from '@/lib/metadata';
 import { buildSitemap } from '@/lib/sitemap';
 
@@ -37,6 +38,12 @@ describe('pageMetadata', () => {
       ogImage: { url: `${site.url}/og/opengraph-links-en-US.png` },
       twitterImage: { url: `${site.url}/og/twitter-links-en-US.png` },
     });
+  });
+
+  it('describes the images it uses, in the language of the page', () => {
+    const { home, links } = getCatalog('pt-BR').metadata;
+    expect(metadata.imageAlt).toBe(home.imageAlt);
+    expect(pageMetadata('/links', 'pt-BR').imageAlt).toBe(links.imageAlt);
   });
 
   it('marks noindex pages', () => {

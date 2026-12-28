@@ -106,7 +106,7 @@ Never comment what the code already says. Comments are always in English.
 
 ## SEO
 
-- Open Graph and Twitter images stay in `public/og/` and are declared in `src/lib/metadata.ts`; a page with its own images goes in `sharePrefix`.
+- Open Graph and Twitter images stay in `public/og/` and are declared in `src/lib/metadata.ts`; a page with its own images goes in `ownImages` and has its own `imageAlt` in both catalogs. `pnpm verify` fails when a declared image does not exist.
 - `site.url` in `src/config/site.ts` drives canonical, hreflang, Open Graph URLs and the sitemap.
 - Test addresses on `workers.dev` are kept out of search by `public/_headers`, so the same build serves every environment.
 

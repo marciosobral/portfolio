@@ -2,11 +2,13 @@
   "metadata": {
     "home": {
       "title": "Márcio Sobral · Integrations and Applied AI",
-      "description": "I build fast, secure websites and apps connected to payments, customer service, operations and logistics, ready to be found on Google."
+      "description": "I build fast, secure websites and apps connected to payments, customer service, operations and logistics, ready to be found on Google.",
+      "imageAlt": "Márcio Sobral, Software Engineer. White, yellow and coral bars on a blue background."
     },
     "links": {
       "title": "Links · Márcio Sobral",
-      "description": "My portfolio, email, LinkedIn and GitHub in one place."
+      "description": "My portfolio, email, LinkedIn and GitHub in one place.",
+      "imageAlt": "Márcio Sobral, Software Engineer. A briefcase, an envelope and the LinkedIn and GitHub icons, drawn with bars on a blue background."
     },
     "privacy": {
       "title": "Privacy Policy",

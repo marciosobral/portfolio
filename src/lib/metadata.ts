@@ -15,6 +15,7 @@ export type PageMetadata = {
   ogLocale: string;
   ogImage: ShareImage;
   twitterImage: ShareImage;
+  imageAlt: string;
   noindex: boolean;
 };
 
@@ -27,9 +28,9 @@ const metadataKeys = {
 
 const titlesWithAuthor: readonly AppPathname[] = ['/', '/links'];
 
-// Pages with their own images in public/og; the others use the ones of the home.
-const sharePrefix: Partial<Record<AppPathname, string>> = {
-  '/links': 'links-',
+// Pages with their own images in public/og and their own imageAlt; the others use the ones of the home.
+const ownImages: Partial<Record<AppPathname, 'links'>> = {
+  '/links': 'links',
 };
 
 export const indexedPages: readonly AppPathname[] = ['/', '/privacy'];
@@ -42,9 +43,10 @@ export function pageMetadata(
   href: AppPathname,
   locale: AppLocale,
 ): PageMetadata {
-  const { title, description } =
-    getCatalog(locale).metadata[metadataKeys[href]];
-  const image = `${sharePrefix[href] ?? ''}${locale}`;
+  const { metadata } = getCatalog(locale);
+  const { title, description } = metadata[metadataKeys[href]];
+  const own = ownImages[href];
+  const image = own ? `${own}-${locale}` : locale;
 
   return {
     title: titlesWithAuthor.includes(href)
@@ -70,6 +72,7 @@ export function pageMetadata(
       width: 1200,
       height: 675,
     },
+    imageAlt: metadata[own ?? 'home'].imageAlt,
     noindex: !indexedPages.includes(href),
   };
 }

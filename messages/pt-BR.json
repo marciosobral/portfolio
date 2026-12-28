@@ -2,11 +2,13 @@
   "metadata": {
     "home": {
       "title": "Márcio Sobral · Integrações e IA aplicada",
-      "description": "Desenvolvo sites e aplicativos rápidos e seguros, ligados a pagamento, atendimento, gestão e logística, e preparados para aparecer nas buscas do Google."
+      "description": "Desenvolvo sites e aplicativos rápidos e seguros, ligados a pagamento, atendimento, gestão e logística, e preparados para aparecer nas buscas do Google.",
+      "imageAlt": "Márcio Sobral, Desenvolvedor de software. Barras brancas, amarelas e corais em um fundo azul."
     },
     "links": {
       "title": "Links · Márcio Sobral",
-      "description": "Meu portfólio, e-mail, LinkedIn e GitHub em um só lugar."
+      "description": "Meu portfólio, e-mail, LinkedIn e GitHub em um só lugar.",
+      "imageAlt": "Márcio Sobral, Desenvolvedor de software. Uma maleta, um envelope e os ícones do LinkedIn e do GitHub, desenhados com barras em um fundo azul."
     },
     "privacy": {
       "title": "Política de Privacidade",
