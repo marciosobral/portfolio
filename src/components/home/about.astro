@@ -1,0 +1,23 @@
+---
+import Section from '@/components/layout/section.astro';
+import { getPage } from '@/i18n/page';
+
+import SectionTitle from './section-title.astro';
+
+const { about } = getPage(Astro.url).messages.home;
+const { work, origin, security } = about.paragraphs;
+---
+
+<Section
+  swapName='about'
+  class='flex flex-col gap-6 py-12 md:gap-8 md:py-16'
+>
+  <SectionTitle title={about.title} />
+  <div class='flex flex-col gap-6'>
+    {
+      [work, origin, security].map((paragraph) => (
+        <p class='type-body-base text-soft'>{paragraph}</p>
+      ))
+    }
+  </div>
+</Section>

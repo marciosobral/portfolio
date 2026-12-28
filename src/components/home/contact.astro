@@ -1,0 +1,28 @@
+---
+import Section from '@/components/layout/section.astro';
+import ContactLinks from '@/components/ui/contact-links.astro';
+import { getPage } from '@/i18n/page';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const { contact } = getPage(Astro.url).messages;
+const headline = contact.headline.replace(
+  /<dot>(.*?)<\/dot>/,
+  "<span class='text-accent'>$1</span>",
+);
+---
+
+<Section
+  id={id}
+  swapName='contact'
+  class='flex scroll-mt-(--band-min) flex-col gap-8 pt-12.25 pb-12 md:gap-10 md:pt-15.25 md:pb-16'
+>
+  <h2
+    class='ml-optical type-display-headline-mobile text-foreground md:type-display-headline'
+    set:html={headline}
+  />
+  <ContactLinks />
+</Section>

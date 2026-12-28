@@ -1,0 +1,15 @@
+---
+import InternalShell from '@/components/layout/internal-shell.astro';
+import StatusPage from '@/components/layout/status-page.astro';
+import ContactLinks from '@/components/ui/contact-links.astro';
+import { getPage } from '@/i18n/page';
+
+const { maintenance } = getPage(Astro.url).messages.status;
+---
+
+<InternalShell>
+  <StatusPage title={maintenance.title} description={maintenance.description}>
+    <p class='type-label-base text-foreground'>{maintenance.contact}</p>
+    <ContactLinks />
+  </StatusPage>
+</InternalShell>

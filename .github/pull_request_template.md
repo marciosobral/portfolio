@@ -16,4 +16,4 @@
 - [ ] Tests cover the new behavior
 - [ ] UI changes checked rendered, in both themes and both locales
 - [ ] New UI text added to both `messages/en-US.json` and `messages/pt-BR.json`
-- [ ] New env vars added to `.env.example` and the README
+- [ ] New Worker variables added to the README

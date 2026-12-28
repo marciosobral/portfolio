@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { getPage } from '@/i18n/page';
+import { localizedPathname } from '@/i18n/paths';
+import type { AppLocale } from '@/i18n/routing';
+
+type Props = Pick<HTMLAttributes<'a'>, 'aria-label' | 'class' | 'lang'> & {
+  locale: AppLocale;
+  label: string;
+};
+
+const { locale, label, ...attributes } = Astro.props;
+const { page } = getPage(Astro.url);
+---
+
+<a
+  {...attributes}
+  href={localizedPathname(page ?? '/', locale)}
+  hreflang={locale}
+  data-locale-link={page ? 'page' : 'unknown'}
+>
+  {label}
+</a>

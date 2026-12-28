@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // MAINTENANCE is switched in the dashboard; a deploy must not reset it.
+  "keep_vars": true,
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    // The pages. Files do not run the Worker, so they do not count as requests; it only answers for a missing one.
+    "run_worker_first": [
+      "/",
+      "/links",
+      "/privacy",
+      "/maintenance",
+      "/br",
+      "/br/*"
+    ]
+  }
+}

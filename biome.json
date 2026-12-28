@@ -10,10 +10,12 @@
     "includes": [
       "**",
       "!node_modules",
-      "!.next",
+      "!dist",
+      "!.astro",
+      "!.wrangler",
       "!.superpowers",
       "!.worktrees",
-      "!src/app/icon0.svg"
+      "!public/icon0.svg"
     ]
   },
   "formatter": {
@@ -35,14 +37,13 @@
       "quoteStyle": "single"
     }
   },
+  "html": {
+    "experimentalFullSupportEnabled": true
+  },
   "linter": {
     "enabled": true,
     "rules": {
       "preset": "recommended"
-    },
-    "domains": {
-      "next": "recommended",
-      "react": "recommended"
     }
   },
   "assist": {

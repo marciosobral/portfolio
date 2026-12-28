@@ -6,7 +6,7 @@ const check = process.argv.includes('--check');
 const literal = /'([^'\n]*)'|"([^"\n]*)"/g;
 
 const files = readdirSync('src', { recursive: true })
-  .filter((file) => /\.tsx?$/.test(file))
+  .filter((file) => /\.(ts|astro)$/.test(file))
   .map((file) => join('src', file));
 
 const sources = new Map(
@@ -29,7 +29,7 @@ const output = execFileSync(
     'canonicalize',
     '--stream',
     '--css',
-    'src/app/globals.css',
+    'src/styles/globals.css',
     '--format',
     'jsonl',
   ],

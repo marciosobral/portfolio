@@ -29,7 +29,7 @@ function orderSections(): void {
   }
 }
 
-// Each page mounts its own band, so a mount on a new path is a navigation. The mark waits for the mount because a locale switch resets the <html> attributes.
+// The mark is set on every page because a page change resets the <html> attributes.
 let lastPath: string | null = null;
 let enterPath: string | null = null;
 
@@ -37,7 +37,7 @@ let enterPath: string | null = null;
 let swipedPath: string | null = null;
 let swiped = false;
 
-// On capture because React renders the page between this listener and the one from Next.
+// On capture to run before the listener of the Astro router, which changes the page.
 if (typeof window !== 'undefined') {
   window.addEventListener(
     'popstate',
@@ -65,14 +65,12 @@ export function markPageEnter(): () => void {
 
   const root = document.documentElement;
   root.dataset.pageEnter = '';
-  // Next sets the scroll after this effect; the frame callback still runs before the first paint.
-  const frame = requestAnimationFrame(orderSections);
+  orderSections();
   const timer = window.setTimeout(() => {
     enterPath = null;
     delete root.dataset.pageEnter;
   }, ENTER_MS);
   return () => {
-    cancelAnimationFrame(frame);
     window.clearTimeout(timer);
     delete root.dataset.pageEnter;
   };

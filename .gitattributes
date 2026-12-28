@@ -3,9 +3,9 @@
 
 # Ensure LF in source files (useful when collaborating across OSes)
 *.js     text eol=lf
-*.jsx    text eol=lf
 *.ts     text eol=lf
-*.tsx    text eol=lf
+*.astro  text eol=lf
+*.mjs    text eol=lf
 *.json   text eol=lf
 *.css    text eol=lf
 *.scss   text eol=lf
@@ -29,8 +29,7 @@
 *.woff2  binary
 
 # Exclude build and local files from archives produced by "git archive"
-.next/         export-ignore
-out/           export-ignore
+.astro/        export-ignore
 dist/          export-ignore
 build/         export-ignore
 node_modules/  export-ignore
@@ -39,5 +38,4 @@ node_modules/  export-ignore
 
 # GitHub linguist overrides (improves language detection on the repo page)
 *.ts   linguist-language=TypeScript
-*.tsx  linguist-language=TypeScript
 *.md   linguist-documentation=true

@@ -1,0 +1,18 @@
+---
+import { getPage } from '@/i18n/page';
+
+import { type TextLinkSize, underlineClassName } from './text-link';
+
+interface Props {
+  label: string;
+  size?: TextLinkSize;
+  arrow?: '→' | '↗';
+  newTab?: boolean;
+}
+
+const { label, size = 'base', arrow, newTab = false } = Astro.props;
+const { shell } = getPage(Astro.url).messages;
+---
+
+<span>{label}{arrow && <span aria-hidden='true'>&nbsp;{arrow}</span>}{newTab && <span class='sr-only'> ({shell.newTab})</span>}</span>
+<span aria-hidden='true' class={underlineClassName(size)}></span>

@@ -126,7 +126,7 @@ type Snapshot = {
   shapes: Shape[];
 };
 
-// Each page mounts its own band; the next field resumes from here.
+// Each page brings its own band; the next field resumes from here.
 let snapshot: Snapshot | null = null;
 
 const PERM = (() => {

@@ -16,7 +16,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm verify
         env:
-          NEXT_PUBLIC_SITE_URL: https://www.marciosobral.com
-          NEXT_TELEMETRY_DISABLED: 1
+          ASTRO_TELEMETRY_DISABLED: 1

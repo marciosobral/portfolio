@@ -1,10 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
-const staticDir = new URL('../.next/static/', import.meta.url);
-
-const css = readdirSync(staticDir, { recursive: true })
-  .filter((file) => file.endsWith('.css'))
-  .map((file) => readFileSync(new URL(file, staticDir), 'utf8'))
+const html = readFileSync(
+  new URL('../dist/index.html', import.meta.url),
+  'utf8',
+);
+const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)]
+  .map(([, styles]) => styles)
   .join('\n');
 
 if (!css) {
@@ -38,4 +39,17 @@ if (!revealDurations.some((duration) => duration > 0)) {
   process.exit(1);
 }
 
-console.log('Built CSS: theme reveal keeps its duration');
+// The minifier can merge the timeline into the `animation` shorthand, and browsers then drop the whole rule.
+const collapse = rules.find(
+  ({ selector, body }) =>
+    selector.includes('header[data-band') && body.includes('band-collapse'),
+);
+
+if (!/animation-timeline:\s*scroll\(/.test(collapse?.body ?? '')) {
+  console.error('The band does not follow the scroll in the built CSS.');
+  process.exit(1);
+}
+
+console.log(
+  'Built CSS: theme reveal keeps its duration and the band follows the scroll',
+);
