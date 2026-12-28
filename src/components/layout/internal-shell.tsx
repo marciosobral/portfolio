@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 import { Band } from '@/components/band/band';
 
-import { Footer } from './footer';
 import { LocaleSwap } from './locale-swap';
 
 type InternalShellProps = {
@@ -16,7 +15,6 @@ export function InternalShell({ children }: InternalShellProps) {
       <main className='flex flex-1 flex-col'>
         <LocaleSwap name='content'>{children}</LocaleSwap>
       </main>
-      <Footer />
     </>
   );
 }

@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { resume } from './src/config/social';
+
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 if (process.env.VERCEL && !process.env.NEXT_PUBLIC_SITE_URL) {
@@ -25,6 +27,11 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
         ],
       },
+      // Not blocked in robots.ts: a crawler that cannot open the PDF never reads the noindex.
+      ...Object.values(resume).map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
     ];
   },
   turbopack: {

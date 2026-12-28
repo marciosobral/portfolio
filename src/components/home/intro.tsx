@@ -19,7 +19,7 @@ export function Intro({ titleId }: IntroProps) {
       swapName='intro'
       className='flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12'
     >
-      <div className='flex flex-col gap-2'>
+      <div data-name-travel className='relative flex flex-col gap-2'>
         <h1
           id={titleId}
           className='-ml-1 type-display-name-mobile text-foreground md:type-display-name'

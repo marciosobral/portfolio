@@ -5,6 +5,8 @@ type EdgeTicksProps = {
 };
 
 export function EdgeTicks({ position = 'top' }: EdgeTicksProps) {
+  const stemOrigin = position === 'bottom' && 'origin-bottom';
+
   return (
     <span
       aria-hidden
@@ -16,10 +18,22 @@ export function EdgeTicks({ position = 'top' }: EdgeTicksProps) {
           : 'bottom-0 h-1.75 overflow-hidden',
       )}
     >
-      <span className='absolute inset-y-0 left-0 w-px bg-mark' />
-      <span className='absolute top-1.5 left-0 h-px w-1.75 bg-mark' />
-      <span className='absolute inset-y-0 right-0 w-px bg-mark' />
-      <span className='absolute top-1.5 right-0 h-px w-1.75 bg-mark' />
+      <span
+        data-draw='down'
+        className={cx('absolute inset-y-0 left-0 w-px bg-mark', stemOrigin)}
+      />
+      <span
+        data-draw='across'
+        className='absolute top-1.5 left-0 h-px w-1.75 origin-left bg-mark'
+      />
+      <span
+        data-draw='down'
+        className={cx('absolute inset-y-0 right-0 w-px bg-mark', stemOrigin)}
+      />
+      <span
+        data-draw='across'
+        className='absolute top-1.5 right-0 h-px w-1.75 origin-right bg-mark'
+      />
     </span>
   );
 }

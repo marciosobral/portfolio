@@ -7,18 +7,22 @@ type Look = Record<string, string>;
 
 class FakeHeader {
   animate = vi.fn(() => ({ cancel() {} }));
-  constructor(readonly look: Look) {}
+  toggleAttribute = vi.fn();
+  constructor(
+    readonly look: Look,
+    readonly dataset: { brand?: string } = {},
+  ) {}
 }
 
 let reduced = false;
 let paint = () => {};
 
-async function mount(look: Look) {
+async function mount(look: Look, brand?: string) {
   const { continueFromPrevious } = await import('@/components/band/continuity');
-  const header = new FakeHeader(look);
+  const header = new FakeHeader(look, { brand });
   // @ts-expect-error a DOM is not worth it for the one method used here
   const leave = continueFromPrevious(header);
-  return { animate: header.animate, leave };
+  return { ...header, leave };
 }
 
 beforeEach(() => {
@@ -75,5 +79,17 @@ describe('continueFromPrevious', () => {
     reduced = true;
     const { animate } = await mount(compact);
     expect(animate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['keeps', 'on', true],
+    ['lets in', 'off', false],
+    ['lets in', undefined, false],
+  ])('%s the brand when the previous one was %s', async (_, brand, kept) => {
+    const { leave } = await mount(home, brand);
+    paint();
+    leave();
+    const { toggleAttribute } = await mount(compact, 'on');
+    expect(toggleAttribute).toHaveBeenCalledWith('data-brand-kept', kept);
   });
 });
