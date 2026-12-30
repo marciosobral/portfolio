@@ -19,7 +19,7 @@ src/client.ts              everything that runs in the browser starts here
 src/pages/                 [...path] (every page in every locale), 404, manifest, robots, sitemap
 src/views/                 the content of each page
 src/layouts/base.astro     <html>, <head>, column and language notice
-src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion (language-notice.ts opens it), StatusPage
+src/components/layout/     Column, Section, EdgeTicks, Footer, InternalShell, LanguageSuggestion (language-notice.ts opens it), StatusPage; column-height.ts holds the page height in in-app browsers
 src/components/band/       Band, BandField, BandName, field engine, glyph (icons drawn in the band), LanguageTheme, ExpandToggle (home only); mount.ts puts the behavior together
 src/components/ui/         buttonClassName, TextLink, ExternalTextLink, LocaleLink, PageHeading, ContactLinks
 src/components/home/       Intro, LinksStrip, About, Services, Tools, Experience, Timeline (ruler marker), Contact, Signature (ink particles in ink/), SectionTitle
