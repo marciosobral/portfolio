@@ -1,5 +1,6 @@
 import { mountBand } from '@/components/band/mount';
 import { mountRuler } from '@/components/home/ruler-marker';
+import { mountColumnHeight } from '@/components/layout/column-height';
 import { mountLanguageNotice } from '@/components/layout/language-notice';
 import { mountLinkIcon } from '@/components/links/link-icon';
 import { mountLocaleLinks, watchLocaleLinks } from '@/i18n/locale-links';
@@ -14,12 +15,15 @@ let leaves: Array<() => void> = [];
 
 // After a swap this runs in the same task as the page change, so everything is in place before the first paint.
 function enterPage(): void {
+  // First, because the others measure the page.
+  const leaveColumnHeight = mountColumnHeight();
   const leaveEntrance = markPageEnter();
   const leaveFooter = letFooterIn();
   const band = mountBand();
   mountRuler();
   mountLocaleLinks();
   leaves = [
+    leaveColumnHeight,
     leaveEntrance,
     leaveFooter,
     mountLinkIcon((glyph) => band?.show(glyph)),
