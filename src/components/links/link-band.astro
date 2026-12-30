@@ -23,7 +23,7 @@ const { home } = getPage(Astro.url).messages;
       >
         <div class='absolute inset-0 overflow-hidden'><BandField mask='mask-band-corner' /></div>
         <div
-          class='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 md:pl-7'
+          class='absolute inset-x-(--band-bleed) top-0 flex h-(--band-min) items-center justify-between pr-6 pl-5 max-[12rem]:px-0 md:pl-7'
         >
           <BandName />
           <LanguageTheme />
